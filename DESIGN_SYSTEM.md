@@ -16,14 +16,14 @@ Przed każdą zmianą NOBODY lub powiązanego LEBERCUT przeczytaj ten dokument. 
 
 ## Ikony aplikacji — zatwierdzony system iOS
 - Zastępuje wcześniejszą zasadę okrągłych ikon: wszystkie narzędzia mają spójne czarne ikony typu squircle, również na stronie głównej i docelowo w PWA.
-- SVG, viewBox 0 0 120 120, tło #080808, promień 27, centralny symbol w układzie 48 × 48 skalowany 1.5 i przesunięty o 24 w obu osiach. Jednolita optyczna wielkość, marginesy i grubość linii (około 3–4 jednostek symbolu; cienkie knoty PULSE są wyjątkiem).
-- Bez ramek, gradientów, neonów, poświaty, efektów 3D i napisów wewnątrz ikon. Kolor symbolu zgodny z akcentem narzędzia.
-- PULSE #D4B477: zachować oryginalną geometrię trzech świec z assets/pulse-icon.svg, jednolity kolor, nie zastępować logo Solany.
-- LEBERCUT #397BDF: obrys kwadratowej płyty z podziałem na formatki (pionowa linia i dwa poziome podziały), nie piła tarczowa.
-- QRGEN #EF5555: trzy kwadratowe znaczniki QR i cztery moduły, geometria assets/qr-icon.svg.
-- EXIF #54C9A0: cztery narożniki kadru, góry i punkt, geometria assets/exif-icon.svg.
-- LABEL STUDIO #FFDC40: obrys etykiety z otworem, geometria assets/label-icon.svg.
-- Projektować i oceniać komplet razem, nie generować niezależnych niespójnych ikon. Zachować pozostałe zasady MATTE i dynamicznych etapów. Zapis wzorca nie oznacza jeszcze wdrożenia ikon.
+- SVG, viewBox 0 0 120 120, tło #080808, promień 27, centralny symbol w układzie 48 × 48 skalowany 1.8 i przesunięty o 17 w obu osiach. Jednolita optyczna wielkość, marginesy i grubość linii (około 3–4 jednostek symbolu; cienkie knoty PULSE są wyjątkiem).
+- Bez ramek, neonów, poświaty, efektów 3D i napisów. Tło pozostaje jednolite #080808. Wyjątek od zakazu gradientów: wyłącznie symbole ikon mają mocno nasycony, subtelny gradient po przekątnej 45°, w układzie symbolu od (0,0) do (48,48), gradientUnits=userSpaceOnUse.
+- PULSE #FFCA00 → #FFB800: zachować oryginalną geometrię trzech świec z assets/pulse-icon.svg, nie zastępować logo Solany.
+- LEBERCUT #008CFF → #006BFF: obrys kwadratowej płyty z podziałem na formatki (pionowa linia i dwa poziome podziały), nie piła tarczowa.
+- QRGEN #FF3048 → #FF0030: trzy kwadratowe znaczniki QR i cztery moduły, geometria assets/qr-icon.svg.
+- EXIF #00F5A5 → #00DB91: cztery narożniki kadru, góry i punkt, geometria assets/exif-icon.svg.
+- LABEL STUDIO #FFEF00 → #FFDA00: obrys etykiety z otworem, geometria assets/label-icon.svg.
+- Projektować i oceniać komplet razem, nie generować niezależnych niespójnych ikon. Zachować pozostałe zasady MATTE i dynamicznych etapów. Wspólne pliki assets/ios-*.svg są źródłem ikon strony i animacji startowej. Akcenty interfejsu MATTE pozostają bez zmian.
 
 ## Dynamiczny interfejs — obowiązkowy
 - Jeden główny panel roboczy, kolejne etapy zastępują zawartość w tym samym miejscu. Nie układaj wszystkich etapów pionowo.
