@@ -11,8 +11,19 @@ Przed każdą zmianą NOBODY lub powiązanego LEBERCUT przeczytaj ten dokument. 
 - Panele matowe, promień około 26 px, bez ozdobnych gradientów, neonów, poświat i ciężkich obramowań. Subtelny efekt szkła dopuszczalny w nawigacji, wyszukiwarce i dialogach.
 - Przyciski kapsułkowe, pola około 16 px promienia, czytelne stany aktywne, błędy i focus. Kolor akcentu głównie w ikonach i stanach funkcjonalnych.
 - Akcenty: PULSE #D4B477, LEBERCUT #397BDF, QRGEN #EF5555, EXIF #54C9A0, LABEL STUDIO #FFDC40.
-- Wspólny pasek NOBODY. na każdej stronie, powrót do narzędzi. Strona główna: wyszukiwarka, dwa równe kafelki PULSE i LEBERCUT, pozostałe narzędzia jako lista bez osobnych paneli, okrągłe kolorowe ikony.
+- Wspólny pasek NOBODY. na każdej stronie, powrót do narzędzi. Strona główna: wyszukiwarka, dwa równe kafelki PULSE i LEBERCUT, pozostałe narzędzia jako lista bez osobnych paneli, spójne ikony iOS zgodnie z sekcją poniżej.
 - Nie przywracaj REDACT, SIGNAL, COMMAND, TRACE, WALLET, GAMES bez polecenia. GRAFIK pozostaje ukryty, jeśli dostępny.
+
+## Ikony aplikacji — zatwierdzony system iOS
+- Zastępuje wcześniejszą zasadę okrągłych ikon: wszystkie narzędzia mają spójne czarne ikony typu squircle, również na stronie głównej i docelowo w PWA.
+- SVG, viewBox 0 0 120 120, tło #080808, promień 27, centralny symbol w układzie 48 × 48 skalowany 1.5 i przesunięty o 24 w obu osiach. Jednolita optyczna wielkość, marginesy i grubość linii (około 3–4 jednostek symbolu; cienkie knoty PULSE są wyjątkiem).
+- Bez ramek, gradientów, neonów, poświaty, efektów 3D i napisów wewnątrz ikon. Kolor symbolu zgodny z akcentem narzędzia.
+- PULSE #D4B477: zachować oryginalną geometrię trzech świec z assets/pulse-icon.svg, jednolity kolor, nie zastępować logo Solany.
+- LEBERCUT #397BDF: obrys kwadratowej płyty z podziałem na formatki (pionowa linia i dwa poziome podziały), nie piła tarczowa.
+- QRGEN #EF5555: trzy kwadratowe znaczniki QR i cztery moduły, geometria assets/qr-icon.svg.
+- EXIF #54C9A0: cztery narożniki kadru, góry i punkt, geometria assets/exif-icon.svg.
+- LABEL STUDIO #FFDC40: obrys etykiety z otworem, geometria assets/label-icon.svg.
+- Projektować i oceniać komplet razem, nie generować niezależnych niespójnych ikon. Zachować pozostałe zasady MATTE i dynamicznych etapów. Zapis wzorca nie oznacza jeszcze wdrożenia ikon.
 
 ## Dynamiczny interfejs — obowiązkowy
 - Jeden główny panel roboczy, kolejne etapy zastępują zawartość w tym samym miejscu. Nie układaj wszystkich etapów pionowo.
