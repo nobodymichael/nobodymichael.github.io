@@ -1,21 +1,4 @@
-/* NOBODY MATTE — optional, pointer-only lighting. No print or layout changes. */
-.nb-pointer-light{display:none}
+/* Layered Glow: background paint only, never above content. */
 @media screen and (any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){
-  .nb-pointer-light.nb-pointer-light-active{
-    display:block;position:fixed;z-index:20;pointer-events:none;overflow:hidden;
-    box-sizing:border-box;
-    background:radial-gradient(340px circle at var(--nb-light-x) var(--nb-light-y),
-      color-mix(in srgb,var(--nb-light-color) var(--nb-light-strength,18%),transparent),
-      transparent 72%);
-  }
-  .nb-pointer-light-active::after{
-    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
-    background:radial-gradient(170px circle at var(--nb-light-x) var(--nb-light-y),
-      color-mix(in srgb,var(--nb-light-color) 85%,transparent),transparent 90%);
-    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-    -webkit-mask-composite:xor;
-    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-    mask-composite:exclude;
-  }
+ .nb-lit{background-image:radial-gradient(340px circle at var(--nb-light-x) var(--nb-light-y),color-mix(in srgb,var(--nb-light-color) var(--nb-light-strength,22%),transparent),transparent 72%),var(--nb-light-original,linear-gradient(transparent,transparent))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nb-light-color) 45%,transparent)!important;}
 }
-@media print{.nb-pointer-light{display:none!important}}

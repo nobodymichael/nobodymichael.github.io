@@ -1,0 +1,32 @@
+@media screen{
+#pulse-trading{background:#161619;border:1px solid #2d2d32;border-radius:18px;padding:15px;min-width:0;align-self:start;margin:0 0 15px}
+#pulse-trading .pt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#pulse-trading .pt-top h2{margin:0;font:650 22px/1.2 var(--nb-font)}
+#pulse-trading .pt-buttons{display:flex;flex-wrap:wrap;gap:4px;margin:9px 0}
+#pulse-trading button{border:1px solid #343438;border-radius:8px!important;background:#222226;color:#ccc;padding:6px 9px;font-size:12px;min-height:34px}
+#pulse-trading button[aria-pressed=true]{color:#e6c88b;border-color:#a88b53;background:#30291d}
+#pulse-trading button:disabled{opacity:.35}
+#pulse-trading canvas{display:block;width:100%;height:clamp(230px,44vh,500px);touch-action:pan-y;cursor:crosshair;outline-offset:3px}
+#pulse-trading .pt-readout{font:12px/1.5 var(--nb-font);font-variant-numeric:tabular-nums;min-height:36px;color:#ddd;overflow-wrap:anywhere}
+#pulse-trading .pt-note{font-size:11px;color:#aaa;margin:5px 0 0;min-height:16px}
+body[data-app=pulse] #pulse-dashboard .asset[aria-current=true]{outline:1px solid var(--coin,#D4B477);outline-offset:-1px}
+}
+@media screen and (min-width:1001px) and (pointer:fine){
+ body[data-app=pulse] .shell{width:min(1600px,calc(100% - 48px));max-width:none;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px 18px;align-items:start}
+ body[data-app=pulse] .shell>.paper-title{grid-column:1/-1;margin:0}
+ body[data-app=pulse] #pulse-trading{grid-column:1;grid-row:2;margin:0;position:sticky;top:10px}
+ body[data-app=pulse] #pulse-dashboard{grid-column:2;grid-row:2;margin:0;gap:12px}
+ body[data-app=pulse] #pulse-dashboard .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body[data-app=pulse] #pulse-dashboard .cards .asset{min-height:95px;padding:10px;grid-template-rows:auto auto 20px auto;gap:3px}
+ body[data-app=pulse] #pulse-dashboard .cards .asset .price{font-size:19px;margin:2px 0}
+ body[data-app=pulse] #pulse-dashboard .market-grid .panel{min-height:150px;padding:10px;gap:3px}
+ body[data-app=pulse] #pulse-dashboard .sentiment .prism-dial{width:90px}
+ body[data-app=pulse] #pulse-dashboard .ratio .ratio-number{font-size:32px}
+ body[data-app=pulse] #pulse-dashboard .nb-pulse-extra{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ body[data-app=pulse] #pulse-dashboard .nb-pulse-extra .panel{min-height:110px;padding:9px;gap:4px}
+ body[data-app=pulse] #pulse-dashboard .nb-pulse-extra strong{font-size:20px}
+ body[data-app=pulse] #pulse-dashboard .pulse-section-label{margin-bottom:6px}
+ body[data-app=pulse] #pulse-dashboard .assets .section-title{min-height:30px;padding-bottom:5px}
+ body[data-app=pulse] #status{grid-column:1/-1}
+}
+@media print{#pulse-trading{display:none!important}}

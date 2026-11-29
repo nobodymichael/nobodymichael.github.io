@@ -1,2 +1,2 @@
 # NOBODY repository instructions
-Before any change, read [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). It is the authoritative default and recovery baseline. Do not edit or override DESIGN_SYSTEM.md unless the owner explicitly requests a change to that file. Preserve functionality, state, print layouts and the dynamic single-panel workflow. Disclose untested changes.
+Read [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) before changes. Workspace / Layered Glow is the approved baseline; change it only on explicit owner request. Preserve existing functionality, data, print layouts, desktop/mobile-specific workflows and original icons. Disclose untested changes.
