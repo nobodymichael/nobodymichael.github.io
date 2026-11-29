@@ -1,5 +1,5 @@
 # NOBODY — DESIGN SYSTEM
-Status: obowiązujący wzorzec domyślny i awaryjny.
+Status: obowiązujący wzorzec domyślny i awaryjny — MATTE / CORE, zatwierdzony 29.11.2026. Referencje wizualne: EXIF, LABEL STUDIO i zaakceptowana strona główna Preview 10.
 Zmiana tego dokumentu wymaga wyraźnego polecenia właściciela.
 
 ## Reguła nadrzędna
@@ -7,15 +7,15 @@ Przed każdą zmianą NOBODY lub powiązanego LEBERCUT przeczytaj ten dokument. 
 
 ## MATTE
 - Tło #101010, panele #1C1C1C, kontrolki #272727, tekst #F5F5F5, tekst pomocniczy #A3A3A3, subtelne linie #2D2D2D.
-- Systemowa typografia, naturalna hierarchia, duże czytelne nagłówki, bez zbędnych wersji, technicznych podpisów i angielskich etykiet. Nazwy narzędzi pozostają angielskie, interfejs polski.
+- Systemowa typografia, naturalna hierarchia, czytelne nagłówki, bez zbędnych wersji i technicznych podpisów. Nazwy narzędzi pozostają angielskie, interfejs polski; krótkie hasła marki CORE i Donate mogą pozostać angielskie.
 - Panele matowe, promień około 26 px, bez ozdobnych gradientów, neonów, poświat i ciężkich obramowań. Subtelny efekt szkła dopuszczalny w nawigacji, wyszukiwarce i dialogach.
 - Przyciski kapsułkowe, pola około 16 px promienia, czytelne stany aktywne, błędy i focus. Kolor akcentu głównie w ikonach i stanach funkcjonalnych.
 - Akcenty: PULSE #D4B477, LEBERCUT #397BDF, QRGEN #EF5555, EXIF #54C9A0, LABEL STUDIO #FFDC40.
-- Wspólny pasek NOBODY. na każdej stronie, powrót do narzędzi. Strona główna: wyszukiwarka, dwa równe kafelki PULSE i LEBERCUT, pozostałe narzędzia jako lista bez osobnych paneli, spójne ikony iOS zgodnie z sekcją poniżej.
+- Wspólny pasek N. na każdej stronie i przewidywalny powrót do narzędzi. Strona główna CORE: logo N., Donate z geometrycznym krwistoczerwonym sercem #E51B32, zwięzłe wprowadzenie, pięć równorzędnych matowych kafelków; na telefonie dwa w rzędzie i ostatni na pełną szerokość. Bez wyszukiwarki, market snapshot na stronie głównej, sticky scrolla, hero marketingowego i zielonego akcentu marki. PULSE jest równorzędnym skrótem; jego dane pozostają w aplikacji. Kolory głównie w ikonach. Stopka z ukrytym terminalem.
 - Nie przywracaj REDACT, SIGNAL, COMMAND, TRACE, WALLET, GAMES bez polecenia. GRAFIK pozostaje ukryty, jeśli dostępny.
 
 ## Ikony aplikacji — zatwierdzony system iOS
-- Zastępuje wcześniejszą zasadę okrągłych ikon: wszystkie narzędzia mają spójne czarne ikony typu squircle, również na stronie głównej i docelowo w PWA.
+- Zastępuje wcześniejszą zasadę okrągłych ikon: wszystkie narzędzia mają spójne czarne ikony typu squircle dla PWA i ekranów startowych. Na stronie głównej CORE używamy samego kolorowego symbolu, bez czarnego kwadratu, zachowując jego geometrię i kolory. Nie zmieniaj oryginalnych plików ikon przy modyfikacji kafelków.
 - SVG, viewBox 0 0 120 120, tło #080808, promień 27, centralny symbol w układzie 48 × 48 skalowany 1.8 i przesunięty o 17 w obu osiach. Jednolita optyczna wielkość, marginesy i grubość linii (około 3–4 jednostek symbolu; cienkie knoty PULSE są wyjątkiem).
 - Bez ramek, neonów, poświaty, efektów 3D i napisów. Tło pozostaje jednolite #080808. Wyjątek od zakazu gradientów: wyłącznie symbole ikon mają mocno nasycony, subtelny gradient po przekątnej 45°, w układzie symbolu od (0,0) do (48,48), gradientUnits=userSpaceOnUse.
 - PULSE #FFCA00 → #FFB800: zachować oryginalną geometrię trzech świec z assets/pulse-icon.svg, nie zastępować logo Solany.
@@ -41,7 +41,8 @@ Przed każdą zmianą NOBODY lub powiązanego LEBERCUT przeczytaj ten dokument. 
 Przed publikacją sprawdź zależności DOM/JS, nawigację, zachowanie danych, mobilny układ, wydruki i brak regresji. Nie deklaruj testów, których nie wykonano. Style ekranowe nie mogą zmieniać technicznego wydruku. Zachowuj lokalne przetwarzanie i nie dodawaj zewnętrznych usług bez zgody.
 
 ## Referencje awaryjne (historia Git)
-- Strona główna MATTE: 1f47a94d936e1cff7281eda987a695d930b343e3
+- Zaakceptowana strona główna MATTE / CORE (Preview 10): d9e24bf763d4fbf13ef810f01e4385874befda48
+- Poprzednia strona główna MATTE: 1f47a94d936e1cff7281eda987a695d930b343e3
 - Wspólny CSS assets/nobody-system.css: e3a2c0f1e38800c38ae48187a00de5d8b2fc4dd9
 - QRGEN uproszczony: 572564a6291cc71476cbcc964f84c1ff70aed38a
 - LABEL STUDIO EAN: e5354e4190602a6cef191cdf1e92194823728889
