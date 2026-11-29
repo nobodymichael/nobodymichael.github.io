@@ -43,3 +43,5 @@ Sprawdzaj DOM/JS, nawigację, stan, eksport, wydruki, viewport i dostępność. 
 - Wspólna implementacja: assets/nobody-workspace.css, assets/nobody-light.css, assets/nobody-light.js; PULSE: pulse/trading.js i pulse/trading.css.
 
 - LEBERCUT light-only / grupowanie bloków: 7571e83b7b4ce435fff9a8ee5b55c65562cf9f56; lokalny styl `assets/light-workbench.css` (tylko ekran).
+
+- LEBERCUT — brzegowanie etapowe: płyta meblowa nominalnie 2800 × 2070 mm, rezerwa 20 mm na każdą krawędź (łącznie z rzazem); początkowo tylko góra i lewo, 2780 × 2050 mm po bazowaniu, gwarantowane pole formatek 2760 × 2030 mm. Prawa i dolna rezerwa pozostają przy materiale do dalszego cięcia; model WORKSHOP uwzględnia dodatkowe docięcia i ponowne załadunki. OSB 2500 × 1250 i HDF 2800 × 2070 bez domyślnego brzegowania. Rzaz 3,2 mm; rysuj osobne prostokąty odpadów i rzeczywiste szczeliny, odróżniaj bazowanie od rezerwy. Szacunki nie są instrukcją obsługi piły. Commit 9b571612f9e3839571d705d60495ce044f0ac462.
