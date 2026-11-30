@@ -45,3 +45,7 @@ Sprawdzaj DOM/JS, nawigację, stan, eksport, wydruki, viewport i dostępność. 
 - LEBERCUT light-only / grupowanie bloków: 7571e83b7b4ce435fff9a8ee5b55c65562cf9f56; lokalny styl `assets/light-workbench.css` (tylko ekran).
 
 - LEBERCUT — brzegowanie etapowe: płyta meblowa nominalnie 2800 × 2070 mm, rezerwa 20 mm na każdą krawędź (łącznie z rzazem); początkowo tylko góra i lewo, 2780 × 2050 mm po bazowaniu, gwarantowane pole formatek 2760 × 2030 mm. Prawa i dolna rezerwa pozostają przy materiale do dalszego cięcia; model WORKSHOP uwzględnia dodatkowe docięcia i ponowne załadunki. OSB 2500 × 1250 i HDF 2800 × 2070 bez domyślnego brzegowania. Rzaz 3,2 mm; rysuj osobne prostokąty odpadów i rzeczywiste szczeliny, odróżniaj bazowanie od rezerwy. Szacunki nie są instrukcją obsługi piły. Commit 9b571612f9e3839571d705d60495ce044f0ac462.
+
+
+## EMBER — eksperymentalna oprawa (01.12.2026)
+Na polecenie właściciela: ekranowa warstwa `assets/ember.css` dla strony głównej, PULSE, QRGEN, EXIF i LABEL STUDIO. Masywna typografia i gradienty ograniczone do nagłówków, dyskretne akcenty kart; zachowaj obecne ikony, kolory narzędzi, polskie UI, dane, logikę, układ mobilny/desktop i wydruki. Nie kopiuj fikcyjnych funkcji z wizualizacji. LEBERCUT: niebieska oprawa, jasny techniczny obszar pracy i wydruk bez zmian. Poprzedni pełny stan: branch `backup/pre-redesign-2026-12-01`, commit `3dc897b06f9260b0ec49d8daab665489a7445514`; analogiczna gałąź w repozytorium LEBERCUT. Warstwa eksperymentalna nie zastępuje technicznego wzorca Workspace.

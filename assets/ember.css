@@ -1,0 +1,61 @@
+/* NOBODY / EMBER — reversible screen-only theme. No layout or application logic replacement. */
+@media screen {
+body.nb-home,body:is([data-app="pulse"],[data-app="qrgen"],[data-app="exif"],[data-app="label-studio"]){
+ --nb-bg:#080809;--nb-panel:#141315;--nb-ink:#f6eee5;--nb-muted:#b2aca7;--nb-line:#353134;
+ --ember:#ff641d;--core-bg:#080809;--core-panel:#141315;--core-text:#f6eee5;--core-muted:#b2aca7;
+ color:var(--nb-ink);background:#080809!important;
+}
+body[data-app="pulse"]{--ember:#f6a63e}
+body[data-app="qrgen"]{--ember:#ff4053}
+body[data-app="exif"]{--ember:#54c9a0}
+body[data-app="label-studio"]{--ember:#ffcf40}
+body.nb-home .paper-header.nobody-header,body:is([data-app="pulse"],[data-app="qrgen"],[data-app="exif"],[data-app="label-studio"]) .paper-header.nobody-header{
+ width:min(1500px,calc(100% - 40px));max-width:none;margin-inline:auto;border-bottom:1px solid #ffffff20;background:transparent;
+}
+body.nb-home .paper-header .paper-wordmark,body[data-app] .nobody-header .paper-wordmark{color:#f6eee5}
+body.nb-home #donate-open{border:1px solid #e51b3266!important;border-radius:10px!important;background:#180e12!important;box-shadow:none!important}
+body.nb-home .core-intro,body:is([data-app="pulse"],[data-app="qrgen"],[data-app="exif"],[data-app="label-studio"]) .paper-title{
+ position:relative;isolation:isolate;overflow:hidden;border-radius:14px;
+ background:radial-gradient(ellipse 75% 65% at 75% 115%,color-mix(in srgb,var(--ember) 69%,#080809),transparent 90%),radial-gradient(ellipse 85% 50% at 15% 110%,color-mix(in srgb,var(--ember) 42%,#6b120d),transparent 92%),#080809;
+}
+body.nb-home .core-intro{padding:clamp(34px,8vh,92px) 18px clamp(36px,8vh,80px)!important;text-align:center}
+body.nb-home .core-intro h1{font:950 clamp(54px,13vw,164px)/.86 Arial,Helvetica,sans-serif;letter-spacing:-.075em;margin:12px auto 16px;max-width:none;color:#f6eee5}
+body.nb-home .core-intro .core-kicker{font:700 10px/1.5 var(--nb-font);letter-spacing:.23em;color:#e3d6c9}
+body.nb-home .core-intro p{font-size:clamp(13px,1.3vw,17px);color:#fff3e8}
+body.nb-home .core-section-head h2{color:#f6eee5}
+body.nb-home .core-tool{--card-color:#ffb800;background-color:#131214;background-image:radial-gradient(ellipse 120% 75% at 70% 115%,color-mix(in srgb,var(--card-color) 25%,transparent),transparent 87%);border:1px solid color-mix(in srgb,var(--card-color) 26%,#29272a);border-radius:14px;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--card-color) 34%,transparent)}
+body.nb-home .core-tool[href*="lebercut"]{--card-color:#008cff}
+body.nb-home .core-tool[href*="qrgen"]{--card-color:#ff3048}
+body.nb-home .core-tool[href*="exif"]{--card-color:#00db91}
+body.nb-home .core-tool[href*="label-studio"]{--card-color:#ffdc40}
+body.nb-home .core-tool:hover{background-color:#1b191a;border-color:var(--card-color)}
+body.nb-home .core-tool-text strong{font-weight:850;letter-spacing:-.025em;color:#f6eee5}
+body.nb-home .core-tool-text small{color:#bdb6af}
+body:is([data-app="pulse"],[data-app="qrgen"],[data-app="exif"],[data-app="label-studio"]) .paper-title{padding:clamp(19px,4vw,36px) clamp(14px,3vw,30px)!important;margin:12px 0 18px!important;min-width:0}
+body:is([data-app="pulse"],[data-app="qrgen"],[data-app="exif"],[data-app="label-studio"]) .paper-title h1{font:950 clamp(32px,6.6vw,82px)/.95 Arial,Helvetica,sans-serif;letter-spacing:-.06em;color:#f6eee5;overflow-wrap:normal}
+body:is([data-app="pulse"],[data-app="qrgen"],[data-app="exif"],[data-app="label-studio"]) .paper-title p{color:#f1dfd1;margin-top:8px}
+body:is([data-app="qrgen"],[data-app="exif"]) .workspace:not(.nb-desktop),body[data-app="label-studio"] #label-module:not(.nb-desktop){background-color:#141315!important;border:1px solid #393337!important;border-radius:16px!important}
+body:is([data-app="qrgen"],[data-app="exif"]) .nb-desktop .panel,body[data-app="label-studio"] #label-module.nb-desktop .ls-card,body[data-app="pulse"] #pulse-dashboard :is(.asset,.panel),body[data-app="pulse"] #pulse-trading{
+ background-color:#141315!important;border:1px solid color-mix(in srgb,var(--ember) 20%,#2d292b)!important;border-radius:14px!important;
+}
+body:is([data-app="qrgen"],[data-app="exif"]) .nb-desktop .panel,body[data-app="label-studio"] #label-module.nb-desktop .ls-card{background-image:linear-gradient(155deg,#ffffff03,transparent 55%,color-mix(in srgb,var(--ember) 6%,transparent))!important}
+body:is([data-app="qrgen"],[data-app="exif"],[data-app="label-studio"]) :is(.button,.nb-flow-nav button){border-radius:10px!important}
+body:is([data-app="qrgen"],[data-app="exif"],[data-app="label-studio"]) :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),textarea,select){border-radius:9px!important}
+body[data-app="pulse"] #pulse-dashboard .cards .asset{background-image:radial-gradient(ellipse 100% 80% at 85% 125%,color-mix(in srgb,var(--coin,var(--ember)) 13%,transparent),transparent 90%)}
+body[data-app="pulse"] #pulse-dashboard .market-grid .ratio{background-image:linear-gradient(145deg,#28221c,#141315 55%,#24262b)}
+body[data-app="pulse"] #pulse-dashboard .market-grid .panel h2{color:#f0e5d9;font-weight:750}
+body[data-app="pulse"] #pulse-dashboard .sentiment-value strong,body[data-app="pulse"] #pulse-dashboard .ratio .ratio-number{font-weight:850}
+body:is(.nb-home,[data-app="pulse"],[data-app="qrgen"],[data-app="exif"],[data-app="label-studio"]) :focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+}
+@media screen and (min-width:1001px) and (pointer:fine){
+ body.nb-home .core-tool{min-height:clamp(164px,18vh,218px);padding:20px}
+ body.nb-home .core-tool-text strong{font-size:clamp(15px,1.65vw,23px)}
+ body.nb-home .core-tools{padding-top:16px}
+}
+@media screen and (max-width:600px){
+ body.nb-home .core-intro{padding:40px 10px 35px!important}
+ body.nb-home .core-intro h1{font-size:clamp(48px,13.8vw,82px)}
+ body.nb-home .core-tool{padding:13px;border-radius:13px}
+ body:is([data-app="pulse"],[data-app="qrgen"],[data-app="exif"],[data-app="label-studio"]) .paper-title{padding:18px 12px!important}
+ body[data-app="label-studio"] .paper-title h1{font-size:clamp(26px,7vw,42px)}
+}
