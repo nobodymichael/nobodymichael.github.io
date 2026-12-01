@@ -49,3 +49,7 @@ Sprawdzaj DOM/JS, nawigację, stan, eksport, wydruki, viewport i dostępność. 
 
 ## Filmowe animacje startowe (01.12.2026)
 Zatwierdzony kierunek: dotychczasowe interfejsy Workspace i Donate bez zmian. Oddzielny ekran wejścia, rozmyte światło w kolorze narzędzia, oryginalny symbol i masywna typografia, maks. 1500 ms (LEBERCUT PRO/LITE: 3000 ms, pojedynczy ekran bez starego launchera iOS), reduced motion i brak wpływu na wydruk. LEBERCUT: własne wejście z rysunkiem technicznym i biało-niebieskim logo tarczy piły dostarczonym przez właściciela, nie zastępuje ikon PWA ani jasnego obszaru pracy. Główna raz na sesję karty; narzędzia bez powtórki przy nawigacji wstecz. Kod: assets/cinema-intro.css i assets/cinema-intro.js. Punkt powrotu przed animacjami: cf4e892f20cd547903e7aed8aebb15b5211f7a39; LEBERCUT cdd8e80221ee6f0be65f918b227bd028334a984d.
+
+
+## Industrial Premium — pełne logotypy (01.12.2026)
+Zatwierdzony drugi, płaski wariant identyfikacji: masywne pochylone liternictwo, biel/czerń i kolor narzędzia, bez separatorów, gradientów i poświaty w samym znaku. Wektorowa interpretacja zaakceptowanej planszy, osobne wersje na jasne i ciemne tło (`assets/wordmarks/`). Pełne znaki w ekranach wejścia; PULSE złote świece, QRGEN moduły, EXIF skan, LABEL STUDIO obrys etykiety, GRAFIK siatka. LEBERCUT zachowuje własny istniejący znak i 3-sekundowy rozrys. Ikony PWA, kafelki, nagłówki interfejsu, Donate i funkcjonalność bez zmian. GRAFIK pozostaje ukryty. Backup: `backup/pre-wordmarks-2026-12-01`.

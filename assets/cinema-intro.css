@@ -1,14 +1,26 @@
-/* Cinematic entrance — standalone, screen only; no layout or print changes. */
+/* Product wordmarks: flat vector geometry, cinematic light only on the launch layer. */
 @media screen{
 .nb-cinema{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:#060608;color:#f8f2ed;cursor:pointer;animation:nb-cinema-exit 1.5s linear both}
 .nb-cinema .nb-cinema-light{position:absolute;inset:-28%;z-index:-1;background:radial-gradient(ellipse 66% 40% at 45% 77%,var(--cin-hot) 0%,var(--cin-mid) 34%,transparent 77%);filter:blur(28px);animation:nb-cinema-light 1.5s cubic-bezier(.2,.7,.25,1) both}
-.nb-cinema .nb-cinema-inner{width:min(90vw,1000px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,20px);text-align:center;animation:nb-cinema-word 1.5s ease both}
-.nb-cinema .nb-cinema-icon{width:clamp(48px,9vw,86px);height:auto;display:block}
-.nb-cinema .nb-cinema-name{font:950 clamp(28px,11vw,112px)/.95 Arial,Helvetica,sans-serif;letter-spacing:-.065em;color:#f8f2ed;white-space:nowrap;max-width:100%;margin:0}
-.nb-cinema[data-kind="label-studio"] .nb-cinema-name{font-size:clamp(25px,8.5vw,100px)}
-.nb-cinema .nb-cinema-caption{font:600 clamp(9px,1.3vw,12px)/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f8f2ed}
+.nb-cinema .nb-cinema-inner{width:min(92vw,940px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);text-align:center}
+.nb-cinema .nb-product-mark{width:100%;height:auto;max-height:24vh;display:block;overflow:visible}
+.nb-cinema .nb-mark-word{animation:nb-mark-word .5s .24s cubic-bezier(.22,.7,.25,1) both;transform-box:fill-box;transform-origin:center}
+.nb-cinema .nb-mark-part{animation:nb-mark-part .32s calc(.08s + var(--i)*.055s) ease both;transform-box:fill-box;transform-origin:center}
+.nb-cinema[data-kind=pulse] .nb-mark-part{transform-origin:50% 100%;animation-name:nb-candle-rise;animation-duration:.42s}
+.nb-cinema[data-kind=qrgen] .nb-mark-part,.nb-cinema[data-kind=grafik] .nb-mark-part{animation-name:nb-module-in;animation-duration:.22s}
+.nb-cinema[data-kind=exif] .nb-mark-part{animation-name:nb-scan-focus}
+.nb-cinema[data-kind=exif] .nb-scan{animation:nb-scan-sweep .65s .08s ease both}
+.nb-cinema[data-kind="label-studio"] .nb-tag-trace{stroke-dasharray:1;stroke-dashoffset:1;animation:nb-tag-draw .55s ease both}
+.nb-cinema[data-kind="label-studio"] .nb-mark-part:first-child{animation-delay:.28s}
+.nb-cinema .nb-cinema-caption{font:600 clamp(9px,1.3vw,12px)/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f8f2ed;animation:nb-mark-part .35s .4s ease both}
+@keyframes nb-mark-word{from{opacity:0;transform:translateY(7px) scale(.98);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes nb-mark-part{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes nb-candle-rise{from{opacity:0;transform:scaleY(.08)}to{opacity:1;transform:scaleY(1)}}
+@keyframes nb-module-in{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes nb-scan-focus{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
+@keyframes nb-scan-sweep{0%{opacity:0;transform:translateY(0)}18%{opacity:1}85%{opacity:.8}100%{opacity:0;transform:translateY(65px)}}
+@keyframes nb-tag-draw{0%{stroke-dashoffset:1;opacity:1}75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @keyframes nb-cinema-light{0%{opacity:0;transform:translate(-12%,30%) rotate(-12deg)}28%,72%{opacity:1}100%{opacity:.15;transform:translate(12%,-10%) rotate(9deg)}}
-@keyframes nb-cinema-word{0%,12%{opacity:0;transform:translateY(12px) scale(.96);filter:blur(8px)}43%,78%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:scale(1.025);filter:blur(3px)}}
 @keyframes nb-cinema-exit{0%,80%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.nb-cinema{display:none!important}}
 }
