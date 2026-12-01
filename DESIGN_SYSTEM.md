@@ -53,3 +53,7 @@ Zatwierdzony kierunek: dotychczasowe interfejsy Workspace i Donate bez zmian. Od
 
 ## Industrial Premium — pełne logotypy (01.12.2026)
 Zatwierdzony drugi, płaski wariant identyfikacji: masywne pochylone liternictwo, biel/czerń i kolor narzędzia, bez separatorów, gradientów i poświaty w samym znaku. Wektorowa interpretacja zaakceptowanej planszy, osobne wersje na jasne i ciemne tło (`assets/wordmarks/`). Pełne znaki w ekranach wejścia; PULSE złote świece, QRGEN moduły, EXIF skan, LABEL STUDIO obrys etykiety, GRAFIK siatka. LEBERCUT zachowuje własny istniejący znak i 3-sekundowy rozrys. Ikony PWA, kafelki, nagłówki interfejsu, Donate i funkcjonalność bez zmian. GRAFIK pozostaje ukryty. Backup: `backup/pre-wordmarks-2026-12-01`.
+
+
+## Zatwierdzone logotypy i animacje funkcjonalne (01.12.2026)
+Zastąpiono pierwsze przybliżone kontury dokładnymi plikami SVG zaakceptowanymi pojedynczo przez właściciela: NOBODY bez sygnetu, czerwony punkt; PULSE, QRGEN, EXIF, LABEL STUDIO z precyzyjną typografią wektorową. Nie odrysowywać ani nie zmieniać ich geometrii. GRAFIK pominięty. Nowe intro 2600 ms: NOBODY typografia i kropka, PULSE wzrost świec, QRGEN skaner, EXIF analiza obrazu i symboliczne kontrole metadanych, LABEL STUDIO druk kodu kreskowego. LEBERCUT bez zmian: rozrys logo, 3000 ms. Wspólne filmowe tło i możliwość pominięcia; reduced motion, bez zmian UI, PWA, danych i druku. Poprzedni commit: 8cb1f9e22e0186126bfd3b29070768669f04e064.

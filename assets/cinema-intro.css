@@ -25,3 +25,43 @@
 @media(prefers-reduced-motion:reduce){.nb-cinema{display:none!important}}
 }
 @media print{.nb-cinema{display:none!important}}
+
+/* Approved vector artwork; distinct motion for each tool. GRAFIK remains unchanged. */
+@media screen{
+.nb-cinema:not([data-kind=grafik]){animation-duration:2.6s}
+.nb-cinema:not([data-kind=grafik]) .nb-cinema-light{animation-duration:2.6s}
+.nb-cinema:not([data-kind=grafik]) .nb-cinema-inner{width:min(90vw,1000px);gap:clamp(12px,2.4vh,24px)}
+.nb-cinema:not([data-kind=grafik]) .nb-product-mark{max-height:24vh;overflow:visible}
+.nb-cinema:not([data-kind=grafik]) .nb-cinema-caption{animation:nb-approved-fade .32s 1.15s ease both}
+.nb-cinema .nb-approved-word{animation:nb-approved-reveal .55s .85s cubic-bezier(.2,.7,.25,1) both}
+.nb-cinema[data-kind=nobody] .nb-approved-word{animation:none}
+.nb-cinema[data-kind=nobody] .nb-letter{animation:nb-brand-letter .4s calc(.18s + var(--i)*.085s) cubic-bezier(.2,.7,.25,1) both;transform-box:fill-box;transform-origin:center}
+.nb-cinema[data-kind=nobody] .nb-brand-dot{animation:nb-dot-set .34s .92s cubic-bezier(.2,.7,.25,1) both}
+.nb-cinema[data-kind=pulse] .nb-candle{animation:nb-candle-grow .56s calc(.17s + var(--i)*.20s) cubic-bezier(.2,.7,.25,1) both;transform-box:fill-box;transform-origin:center bottom}
+.nb-cinema[data-kind=qrgen] .nb-qr-frame{animation:nb-approved-fade .25s .12s both}
+.nb-cinema[data-kind=qrgen] .nb-qr-modules{animation:nb-qr-read .90s .25s linear both}
+.nb-cinema[data-kind=qrgen] .nb-qr-beam{animation:nb-qr-sweep .90s .25s linear both}
+.nb-cinema[data-kind=qrgen] .nb-approved-word{animation-delay:1.04s}
+.nb-cinema[data-kind=exif] .nb-exif-frame{animation:nb-approved-fade .30s .12s both}
+.nb-cinema[data-kind=exif] .nb-exif-image{animation:nb-image-analyze 1.2s .18s ease both}
+.nb-cinema[data-kind=exif] .nb-exif-analysis{animation:nb-analysis-clear 1.45s .14s linear both}
+.nb-cinema[data-kind=exif] .nb-exif-check{animation:nb-approved-fade .22s calc(.24s + var(--i)*.23s) both}
+.nb-cinema[data-kind=exif] .nb-approved-word{animation-delay:1.05s}
+.nb-cinema[data-kind="label-studio"] .nb-print-outline{stroke-dasharray:1;stroke-dashoffset:1;animation:nb-print-outline .55s .12s ease forwards}
+.nb-cinema[data-kind="label-studio"] .nb-print-hole{animation:nb-approved-fade .25s .55s both}
+.nb-cinema[data-kind="label-studio"] .nb-print-bars{animation:nb-barcode-print .65s .55s linear both}
+.nb-cinema[data-kind="label-studio"] .nb-print-head{animation:nb-print-travel .65s .55s linear both}
+.nb-cinema[data-kind="label-studio"] .nb-approved-word{animation-delay:.98s}
+@keyframes nb-approved-fade{from{opacity:0}to{opacity:1}}
+@keyframes nb-approved-reveal{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes nb-brand-letter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes nb-dot-set{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes nb-candle-grow{from{opacity:0;transform:scaleY(.08)}to{opacity:1;transform:scaleY(1)}}
+@keyframes nb-qr-read{from{clip-path:inset(0 0 100% 0);opacity:.2}to{clip-path:inset(0);opacity:1}}
+@keyframes nb-qr-sweep{0%{opacity:0;transform:translateY(0)}8%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(112px)}}
+@keyframes nb-image-analyze{0%{opacity:0;filter:blur(4px)}25%,60%{opacity:.35;filter:blur(1.5px)}100%{opacity:1;filter:none}}
+@keyframes nb-analysis-clear{0%{opacity:1}73%{opacity:1}100%{opacity:0}}
+@keyframes nb-print-outline{to{stroke-dashoffset:0}}
+@keyframes nb-barcode-print{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes nb-print-travel{0%{opacity:0;transform:translateX(0)}10%,85%{opacity:1}100%{opacity:0;transform:translateX(53px)}}
+}
