@@ -1,0 +1,21 @@
+{
+  "name": "NØBODY — LABEL STUDIO",
+  "short_name": "LABEL",
+  "start_url": "/label-studio/",
+  "scope": "/label-studio/",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#101010",
+  "icons": [
+    {
+      "src": "/assets/label-studio-app-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/label-studio-app-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
