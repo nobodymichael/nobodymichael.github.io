@@ -49,3 +49,31 @@ body[data-app=qrgen] .nb-desktop > .stack,body[data-app=exif] .nb-desktop > .sta
 body[data-app=qrgen] .nb-desktop .appearance-panel{padding:10px 16px}
 body[data-app=qrgen] .nb-desktop .result-panel{display:grid;gap:10px}
 }
+
+/* Vivid accents — screen only, without modifying logos or print artwork. */
+@media screen{
+:root{--nb-pulse:#FFC247;--nb-lebercut:#168AFF;--nb-qrgen:#FF405B;--nb-exif:#21E6A2;--nb-label:#FFE02E;--nb-grafik:#FFAD42;--market-up:#20E39A;--market-down:#FF435F}
+body[data-app=pulse]{--accent:#FFC247}
+body[data-app=qrgen]{--accent:#FF405B;--tool-accent:#FF405B}
+body[data-app=exif]{--accent:#21E6A2;--tool-accent:#21E6A2}
+body[data-app=label-studio]{--accent:#FFE02E;--tool-accent:#FFE02E}
+body[data-app=grafik]{--accent:#FFAD42}
+body.nb-home .core-tool[href="/pulse/"]{--vivid:#FFC247}
+body.nb-home .core-tool[href="/lebercut/"]{--vivid:#168AFF}
+body.nb-home .core-tool[href="/qrgen/"]{--vivid:#FF405B}
+body.nb-home .core-tool[href="/exif/"]{--vivid:#21E6A2}
+body.nb-home .core-tool[href="/label-studio/"]{--vivid:#FFE02E}
+body.nb-home .core-tool{background-image:linear-gradient(145deg,color-mix(in srgb,var(--vivid) 10%,transparent),transparent 65%);border-color:color-mix(in srgb,var(--vivid) 29%,#272727)}
+body.nb-home .core-tool:hover{border-color:color-mix(in srgb,var(--vivid) 68%,#272727)}
+body.nb-home .core-tool .core-tool-top>span{color:var(--vivid)}
+body[data-app=qrgen] .format-tiles .format-tile[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 15%,#19191c);border-color:var(--accent);color:var(--accent)}
+body[data-app=exif] .nb-flow .drop{border-color:color-mix(in srgb,var(--accent) 65%,#303030);background-image:linear-gradient(135deg,#21e6a216,transparent 70%)}
+body:is([data-app=qrgen],[data-app=exif],[data-app=label-studio],[data-app=grafik]) .paper-title h1{color:var(--accent)}
+body:is([data-app=qrgen],[data-app=exif],[data-app=label-studio],[data-app=grafik]) :is(button.primary,.button.primary,.nb-flow-nav button.primary):not(:disabled){background:var(--accent)!important;color:#101010!important;border-color:var(--accent)!important}
+body:is([data-app=qrgen],[data-app=exif],[data-app=label-studio]) :is(button,a)[aria-pressed=true]:not(.support-coin){border-color:var(--accent);color:var(--accent)}
+body[data-app=pulse] #pulse-dashboard .cards .asset{background-image:linear-gradient(135deg,color-mix(in srgb,var(--coin,#FFC247) 9%,transparent),transparent 65%)}
+body[data-app=pulse] #pulse-dashboard .market-grid .ratio{background-image:linear-gradient(145deg,#c9942529,#19191c 60%,#c9d5ea20)}
+body[data-app=pulse] #pulse-dashboard .ratio .ratio-number{background-image:linear-gradient(100deg,#FFD05F,#E8EDF5);background-clip:text;-webkit-background-clip:text}
+body[data-app=pulse] #pulse-dashboard .sentiment .sentiment-track{background:linear-gradient(90deg,#FF3850,#FF863B 25%,#FFD641 50%,#9CE45C 75%,#20E39A)}
+body[data-app=pulse] #pulse-dashboard .ratio .ratio-bar{background:linear-gradient(90deg,#929EAE,#F1F4FA 25%,#C8C0AE 50%,#FFD46A 78%,#C8912E)}
+}

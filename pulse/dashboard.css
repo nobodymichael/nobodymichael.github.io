@@ -64,7 +64,7 @@ body[data-app=pulse] #status{text-align:left;margin:16px 2px 6px}
 
 /* Workspace / Market motion — aligned indicator bars, actual price changes only. */
 @media screen{
- body[data-app=pulse] #pulse-dashboard{--market-up:#40CB91;--market-down:#EF626B}
+ body[data-app=pulse] #pulse-dashboard{--market-up:#20E39A;--market-down:#FF435F}
  body[data-app=pulse] #pulse-dashboard .market-grid .panel{--indicator-height:15px;justify-content:flex-start;gap:6px;min-height:180px}
  body[data-app=pulse] #pulse-dashboard .market-grid .section-title{order:0}
  body[data-app=pulse] #pulse-dashboard .market-grid h2{order:0}
@@ -87,8 +87,8 @@ body[data-app=pulse] #status{text-align:left;margin:16px 2px 6px}
  body[data-app=pulse] #pulse-dashboard .cards .asset .change.down{color:var(--market-down)}
  body[data-app=pulse] #pulse-dashboard .cards .asset.tick-up .price{animation:pulse-price-up .95s ease-out both}
  body[data-app=pulse] #pulse-dashboard .cards .asset.tick-down .price{animation:pulse-price-down .95s ease-out both}
- @keyframes pulse-price-up{0%,30%{color:#40CB91;text-shadow:0 0 15px #40CB9144}100%{color:#F5F5F5;text-shadow:none}}
- @keyframes pulse-price-down{0%,30%{color:#EF626B;text-shadow:0 0 15px #EF626B44}100%{color:#F5F5F5;text-shadow:none}}
+ @keyframes pulse-price-up{0%,30%{color:#20E39A;text-shadow:0 0 15px #20E39A44}100%{color:#F5F5F5;text-shadow:none}}
+ @keyframes pulse-price-down{0%,30%{color:#FF435F;text-shadow:0 0 15px #FF435F44}100%{color:#F5F5F5;text-shadow:none}}
  @media(prefers-reduced-motion:reduce){
  body[data-app=pulse] #pulse-dashboard .cards .asset.tick-up .price{animation:none;color:var(--market-up)}
  body[data-app=pulse] #pulse-dashboard .cards .asset.tick-down .price{animation:none;color:var(--market-down)}

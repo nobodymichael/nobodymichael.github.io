@@ -61,3 +61,6 @@ Zastąpiono pierwsze przybliżone kontury dokładnymi plikami SVG zaakceptowanym
 
 ## PULSE — mobile asset overview (02.12.2026)
 Na telefonie kliknięcie aktywa otwiera niemal pełnoekranowy natywny dialog w głębokiej czerni. Dominujący wykres liniowy z gradientem zgodnym ze zmianą zakresu, domyślnie 1M, duża ostatnia cena historyczna i zmiany obliczane wyłącznie z dostępnych odczytów, zakresy u dołu, odczyt dotykowy, zamknięcie i powrót do kafelków. Zachować opcje świec i źródeł metali oraz istniejący terminal desktop. Brak danych oznaczać, nie zastępować fikcyjną historią.
+
+## Vivid accents / mobile sheet (02.12.2026)
+Na polecenie właściciela: głęboka czerń i geometria bez zmian, bardziej nasycone akcenty ekranowe PULSE #FFC247, LEBERCUT #168AFF, QRGEN #FF405B, EXIF #21E6A2, LABEL #FFE02E, GRAFIK #FFAD42; dodatnie #20E39A, ujemne #FF435F. Layered Glow 24–30% z zachowaniem rozmiaru; subtelne stałe zabarwienie również na dotyku. Gold/Silver pozostaje metaliczny, LEBERCUT jasny, wydruki i logotypy bez zmian. PULSE mobile: górny uchwyt lub nagłówek przeciągany w dół, animacja zamknięcia albo powrotu po krótkim geście, bez X, uchwyt także dostępny jako przycisk. Wykres zachowuje własne gesty i desktop bez zmian.

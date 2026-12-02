@@ -72,3 +72,17 @@ html:has(#pt-sheet[open]){overflow:hidden}
 }
 @keyframes pt-sheet-in{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#pt-sheet[open]{animation:none!important}}
+
+/* Mobile: real drag handle, independent of chart gestures. */
+@media screen and (max-width:1000px), screen and (pointer:coarse){
+#pt-sheet #pulse-trading::before{display:none}
+#pt-sheet #pulse-trading #pt-close{position:static;order:-1;display:grid;place-items:center;align-self:center;flex:none;width:84px;height:40px;min-height:40px;margin:-5px 0 0;padding:0;border:0;border-radius:12px!important;background:transparent;box-shadow:none;touch-action:none;cursor:grab}
+#pt-sheet #pt-close span{display:block;width:40px;height:5px;border-radius:8px;background:#888}
+#pt-sheet #pt-close:active span{background:#eee}
+#pt-sheet .pt-identity{padding-right:0;touch-action:none;user-select:none;cursor:grab}
+#pt-sheet[open].pt-interacted{animation:none}
+#pt-sheet[open].pt-dragging{transition:none;will-change:transform}
+#pt-sheet[open].pt-settling{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+#pt-sheet #pulse-trading button:not(#pt-close)[aria-pressed=true]{color:#ffce55;background:#302819}
+}
+@media(prefers-reduced-motion:reduce){#pt-sheet[open].pt-settling{transition:none!important}}
