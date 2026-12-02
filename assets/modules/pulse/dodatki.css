@@ -1,0 +1,4 @@
+/* PULSE — notowania, wykresy, portfel i kolekcja. — dodatki.
+ * Zachowana kolejność kaskady CSS. Reguły wydruku pozostają niezależne od motywu.
+ */
+.nb-pulse-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.nb-pulse-extra .panel{min-width:0;padding:16px;border:0;background:var(--nb-panel,#1c1c1c);border-radius:26px;box-shadow:none;display:grid;gap:8px}.nb-pulse-extra h2{font-size:14px;margin:0}.nb-pulse-extra strong{font-size:clamp(22px,5vw,36px);color:#e4b979;font-variant-numeric:tabular-nums}.nb-pulse-extra small{font-size:11px;color:#aaa}.nb-halving{grid-column:1/-1}.nb-halving progress{width:100%;height:8px;accent-color:#f7931a}

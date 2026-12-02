@@ -1,0 +1,4 @@
+/* LABEL STUDIO — etykiety EAN, kolejka, wydruk i wyszukiwanie. — wyszukiwanie.
+ * Zachowana kolejność kaskady CSS. Reguły wydruku pozostają niezależne od motywu.
+ */
+@media screen{#label-module .ls-lookup{min-width:0;display:grid;gap:8px;padding:12px;background:#141414;border-radius:16px}#label-module .formgrid label.ls-lookup-toggle{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:12px;color:#ddd}#label-module .ls-lookup-toggle input{width:18px;height:18px;flex:none;accent-color:#ffe500}#label-module .ls-lookup-line{display:flex;align-items:center;justify-content:space-between;gap:10px}#ls-lookup-status{font-size:12px;line-height:1.4;margin:0;color:#a3a3a3;overflow-wrap:anywhere}#ls-lookup-status[data-state=ok]{color:#00eca0}#ls-lookup-link{color:#ffe500;font-size:12px;flex:none;text-decoration:none;padding:7px 10px;background:#24210c;border-radius:999px}#ls-lookup-link[hidden]{display:none!important}}

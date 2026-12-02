@@ -1,0 +1,4 @@
+/* Wspólny układ etapów QRGEN, EXIF i LABEL STUDIO.
+ * Zachowana kolejność kaskady CSS. Reguły wydruku pozostają niezależne od motywu.
+ */
+@media screen{.nb-flow{display:block!important;max-width:680px;margin:0 auto;background:#1c1c1c;border-radius:26px;padding:clamp(14px,3vw,24px)}.nb-flow [hidden]{display:none!important}.nb-flow .panel,.nb-flow .ls-card{background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important}.nb-flow .stack,.nb-flow .ls-workspace,.nb-flow .studio-grid{display:block!important}.nb-flow-nav{display:flex;gap:8px;align-items:center;margin-top:18px;flex-wrap:wrap}.nb-flow-nav button{min-height:44px;flex:1}.nb-flow-caption{color:#a3a3a3;font-size:12px;margin:0 0 16px}.nb-flow .nb-enter{animation:nb-flow-in .22s ease-out}@keyframes nb-flow-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.nb-flow .nb-enter{animation:none}}}

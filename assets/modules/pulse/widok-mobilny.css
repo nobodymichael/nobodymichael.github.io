@@ -1,0 +1,10 @@
+/* PULSE — notowania, wykresy, portfel i kolekcja. — widok-mobilny.
+ * Zachowana kolejność kaskady CSS. Reguły wydruku pozostają niezależne od motywu.
+ */
+@media screen and (max-width:1000px), screen and (pointer:coarse), screen and (pointer:none){
+ body[data-app=pulse] #pulse-dashboard #group-indicators{order:-1}
+ body[data-app=pulse] .shell>#pulse-trading{display:none!important}
+ body[data-app=pulse] #quotes>#pulse-trading{margin:12px 0 0;width:100%;box-sizing:border-box;scroll-margin-top:12px}
+ body[data-app=pulse] #pulse-dashboard .cards .asset{grid-template-areas:'name name' 'price price' 'change change' 'meta meta';grid-template-rows:auto auto auto auto;min-height:0}
+ body[data-app=pulse] #pulse-dashboard .cards .asset .spark{display:none!important}
+}

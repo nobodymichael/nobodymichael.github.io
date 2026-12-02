@@ -1,0 +1,35 @@
+/* PULSE — notowania, wykresy, portfel i kolekcja. — portfel.
+ * Zachowana kolejność kaskady CSS. Reguły wydruku pozostają niezależne od motywu.
+ */
+#pp-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#d4b477;white-space:nowrap;min-height:40px}
+#pp-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#pp-toggle[aria-pressed=true]{color:#e3c88e;background:#2b2925}
+body[data-app=pulse][data-pulse-view=portfolio] #pulse-dashboard,body[data-app=pulse][data-pulse-view=portfolio] .shell>#pulse-trading{display:none!important}
+#pulse-portfolio{grid-column:1/-1;grid-row:2;max-width:900px;width:100%;margin:0 auto;min-width:0;color:#f5f5f5}
+#pulse-portfolio .pp-summary,#pulse-portfolio .pp-list{background:#19191c;border:1px solid #303033;border-radius:22px;padding:20px;margin:0 0 14px}
+#pulse-portfolio .pp-total{font-size:clamp(34px,8vw,56px);font-weight:720;letter-spacing:-.055em;line-height:1.12;margin:7px 0;font-variant-numeric:tabular-nums}
+#pulse-portfolio small,#pp-dialog small{color:#aaa;line-height:1.45;display:block;font-size:12px}
+#pulse-portfolio .pp-result{font-size:17px;font-weight:650;margin-bottom:12px;font-variant-numeric:tabular-nums}
+#pulse-portfolio .pp-up,#pulse-portfolio small.pp-up{color:#20E39A}#pulse-portfolio .pp-down,#pulse-portfolio small.pp-down{color:#FF435F}
+#pulse-portfolio .pp-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+#pulse-portfolio h2{font-size:17px;margin:0;color:inherit}
+#pulse-portfolio button,#pp-dialog button{font:inherit;font-size:13px;border:1px solid #3b3b40;border-radius:12px;background:#28282b;color:#f5f5f5;padding:10px 13px;min-height:42px;cursor:pointer}
+#pulse-portfolio #pp-add,#pp-dialog #pp-save{background:#d4b477;color:#101010;border:0;font-weight:700}
+#pulse-portfolio .pp-entry{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:start;gap:11px;border-top:1px solid #303033;padding:15px 0}
+#pulse-portfolio .pp-entry:last-child{padding-bottom:0}
+#pulse-portfolio .pp-symbol{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#303139;color:#d4b477;font-weight:700}
+#pulse-portfolio .pp-name{font-size:15px;font-weight:650;overflow-wrap:anywhere;display:block}
+#pulse-portfolio .pp-value{text-align:right;font-size:15px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+#pulse-portfolio .pp-entry a{color:#d4b477;font-size:12px}
+#pulse-portfolio .pp-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#pulse-portfolio .pp-actions button{min-height:34px;padding:5px 9px;font-size:12px}
+#pulse-portfolio .pp-history{width:100%;height:130px;display:block;margin:12px 0}
+#pp-dialog{color:#f5f5f5;background:#19191c;border:1px solid #303033;border-radius:22px;padding:20px;width:min(470px,calc(100% - 24px));max-height:85dvh;overflow:auto;box-sizing:border-box}
+#pp-dialog::backdrop{background:#000a}#pp-dialog h2{font-size:20px;margin:0}
+#pp-dialog form{display:grid;gap:11px}#pp-dialog label{display:grid;gap:5px;font-size:13px;color:#ccc}
+#pp-dialog input,#pp-dialog select{width:100%;min-width:0;box-sizing:border-box;background:#252529;color:#f5f5f5;border:1px solid #3b3b40;border-radius:12px;padding:10px;font:inherit;min-height:44px;color-scheme:dark}
+#pp-dialog .pp-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#pp-dialog .pp-form-actions{display:flex;gap:8px}#pp-dialog .pp-form-actions button{flex:1}
+#pp-toggle:focus-visible,#pulse-portfolio button:focus-visible,#pp-dialog button:focus-visible{outline:2px solid #d4b477;outline-offset:2px}
+@media(min-width:1001px){body[data-app=pulse][data-pulse-view=portfolio] .shell>footer,body[data-app=pulse][data-pulse-view=portfolio] .shell>#status{grid-column:1/-1}}
+@media(max-width:700px){#pp-toggle{padding:8px;min-width:40px}#pp-toggle span{display:none}#pulse-portfolio .pp-summary,#pulse-portfolio .pp-list{padding:15px}#pulse-portfolio .pp-entry{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}#pulse-portfolio .pp-symbol{width:34px;height:34px}#pulse-portfolio .pp-value{font-size:13px}#pp-dialog{margin:auto auto 0;border-radius:24px 24px 0 0;width:100%;padding-bottom:max(20px,env(safe-area-inset-bottom))}}

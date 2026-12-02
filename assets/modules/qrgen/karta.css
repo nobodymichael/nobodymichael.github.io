@@ -1,0 +1,4 @@
+/* QRGEN — generator kodów i studio wydruku. — karta.
+ * Zachowana kolejność kaskady CSS. Reguły wydruku pozostają niezależne od motywu.
+ */
+@media screen{#card-preset[aria-pressed=true]{border:1px solid #ef5555;color:#ff9a9a}#card-safety{line-height:1.45;margin-top:8px}#card-safety[data-warning=true]{color:#ff9797}#card-background{min-width:0}#card-background input{max-width:100%;box-sizing:border-box}#card-background input[type=range]{accent-color:#ef5555;width:100%;padding:0}#card-background .actions{margin-top:10px}}
