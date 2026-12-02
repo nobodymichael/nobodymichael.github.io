@@ -1,5 +1,65 @@
-/* QRGEN — generator kodów i studio wydruku.
- * Moduł: etapy. Logika przeniesiona z HTML bez zmiany działania.
- * Kolejność ładowania jest określona w index.html; nie zmieniaj identyfikatorów DOM bez aktualizacji modułu.
- */
-window.addEventListener('DOMContentLoaded',()=>{const w=document.querySelector('.workspace'),g=w.querySelector('.generator-panel'),a=w.querySelector('.appearance-panel'),result=w.querySelector('.result-panel'),studio=document.getElementById('studio'),tiles=g.querySelector('.format-tiles'),fmt=g.querySelector('h2'),value=document.getElementById('value'),heading=g.querySelector('.input-heading'),msg=document.getElementById('message');w.classList.add('nb-flow');w.append(studio);const cap=document.createElement('p');cap.className='nb-flow-caption';cap.setAttribute('role','status');w.prepend(cap);const nav=document.createElement('div');nav.className='nb-flow-nav';w.append(nav);const back=document.createElement('button'),next=document.createElement('button');back.className='ghost';next.className='button';back.textContent='Wstecz';nav.append(back,next);let stage=0;const desktop=matchMedia('(min-width:1001px) and (pointer:fine)');desktop.addEventListener('change',()=>{if(desktop.matches)a.open=true;show(stage)});if(desktop.matches)a.open=true;function show(n){stage=n;w.classList.toggle('nb-desktop',desktop.matches);w.classList.toggle('nb-flow',!desktop.matches);if(desktop.matches){cap.hidden=nav.hidden=true;const printing=n===3;g.parentElement.hidden=printing;g.hidden=fmt.hidden=tiles.hidden=heading.hidden=value.hidden=msg.hidden=a.hidden=false;result.hidden=printing;studio.hidden=!printing;return}cap.hidden=nav.hidden=g.parentElement.hidden=false;cap.textContent=['1 / 3 · Format','2 / 3 · Zawartość','3 / 3 · Podgląd','Projekt wydruku'][n];g.hidden=n>1;fmt.hidden=tiles.hidden=n!==0;heading.hidden=value.hidden=msg.hidden=n!==1;a.hidden=n!==2;result.hidden=n!==2;studio.hidden=n!==3;back.hidden=n===0;back.textContent=n===1?'Format':n===2?'Zawartość':'Podgląd';next.hidden=n>=2;next.textContent=n===0?'Dalej':'Pokaż kod';next.disabled=n===1&&document.getElementById('png').disabled;const active=n<2?g:n===2?result:studio;active.classList.remove('nb-enter');void active.offsetWidth;active.classList.add('nb-enter')}tiles.addEventListener('click',e=>{if(!desktop.matches&&e.target.closest('[data-format]'))show(1)});back.onclick=()=>show(Math.max(0,stage-1));next.onclick=()=>show(stage+1);new MutationObserver(()=>{if(stage===1)next.disabled=document.getElementById('png').disabled}).observe(document.getElementById('png'),{attributes:true,attributeFilter:['disabled']});document.getElementById('open-studio').addEventListener('click',()=>show(3));document.getElementById('close-studio').addEventListener('click',()=>show(2));show(0);})
+/* QRGEN — format, zawartość, podgląd, Print Studio. */
+window.addEventListener('DOMContentLoaded', () => {
+  const $ = id => document.getElementById(id);
+  const workspace = document.querySelector('.workspace');
+  const generator = workspace.querySelector('.generator-panel');
+  const appearance = workspace.querySelector('.appearance-panel');
+  const result = workspace.querySelector('.result-panel');
+  const studio = $('studio');
+  const formats = generator.querySelector('.format-tiles');
+  const formatTitle = generator.querySelector('h2');
+  const inputTitle = generator.querySelector('.input-heading');
+  const value = $('value');
+  const message = $('message');
+  const png = $('png');
+
+  workspace.append(studio);
+  const flow = NobodyFlow.create(workspace);
+  const { caption, back, next, desktop } = flow;
+  const labels = ['1 / 3 · Format', '2 / 3 · Zawartość', '3 / 3 · Podgląd', 'Projekt wydruku'];
+  let stage = 0;
+
+  // Przełączanie widoku nie resetuje kodu ani projektu wydruku.
+  function show(n) {
+    stage = n;
+    if (flow.layout()) {
+      const printing = n === 3;
+      generator.parentElement.hidden = printing;
+      generator.hidden = formatTitle.hidden = formats.hidden = inputTitle.hidden = value.hidden = message.hidden = appearance.hidden = false;
+      result.hidden = printing;
+      studio.hidden = !printing;
+      return;
+    }
+    generator.parentElement.hidden = false;
+    caption.textContent = labels[n];
+    generator.hidden = n > 1;
+    formatTitle.hidden = formats.hidden = n !== 0;
+    inputTitle.hidden = value.hidden = message.hidden = n !== 1;
+    appearance.hidden = result.hidden = n !== 2;
+    studio.hidden = n !== 3;
+    back.hidden = n === 0;
+    back.textContent = n === 1 ? 'Format' : n === 2 ? 'Zawartość' : 'Podgląd';
+    next.hidden = n >= 2;
+    next.textContent = n === 0 ? 'Dalej' : 'Pokaż kod';
+    next.disabled = n === 1 && png.disabled;
+    NobodyFlow.enter(n < 2 ? generator : n === 2 ? result : studio);
+  }
+  desktop.addEventListener('change', () => {
+    if (desktop.matches) appearance.open = true;
+    show(stage);
+  });
+  if (desktop.matches) appearance.open = true;
+
+  // Przycisk PNG odzwierciedla poprawność wygenerowanego kodu.
+  formats.addEventListener('click', event => {
+    if (!desktop.matches && event.target.closest('[data-format]')) show(1);
+  });
+  back.onclick = () => show(Math.max(0, stage - 1));
+  next.onclick = () => show(stage + 1);
+  new MutationObserver(() => {
+    if (stage === 1) next.disabled = png.disabled;
+  }).observe(png, { attributes: true, attributeFilter: ['disabled'] });
+  $('open-studio').addEventListener('click', () => show(3));
+  $('close-studio').addEventListener('click', () => show(2));
+  show(0);
+});
