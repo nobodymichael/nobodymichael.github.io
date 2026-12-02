@@ -57,3 +57,7 @@ Zatwierdzony drugi, płaski wariant identyfikacji: masywne pochylone liternictwo
 
 ## Zatwierdzone logotypy i animacje funkcjonalne (01.12.2026)
 Zastąpiono pierwsze przybliżone kontury dokładnymi plikami SVG zaakceptowanymi pojedynczo przez właściciela: NOBODY bez sygnetu, czerwony punkt; PULSE, QRGEN, EXIF, LABEL STUDIO z precyzyjną typografią wektorową. Nie odrysowywać ani nie zmieniać ich geometrii. GRAFIK pominięty. Nowe intro 2600 ms: NOBODY typografia i kropka, PULSE wzrost świec, QRGEN skaner, EXIF analiza obrazu i symboliczne kontrole metadanych, LABEL STUDIO druk kodu kreskowego. LEBERCUT bez zmian: rozrys logo, 3000 ms. Wspólne filmowe tło i możliwość pominięcia; reduced motion, bez zmian UI, PWA, danych i druku. Poprzedni commit: 8cb1f9e22e0186126bfd3b29070768669f04e064.
+
+
+## PULSE — mobile asset overview (02.12.2026)
+Na telefonie kliknięcie aktywa otwiera niemal pełnoekranowy natywny dialog w głębokiej czerni. Dominujący wykres liniowy z gradientem zgodnym ze zmianą zakresu, domyślnie 1M, duża ostatnia cena historyczna i zmiany obliczane wyłącznie z dostępnych odczytów, zakresy u dołu, odczyt dotykowy, zamknięcie i powrót do kafelków. Zachować opcje świec i źródeł metali oraz istniejący terminal desktop. Brak danych oznaczać, nie zastępować fikcyjną historią.

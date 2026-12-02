@@ -30,3 +30,45 @@ body[data-app=pulse] #pulse-dashboard .asset[aria-current=true]{outline:1px soli
  body[data-app=pulse] #status{grid-column:1/-1}
 }
 @media print{#pulse-trading{display:none!important}}
+
+/* Mobile asset overview — independent of the desktop terminal. */
+@media screen{
+#pt-sheet{display:none}
+#pulse-trading .pt-summary,#pulse-trading #pt-close,#pulse-trading #pt-icon,#pulse-trading .pt-range-mobile{display:none}
+}
+@media screen and (max-width:1000px), screen and (pointer:coarse){
+html:has(#pt-sheet[open]){overflow:hidden}
+#pt-sheet[open]{display:flex;position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;height:calc(100dvh - max(10px,env(safe-area-inset-top)));max-height:none;box-sizing:border-box;padding:0;border:1px solid #252525;border-bottom:0;border-radius:26px 26px 0 0;background:#101010;color:#f5f5f5;overflow:hidden;animation:pt-sheet-in .26s cubic-bezier(.2,.8,.2,1) both}
+#pt-sheet::backdrop{background:#0009}
+#pt-sheet #pulse-trading{box-sizing:border-box;display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;align-self:stretch;background:transparent;color:inherit;border:0;border-radius:0;margin:0;padding:10px max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:auto}
+#pt-sheet #pulse-trading[hidden]{display:none}
+#pt-sheet #pulse-trading::before{content:'';display:block;flex:none;width:36px;height:4px;background:#515151;border-radius:4px;align-self:center;margin:0 0 9px}
+#pt-sheet .pt-top{order:0;flex:none;flex-wrap:nowrap;gap:8px}
+#pt-sheet .pt-identity{display:flex;gap:10px;align-items:center;min-width:0}
+#pt-sheet #pt-icon{display:block;flex:none}
+#pt-sheet #pt-icon .coin{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;overflow:hidden;font-size:23px}
+#pt-sheet #pt-icon svg{width:26px;height:26px}
+#pt-sheet .pt-top h2{font-size:clamp(17px,4.7vw,22px);line-height:1.15;overflow-wrap:anywhere}
+#pt-sheet #pt-close{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:44px;font-size:26px;line-height:1;padding:0;border-radius:50%!important;background:#242424;color:#f5f5f5;border:0}
+#pt-sheet #pt-mode{order:4;justify-content:center;flex:none;margin:4px 0;gap:4px}
+#pt-sheet .pt-top{display:contents}
+#pt-sheet .pt-identity{order:0;padding-right:48px;min-height:44px}
+#pt-sheet #pt-close{position:absolute;top:17px;right:max(16px,env(safe-area-inset-right))}
+#pt-sheet #pulse-trading .pt-summary{display:flex;flex-direction:column;order:1;gap:4px;margin:12px 0 5px;flex:none;font-variant-numeric:tabular-nums}
+#pt-sheet #pt-price{font-size:clamp(28px,8vw,46px);font-weight:720;letter-spacing:-.04em;line-height:1.12;overflow-wrap:anywhere}
+#pt-sheet #pt-daily,#pt-sheet #pt-period{font-size:clamp(12px,3.6vw,15px);font-weight:600;line-height:1.3}
+#pt-sheet .pt-readout{order:2;min-height:18px;font-size:11px;flex:none;margin:3px 0}
+#pt-sheet canvas{order:3;flex:1 1 0;min-height:200px;height:auto;width:100%;touch-action:none}
+#pt-sheet #pt-mode{order:5}
+#pt-sheet #pt-ranges{order:4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex:none;margin:8px 0 0}
+#pt-sheet .pt-range-desktop{display:none}
+#pt-sheet #pulse-trading .pt-range-mobile{display:inline}
+#pt-sheet #pt-metal-feed{order:6;justify-content:center;flex:none;margin:4px 0}
+#pt-sheet #pt-metal-feed[hidden]{display:none}
+#pt-sheet #pulse-trading button:not(#pt-close){min-height:36px;border:0;border-radius:10px!important;background:transparent;color:#aaa;padding:5px 8px}
+#pt-sheet #pulse-trading button[aria-pressed=true]{background:#2b2b2b;color:#f5f5f5}
+#pt-sheet #pulse-trading button:focus-visible{outline:2px solid #D4B477;outline-offset:2px}
+#pt-sheet .pt-note{order:7;flex:none;font-size:10px;line-height:1.3;margin:4px 0 0;min-height:0;color:#a3a3a3}
+}
+@keyframes pt-sheet-in{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#pt-sheet[open]{animation:none!important}}
