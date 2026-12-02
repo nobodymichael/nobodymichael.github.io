@@ -1,17 +1,77 @@
-/* CLASSIC — strona główna, wskaźniki i wsparcie projektu.
- * Moduł: wskazniki. Logika przeniesiona z HTML bez zmiany działania.
- * Kolejność ładowania jest określona w index.html; nie zmieniaj identyfikatorów DOM bez aktualizacji modułu.
- */
-(()=>{
-'use strict';const $=id=>document.getElementById(id),KEY='nobody-home-indicators-v1',TTL=300000,DAY=86400000;
-const positive=n=>typeof n==='number'&&Number.isFinite(n)&&n>0,validFear=f=>f&&Number.isInteger(f.value)&&f.value>=0&&f.value<=100&&positive(f.time),validRatio=r=>r&&positive(r.value)&&positive(r.time)&&positive(r.fetched);
-let cache={},busy=false,last=0;
-try{const c=JSON.parse(localStorage.getItem(KEY)||'{}');if(validFear(c.fear))cache.fear=c.fear;if(validRatio(c.ratio))cache.ratio=c.ratio}catch{}
-function draw(){const f=cache.fear,r=cache.ratio,now=Date.now();if(validFear(f)){const labels={'Extreme Fear':'Skrajny strach','Fear':'Strach','Neutral':'Neutralnie','Greed':'Chciwość','Extreme Greed':'Skrajna chciwość'};const n=f.value;const e=$('nb-mm-fear');e.textContent=n;const accent=n<25?'#ff3658':n<45?'#ff8b38':n<=55?'#ffd43b':n<75?'#a1f84b':'#20e39a';e.style.color=accent;e.closest('.nb-mm-part').style.setProperty('--pill-accent',accent);$('nb-mm-fear-label').textContent=labels[f.label]||'/ 100';$('nb-mm-fear-marker').hidden=false;$('nb-mm-fear-marker').style.left=n+'%';$('nb-mm-fear-state').textContent=f.stale||now-f.time>DAY*2?'Zapisane':'';$('nb-mm-fear-state').title='Alternative.me · '+new Date(f.time).toLocaleString('pl-PL')}else{$('nb-mm-fear-state').textContent=busy?'Ładowanie':'Brak danych'}
-if(validRatio(r)){$('nb-mm-ratio').textContent=r.value.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});$('nb-mm-ratio-marker').hidden=false;$('nb-mm-ratio-marker').style.left=Math.min(100,r.value/120*100)+'%';$('nb-mm-ratio-state').textContent=r.stale||now-r.fetched>TTL*2||now-r.time>DAY*3?'Zapisane':'';$('nb-mm-ratio-state').title='Gold API · '+new Date(r.time).toLocaleString('pl-PL')}else{$('nb-mm-ratio-state').textContent=busy?'Ładowanie':'Brak danych'}}
-async function json(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
-async function fear(){try{const a=(await json('https://api.alternative.me/fng/?limit=1')).data?.[0];const f={value:Number(a?.value),time:Number(a?.timestamp)*1000,label:a?.value_classification,stale:false};if(!validFear(f))throw Error('Invalid');cache.fear=f}catch{if(cache.fear)cache.fear.stale=true}}
-async function ratio(){try{const [a,b]=await Promise.all(['XAU','XAG'].map(k=>json('https://api.gold-api.com/price/'+k)));const now=Date.now(),ta=Date.parse(a.updatedAt),tb=Date.parse(b.updatedAt);if(!positive(Number(a.price))||!positive(Number(b.price))||!Number.isFinite(ta)||!Number.isFinite(tb)||Math.abs(ta-tb)>TTL*3)throw Error('Invalid');cache.ratio={value:Number(a.price)/Number(b.price),time:Math.min(ta,tb),fetched:now,stale:false}}catch{if(cache.ratio)cache.ratio.stale=true}}
-async function refresh(){if(busy||Date.now()-last<TTL)return;busy=true;last=Date.now();draw();await Promise.all([fear(),ratio()]);busy=false;try{localStorage.setItem(KEY,JSON.stringify(cache))}catch{}draw()}
-draw();refresh();setInterval(()=>{if(!document.hidden)refresh()},TTL);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+/* CLASSIC — wyświetlanie i lokalna pamięć wskaźników rynkowych. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const market = window.NobodyMarket;
+  const KEY = 'nobody-home-indicators-v1'; // Nie zmieniać bez migracji zapisów.
+  const TTL = 300000;
+  const DAY = 86400000;
+  const cache = {};
+  let busy = false;
+  let last = 0;
+
+  // Ostatnie prawidłowe wartości są dostępne także podczas awarii API.
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (market.validFear(saved.fear)) cache.fear = saved.fear;
+    if (market.validRatio(saved.ratio)) cache.ratio = saved.ratio;
+  } catch {}
+
+  function draw() {
+    const now = Date.now();
+    const f = cache.fear;
+    const r = cache.ratio;
+    if (market.validFear(f)) {
+      const n = f.value;
+      const element = $('nb-mm-fear');
+      const accent = n < 25 ? '#ff3658' : n < 45 ? '#ff8b38' :
+        n <= 55 ? '#ffd43b' : n < 75 ? '#a1f84b' : '#20e39a';
+      element.textContent = n;
+      element.style.color = accent;
+      element.closest('.nb-mm-part').style.setProperty('--pill-accent', accent);
+      $('nb-mm-fear-label').textContent = market.label(f.label) || '/ 100';
+      $('nb-mm-fear-marker').hidden = false;
+      $('nb-mm-fear-marker').style.left = n + '%';
+      $('nb-mm-fear-state').textContent = f.stale || now - f.time > DAY * 2 ? 'Zapisane' : '';
+      $('nb-mm-fear-state').title = 'Alternative.me · ' + new Date(f.time).toLocaleString('pl-PL');
+    } else {
+      $('nb-mm-fear-state').textContent = busy ? 'Ładowanie' : 'Brak danych';
+    }
+    if (market.validRatio(r)) {
+      $('nb-mm-ratio').textContent = r.value.toLocaleString('pl-PL', {
+        minimumFractionDigits: 2, maximumFractionDigits: 2
+      });
+      $('nb-mm-ratio-marker').hidden = false;
+      $('nb-mm-ratio-marker').style.left = Math.min(100, r.value / 120 * 100) + '%';
+      $('nb-mm-ratio-state').textContent = r.stale || now - r.fetched > TTL * 2 ||
+        now - r.time > DAY * 3 ? 'Zapisane' : '';
+      $('nb-mm-ratio-state').title = 'Gold API · ' + new Date(r.time).toLocaleString('pl-PL');
+    } else {
+      $('nb-mm-ratio-state').textContent = busy ? 'Ładowanie' : 'Brak danych';
+    }
+  }
+
+  async function load(key) {
+    try {
+      cache[key] = await market[key]();
+    } catch {
+      if (cache[key]) cache[key].stale = true;
+    }
+  }
+
+  // Nie pobieramy danych częściej niż co pięć minut.
+  async function refresh() {
+    if (busy || Date.now() - last < TTL) return;
+    busy = true;
+    last = Date.now();
+    draw();
+    await Promise.all([load('fear'), load('ratio')]);
+    busy = false;
+    try { localStorage.setItem(KEY, JSON.stringify(cache)); } catch {}
+    draw();
+  }
+  draw();
+  refresh();
+  setInterval(() => { if (!document.hidden) refresh(); }, TTL);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 })();

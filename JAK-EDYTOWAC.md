@@ -6,15 +6,18 @@ HTML opisuje strukturę i treść. CSS odpowiada za wygląd. JavaScript obsługu
 
 | Co chcesz zmienić | Gdzie szukać |
 |---|---|
-| Strona główna CLASSIC | index.html, assets/modules/home/ |
+| Strona główna CLASSIC | index.html, assets/modules/home/uklad.css i moduły JS |
 | Strona główna LIQUID | liquid/index.html, assets/modules/liquid/ |
 | Motyw LIQUID | assets/liquid-theme.css |
 | Aktualny wspólny układ CLASSIC | assets/nobody-workspace.css, assets/nobody-system.css, assets/lab-v2.css |
 | Nawigacja etapowa | assets/shared/flow.js oraz flow.css |
 | Włączenie motywu | assets/shared/theme-init.js |
+| Baza QRGEN, EXIF i LABEL | assets/tools.css |
+| Wskaźniki obu stron głównych | assets/shared/market-data.js |
+| Powiadomienia EXIF | assets/shared/notifications.js |
 | PULSE: notowania | assets/pulse.js, pulse/dashboard.js |
 | PULSE: wykresy | pulse/trading.js i trading.css |
-| PULSE: portfel, LUNAR, kolekcja | assets/modules/pulse/ |
+| PULSE: portfel, LUNAR, kolekcja | assets/modules/pulse/ (wspólny widok: widok.css) |
 | Kalkulatory | pulse/kalkulatory/index.html, assets/modules/calculators/ |
 | QRGEN: generowanie | assets/qrgen.js, assets/qr-engine.js |
 | QRGEN: etapy i wygląd karty | assets/modules/qrgen/ |
@@ -45,3 +48,7 @@ Uruchom w katalogu repozytorium: node scripts/sprawdz.mjs. Sprawdza lokalne odwo
 ## Stan refaktoryzacji
 
 Kod dawniej osadzony w HTML wydzielono do nazwanych modułów. Kolejność kaskady CSS pozostawiono zgodną z dotychczasową. Nie jest to jeszcze jeden nowy system stylistyczny; istniejące aktywne arkusze pozostają do scalenia po testach.
+
+## Scalenie stylów
+
+Układy CLASSIC i PULSE mają teraz większe, opisane arkusze zamiast szeregu małych nakładek. Fundament trzech kreatorów to jeden assets/tools.css. Kolejność kaskady zachowana; przed zmianą motywu sprawdź reguły wspólne i druk. Pozostałe warstwy (graphite, system, workspace, lab-v2) wymagają dalszego audytu przy wyborze nowego designu.
