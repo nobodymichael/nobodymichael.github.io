@@ -43,7 +43,7 @@ Jeśli chcesz zmienić kolor przycisku w LIQUID, najpierw sprawdź assets/liquid
 
 ## Kontrola
 
-Uruchom w katalogu repozytorium: node scripts/sprawdz.mjs. Sprawdza lokalne odwołania do zasobów siedmiu głównych stron i składnię wydzielonych skryptów. Nie zastępuje testów na iPhonie, eksportu, druku i rzeczywistych żądań API.
+Uruchom w katalogu repozytorium: node scripts/sprawdz.mjs. Sprawdza lokalne odwołania do zasobów ośmiu stron i składnię wydzielonych skryptów. Testy źródeł wskaźników: node --test scripts/market-data.test.mjs. Nie zastępuje testów na iPhonie, eksportu, druku i rzeczywistych żądań API.
 
 ## Stan refaktoryzacji
 

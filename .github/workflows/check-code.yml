@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: 22
       - name: Sprawdzenie kodu
-        run: node scripts/sprawdz.mjs
+        run: node scripts/sprawdz.mjs && node --test scripts/market-data.test.mjs
