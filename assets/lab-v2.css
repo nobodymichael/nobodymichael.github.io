@@ -46,7 +46,7 @@ body[data-lab="2"].nb-home :is(.core-tool[href="/qrgen/"],.core-tool[href="/exif
 body[data-lab="2"].nb-home .core-tool[href="/pulse/kalkulatory/"] .core-tool-icon{color:#b78aff}
 body[data-lab="2"].nb-home .core-tool:active{transform:scale(.98)}
 body[data-lab="2"].nb-home .core-footer{padding:10px 0!important;font-size:11px}
-@media(min-width:850px){body[data-lab="2"].nb-home .core-tool-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(116px,auto))}body[data-lab="2"].nb-home .core-tool[href="/label-studio/"],body[data-lab="2"].nb-home .core-tool[href="/pulse/kalkulatory/"]{grid-column:span 1}body[data-lab="2"].nb-home .core-tool-grid .core-tool{padding:18px!important}}
+@media(min-width:850px){body[data-lab="2"].nb-home .core-tool-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(116px,auto))}body[data-lab="2"].nb-home .core-tool[href="/label-studio/"],body[data-lab="2"].nb-home .core-tool[href="/pulse/kalkulatory/"]{grid-column:span 2}body[data-lab="2"].nb-home .core-tool-grid .core-tool{padding:18px!important}}
 /* PULSE — indicators first, real quote cards in a dense grid. */
 body[data-lab="2"][data-app=pulse] #pulse-dashboard{gap:12px!important}
 body[data-lab="2"][data-app=pulse] #pulse-dashboard #group-indicators{order:-3!important}
