@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p /tmp/nobody-site
           cp -r index.html manifest.webmanifest assets tools pulse qrgen exif licenses /tmp/nobody-site/
-          for dir in lebercut label-studio grafik chronos; do
+          for dir in lebercut label-studio grafik chronos liquid concept; do
             if [ -d "$dir" ]; then cp -r "$dir" /tmp/nobody-site/; fi
           done
       - uses: actions/upload-pages-artifact@v3
