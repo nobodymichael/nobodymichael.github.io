@@ -1252,4 +1252,4 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 
 module.exports = QRCode;
 
-}};const cache={};function require(n){if(!cache[n]){const m={exports:{}};cache[n]=m;modules[n](m,m.exports,require)}return cache[n].exports}const QR=require("./index");window.NobodyQR=function(text){const q=new QR(-1,0);q.addData(Array.from(new TextEncoder().encode(text),b=>String.fromCharCode(b)).join(""));q.make();return q};})();
+}};const cache={};function require(n){if(!cache[n]){const m={exports:{}};cache[n]=m;modules[n](m,m.exports,require)}return cache[n].exports}const QR=require("./index");window.NobodyQR=function(text,level="M"){const levels={L:1,M:0,Q:3,H:2};const q=new QR(-1,Object.hasOwn(levels,level)?levels[level]:0);q.addData(Array.from(new TextEncoder().encode(text),b=>String.fromCharCode(b)).join(""));q.make();return q};})();
