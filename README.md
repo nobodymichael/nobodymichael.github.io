@@ -1,47 +1,25 @@
-<div align="center">
-  <img src="assets/mark.svg" alt="NOBODY logo" width="80" height="80">
-  <h1>NOBODY.</h1>
-  <p><strong>Independent tools. Private by design.</strong></p>
-  <p><a href="https://nobodymichael.github.io/">Launch NOBODY ↗</a></p>
-  <p>PUBLIC BETA · HTML / CSS / JAVASCRIPT · CLIENT-SIDE</p>
-</div>
+# NØBODY.LAB
 
-## 01 / CREATE — QRGEN
+Statyczne narzędzia działające w przeglądarce. GitHub Pages publikuje gałąź main przez .github/workflows/pulse.yml.
 
-A versatile code generator with an integrated printing workspace.
+## Aktywne aplikacje
 
-- QR Code, Aztec, Data Matrix, Micro QR, PDF417 and linear barcodes
-- Live preview, customizable colors and PNG / SVG export
-- Interactive label editor with physical dimensions, rotation and precise positioning
-- Alignment guides, adaptive grid, snapping and a local print preset
-- A4 Print Studio with multiple copies and cutting outlines
+- [CLASSIC](https://nobodymichael.github.io/) — aktualna strona główna.
+- [LIQUID](https://nobodymichael.github.io/liquid/) — alternatywny interfejs, te same narzędzia.
+- [PULSE](https://nobodymichael.github.io/pulse/) — rynek, wskaźniki, portfel, LUNAR.
+- [Kalkulatory](https://nobodymichael.github.io/pulse/kalkulatory/) — symulacje inwestycyjne.
+- [QRGEN](https://nobodymichael.github.io/qrgen/) — kody i Print Studio.
+- [EXIF](https://nobodymichael.github.io/exif/) — lokalne czyszczenie zdjęć.
+- [LABEL STUDIO](https://nobodymichael.github.io/label-studio/) — etykiety EAN.
+- [LEBERCUT](https://nobodymichael.github.io/lebercut/) — osobne repozytorium i publikacja.
+- GRAFIK — ukryty moduł, zachowany.
 
-[Open QRGEN](https://nobodymichael.github.io/tools/qr.html)
+Stare adresy tools/qr.html, tools/exif.html i tools/pulse.html nadal przekierowują do aktualnych aplikacji.
 
-## 02 / PROTECT — EXIF
+## Utrzymanie
 
-An image metadata inspector and local privacy toolkit.
+Kod HTML/CSS/JS bez frameworka. Zasoby lokalne oraz licencje w assets/ i licenses/. PULSE pobiera publiczne dane rynkowe; operacje na zdjęciach i kodach odbywają się lokalnie. Dane użytkownika nie są zmieniane przez porządkowanie repozytorium.
 
-- Metadata inspection and GPS detection in supported EXIF blocks
-- Lossless removal of selected metadata blocks in supported JPEG, PNG and WebP files
-- Deep Clean mode with image re-encoding
-- Batch processing, before / after inspection and ZIP export
-- SHA-256 checksums, hexadecimal header preview and JSON reports
+DESIGN_SYSTEM.md pozostaje zapisem dotychczasowych decyzji; nie traktować wszystkich historycznych wariantów jako jednoczesnych wymagań. Przed usuwaniem zasobów sprawdzać odwołania w HTML, JS, CSS, manifestach i osobnym repozytorium LEBERCUT. Aktualne motywy CLASSIC i LIQUID pozostają bez zmian.
 
-[Open EXIF](https://nobodymichael.github.io/tools/exif.html)
-
-## Privacy by design
-
-Images and code content are processed in the browser. No accounts, analytics or server-side file processing. Metadata inspection is format-dependent and cannot remove private information visible in image pixels. Always review the result before sharing.
-
-## Technology
-
-HTML, CSS and JavaScript. Hosted on GitHub Pages. Code generation and archive creation use locally hosted libraries; third-party licenses are listed in `licenses/`.
-
-## Status
-
-Public beta · Active development
-
----
-
-Designed and developed by [nobodymichael](https://github.com/nobodymichael).
+Kopia stanu przed sprzątaniem: branch backup/pre-cleanup-2026-12-03. Historyczne prototypy i nieużywane generacje zasobów są dostępne w historii Git.
