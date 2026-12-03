@@ -1,0 +1,7 @@
+/* LCS — najdłuższy wspólny podciąg linii. */
+(() => {'use strict';function diff(a,b){if(a.length>1500||b.length>1500)throw Error('Limit: 1500 linii na wersję.');const n=a.length,m=b.length,w=m+1,dp=new Uint16Array((n+1)*w);for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i*w+j]=a[i]===b[j]?1+dp[(i+1)*w+j+1]:Math.max(dp[(i+1)*w+j],dp[i*w+j+1]);const out=[];let i=0,j=0;while(i<n||j<m){if(i<n&&j<m&&a[i]===b[j]){out.push([' ',a[i++]]);j++;}else if(j===m||(i<n&&dp[(i+1)*w+j]>=dp[i*w+j+1]))out.push(['-',a[i++]]);else out.push(['+',b[j++]]);}return out;}
+window.NobodyDiff=diff;
+if(typeof document==='undefined')return;
+const {$,file,run,status,stats}=Lab;for(const id of ['a','b'])$('file-'+id).onchange=async()=>{try{$(id).value=await file('file-'+id,1024*1024).text();status('Wczytano tekst.');}catch(e){status(e.message,true);}};
+run($('go'),()=>{const lines=s=>s===''?[]:s.replace(/\r\n?/g,'\n').split('\n');if($('a').value.length+$('b').value.length>1000000)throw Error('Za dużo tekstu.');const result=diff(lines($('a').value),lines($('b').value));stats($('stats'),[['Dodane',result.filter(r=>r[0]==='+').length],['Usunięte',result.filter(r=>r[0]==='-').length]]);const frag=document.createDocumentFragment();for(const [kind,line] of result){const e=document.createElement('div');e.className='diff-line '+(kind==='+'?'added':kind==='-'?'removed':'');e.textContent=kind+' '+line;frag.append(e);}$('diff').replaceChildren(frag);status('Porównano '+result.length+' linii wyniku.');});
+})();
