@@ -67,3 +67,6 @@ Na polecenie właściciela: głęboka czerń i geometria bez zmian, bardziej nas
 
 ## Aktualna decyzja właściciela — CLASSIC (03.12.2026)
 Jedynym aktywnym wyglądem pozostaje dotychczasowy CLASSIC. LIQUID i STUDIO usunięto z aktywnego kodu. Nie tworzyć kolejnych alternatywnych wariantów. Zachować funkcje wszystkich narzędzi, istniejące animacje, jasny LEBERCUT i wydruki. Nowe wektory marki `assets/brand/` pozostają do późniejszej integracji z CLASSIC; nie zmieniać wyglądu przy sprzątaniu.
+
+## MONO — zatwierdzony następca CLASSIC (03.12.2026)
+Jedyny aktywny kierunek, bez nowych adresów i przełączników. Strona główna: czarne tło #000, grafitowe panele #191919, nowy wektor NØBODY, jasna karta PULSE, kompaktowe wskaźniki u góry, cztery narzędzia w siatce i kalkulatory w dolnym wierszu. Świece w karcie PULSE to ornament, nie dane. Jeden arkusz `assets/modules/home/uklad.css`. Oryginalne funkcje, Donate, ukryty terminal i ikony narzędzi pozostają. Pozostałe aplikacje będą projektowane indywidualnie; na tym etapie bez zmian.

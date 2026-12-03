@@ -38,3 +38,5 @@ Przykład (jasne tło):
 SVG ikony aplikacji jest źródłem do eksportu PNG 180, 192, 512 px i ewentualnie maskowalnego wariantu. Nie podmieniono istniejącego manifestu ani apple-touch-icon; wdrożenie nastąpi przy przebudowie wyglądu.
 
 Nie kopiować geometrii do HTML aplikacji — odwoływać się do plików z tego katalogu.
+
+03.12.2026: wariant bez ® wdrożony w nagłówku i intro MONO; favicon wykorzystuje Ø. Ikony PWA pozostają dotychczasowe.

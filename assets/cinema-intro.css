@@ -65,3 +65,6 @@
 @keyframes nb-barcode-print{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes nb-print-travel{0%{opacity:0;transform:translateX(0)}10%,85%{opacity:1}100%{opacity:0;transform:translateX(53px)}}
 }
+
+/* Nowy znak marki: wektor z jednego źródła, bez powielania ścieżek. */
+@media screen{.nb-cinema[data-kind=nobody] img.nb-product-mark{width:min(70vw,570px);animation:nb-approved-reveal .6s .15s ease both}}
