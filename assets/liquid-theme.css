@@ -43,3 +43,51 @@ html.nb-liquid.nb-liquid-embed body .paper-title{margin-top:8px}
 html.nb-liquid body :is(.code-preview,.ls-sheet,#label-preview svg){color:#111}
 html.nb-liquid body [hidden]{display:none!important}
 }
+
+/* STUDIO — osobny wariant istniejącego motywu LIQUID. Bez zmian w CLASSIC i druku. */
+@media screen {
+  html.nb-studio body {
+    --l-radius: 22px;
+    --l-bg: #14291e;
+    --l-panel: #203b2c;
+    --l-field: #2b4938;
+    --l-ink: #eff4e9;
+    --l-accent: #d2fd39;
+    --l-muted: #c3d2c4;
+    --l-line: #ffffff24;
+  }
+  html.nb-studio body[data-app=lebercut] { --l-bg:#183047; --l-panel:#213d55; --l-field:#2b4860; }
+  html.nb-studio body[data-app=qrgen] { --l-bg:#6a2330; --l-panel:#78323e; --l-field:#893e49; }
+  html.nb-studio body[data-app=exif] { --l-bg:#274c42; --l-panel:#335e51; --l-field:#416c5c; }
+  html.nb-studio body[data-app=label-studio] { --l-bg:#ead7a0; --l-panel:#f3e4ba; --l-field:#fff4d5; --l-line:#3d312240; }
+  html.nb-studio body[data-app=calculators] { --l-bg:#493456; --l-panel:#594064; --l-field:#694d75; }
+  html.nb-studio body :is(.paper-title h1,.sectionhead h1) {
+    font-family: Arial,Helvetica,sans-serif;
+    font-weight: 400 !important;
+    letter-spacing: -.065em !important;
+  }
+  html.nb-studio body .paper-title { margin: 8px auto 18px !important; }
+  html.nb-studio body :is(.nb-flow,.workspace .panel,.ls-card,#label-module,#layout .panel,.equal,#panel) {
+    background: var(--l-panel) !important;
+    border-radius: var(--l-radius) !important;
+    border-color: var(--l-line) !important;
+  }
+  html.nb-studio body .nb-flow :is(.panel,.ls-card) { background: transparent !important; }
+  html.nb-studio body :is(.nb-flow-caption,.step,.subtle,.field,.ls-lookup-line p) { color: var(--l-muted) !important; }
+  html.nb-studio body :is(button,input,select,textarea) { font-family: Arial,Helvetica,sans-serif; }
+  html.nb-studio body :is(button.ghost,.ghost) { border-color: var(--l-line) !important; color: var(--l-ink) !important; }
+  html.nb-studio body :is(.nb-flow-nav button,.format-tile,.modebar button) { min-height: 44px; }
+  html.nb-studio body[data-app=pulse] #pulse-dashboard :is(.market-grid,.cards) { gap: 10px !important; }
+  html.nb-studio body[data-app=pulse] #pulse-dashboard #group-indicators { order: -3 !important; }
+  html.nb-studio.nb-liquid-embed body[data-app=pulse] .pulse-native-header {
+    display: flex !important;
+  }
+  html.nb-studio.nb-liquid-embed body[data-app=pulse] .pulse-native-header > a { visibility: hidden; }
+  html.nb-studio body[data-app=qrgen] .format-tiles { gap: 8px !important; }
+  html.nb-studio body[data-app=exif] .drop { border-radius: 24px !important; min-height: 170px; }
+  html.nb-studio body[data-app=label-studio] .ls-lookup { background: var(--l-field) !important; color: var(--l-ink) !important; }
+  html.nb-studio body[data-app=calculators] :is(main > h1, .tabs) { margin-top: 12px; }
+  html.nb-studio body[data-app=calculators] main > h1 span { color: var(--l-accent) !important; }
+  html.nb-studio body .nb-lit { background-image: none !important; box-shadow: none !important; }
+  html.nb-studio body [hidden] { display: none !important; }
+}

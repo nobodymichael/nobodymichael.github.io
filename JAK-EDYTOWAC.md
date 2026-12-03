@@ -52,3 +52,11 @@ Kod dawniej osadzony w HTML wydzielono do nazwanych modułów. Kolejność kaska
 ## Scalenie stylów
 
 Układy CLASSIC i PULSE mają teraz większe, opisane arkusze zamiast szeregu małych nakładek. Fundament trzech kreatorów to jeden assets/tools.css. Kolejność kaskady zachowana; przed zmianą motywu sprawdź reguły wspólne i druk. Pozostałe warstwy (graphite, system, workspace, lab-v2) wymagają dalszego audytu przy wyborze nowego designu.
+
+## STUDIO — nowy wariant wizualny
+
+- `studio/index.html` — ekran główny, bez zmian w CLASSIC i LIQUID.
+- `assets/modules/studio/widok.css` — samodzielny arkusz launchera.
+- `assets/modules/liquid/nawigacja.js` — wspólny launcher obu wariantów.
+- `assets/liquid-theme.css` — motywy narzędzi; STUDIO jest ograniczone klasą `nb-studio`.
+- `assets/brand/` — wspólne wektory. Publiczny wariant bez ®; wersje z ® pozostają w zestawie koncepcyjnym.
