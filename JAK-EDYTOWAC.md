@@ -7,13 +7,10 @@ HTML opisuje strukturę i treść. CSS odpowiada za wygląd. JavaScript obsługu
 | Co chcesz zmienić | Gdzie szukać |
 |---|---|
 | Strona główna CLASSIC | index.html, assets/modules/home/uklad.css i moduły JS |
-| Strona główna LIQUID | liquid/index.html, assets/modules/liquid/ |
-| Motyw LIQUID | assets/liquid-theme.css |
 | Aktualny wspólny układ CLASSIC | assets/nobody-workspace.css, assets/nobody-system.css, assets/lab-v2.css |
 | Nawigacja etapowa | assets/shared/flow.js oraz flow.css |
-| Włączenie motywu | assets/shared/theme-init.js |
 | Baza QRGEN, EXIF i LABEL | assets/tools.css |
-| Wskaźniki obu stron głównych | assets/shared/market-data.js |
+| Wskaźniki strony głównej | assets/shared/market-data.js |
 | Powiadomienia EXIF | assets/shared/notifications.js |
 | PULSE: notowania | assets/pulse.js, pulse/dashboard.js |
 | PULSE: wykresy | pulse/trading.js i trading.css |
@@ -29,7 +26,7 @@ HTML opisuje strukturę i treść. CSS odpowiada za wygląd. JavaScript obsługu
 
 ## Przykład
 
-Jeśli chcesz zmienić kolor przycisku w LIQUID, najpierw sprawdź assets/liquid-theme.css. Jeżeli chcesz zmienić sposób przejścia między etapami QRGEN, zajrzyj do assets/modules/qrgen/etapy.js. Jeżeli zmiana ma dotyczyć wszystkich trzech kreatorów, użyj assets/shared/flow.js.
+Jeśli chcesz zmienić układ strony głównej, najpierw sprawdź assets/modules/home/uklad.css. Jeżeli chcesz zmienić sposób przejścia między etapami QRGEN, zajrzyj do assets/modules/qrgen/etapy.js. Jeżeli zmiana ma dotyczyć wszystkich trzech kreatorów, użyj assets/shared/flow.js.
 
 ## Zasady pracy
 
@@ -43,7 +40,7 @@ Jeśli chcesz zmienić kolor przycisku w LIQUID, najpierw sprawdź assets/liquid
 
 ## Kontrola
 
-Uruchom w katalogu repozytorium: node scripts/sprawdz.mjs. Sprawdza lokalne odwołania do zasobów ośmiu stron i składnię wydzielonych skryptów. Testy źródeł wskaźników: node --test scripts/market-data.test.mjs. Nie zastępuje testów na iPhonie, eksportu, druku i rzeczywistych żądań API.
+Uruchom w katalogu repozytorium: node scripts/sprawdz.mjs. Sprawdza lokalne odwołania do zasobów siedmiu stron i składnię wydzielonych skryptów. Testy źródeł wskaźników: node --test scripts/market-data.test.mjs. Nie zastępuje testów na iPhonie, eksportu, druku i rzeczywistych żądań API.
 
 ## Stan refaktoryzacji
 
@@ -53,10 +50,5 @@ Kod dawniej osadzony w HTML wydzielono do nazwanych modułów. Kolejność kaska
 
 Układy CLASSIC i PULSE mają teraz większe, opisane arkusze zamiast szeregu małych nakładek. Fundament trzech kreatorów to jeden assets/tools.css. Kolejność kaskady zachowana; przed zmianą motywu sprawdź reguły wspólne i druk. Pozostałe warstwy (graphite, system, workspace, lab-v2) wymagają dalszego audytu przy wyborze nowego designu.
 
-## STUDIO — nowy wariant wizualny
-
-- `studio/index.html` — ekran główny, bez zmian w CLASSIC i LIQUID.
-- `assets/modules/studio/widok.css` — samodzielny arkusz launchera.
-- `assets/modules/liquid/nawigacja.js` — wspólny launcher obu wariantów.
-- `assets/liquid-theme.css` — motywy narzędzi; STUDIO jest ograniczone klasą `nb-studio`.
-- `assets/brand/` — wspólne wektory. Publiczny wariant bez ®; wersje z ® pozostają w zestawie koncepcyjnym.
+## Jedyny aktywny wygląd (03.12.2026)
+CLASSIC jest jedynym interfejsem. Nie przywracać alternatywnych launcherów ani przełączników motywu bez wyraźnej decyzji właściciela. Wektory marki znajdują się w `assets/brand/`; nie podmieniono aktualnego logo ani ikon.

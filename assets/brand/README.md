@@ -21,7 +21,7 @@ Symbol ® oznacza zarejestrowany znak towarowy. Do czasu potwierdzenia rejestrac
 
 - Ciemny znak: `#161B19`
 - Jasny znak: `#F5F5F5`
-- Tło LIQUID: `#E1E2DB`
+- Jasne tło pomocnicze: `#E1E2DB`
 - Tło ciemne: `#0A0A0A`
 
 ## Zasady

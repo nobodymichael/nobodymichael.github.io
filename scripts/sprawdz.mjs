@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pages = ['index.html', 'pulse/index.html', 'qrgen/index.html', 'exif/index.html',
-  'label-studio/index.html', 'pulse/kalkulatory/index.html', 'liquid/index.html', 'studio/index.html', 'tools/grafik/index.html'];
+  'label-studio/index.html', 'pulse/kalkulatory/index.html', 'tools/grafik/index.html'];
 const errors = [];
 let references = 0, scripts = 0;
 for (const page of pages) {

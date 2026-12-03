@@ -64,3 +64,6 @@ Na telefonie kliknięcie aktywa otwiera niemal pełnoekranowy natywny dialog w g
 
 ## Vivid accents / mobile sheet (02.12.2026)
 Na polecenie właściciela: głęboka czerń i geometria bez zmian, bardziej nasycone akcenty ekranowe PULSE #FFC247, LEBERCUT #168AFF, QRGEN #FF405B, EXIF #21E6A2, LABEL #FFE02E, GRAFIK #FFAD42; dodatnie #20E39A, ujemne #FF435F. Layered Glow 24–30% z zachowaniem rozmiaru; subtelne stałe zabarwienie również na dotyku. Gold/Silver pozostaje metaliczny, LEBERCUT jasny, wydruki i logotypy bez zmian. PULSE mobile: górny uchwyt lub nagłówek przeciągany w dół, animacja zamknięcia albo powrotu po krótkim geście, bez X, uchwyt także dostępny jako przycisk. Wykres zachowuje własne gesty i desktop bez zmian.
+
+## Aktualna decyzja właściciela — CLASSIC (03.12.2026)
+Jedynym aktywnym wyglądem pozostaje dotychczasowy CLASSIC. LIQUID i STUDIO usunięto z aktywnego kodu. Nie tworzyć kolejnych alternatywnych wariantów. Zachować funkcje wszystkich narzędzi, istniejące animacje, jasny LEBERCUT i wydruki. Nowe wektory marki `assets/brand/` pozostają do późniejszej integracji z CLASSIC; nie zmieniać wyglądu przy sprzątaniu.

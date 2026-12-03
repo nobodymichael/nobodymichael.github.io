@@ -5,7 +5,6 @@ Statyczne narzędzia działające w przeglądarce. GitHub Pages publikuje gałą
 ## Aktywne aplikacje
 
 - [CLASSIC](https://nobodymichael.github.io/) — aktualna strona główna.
-- [LIQUID](https://nobodymichael.github.io/liquid/) — alternatywny interfejs, te same narzędzia.
 - [PULSE](https://nobodymichael.github.io/pulse/) — rynek, wskaźniki, portfel, LUNAR.
 - [Kalkulatory](https://nobodymichael.github.io/pulse/kalkulatory/) — symulacje inwestycyjne.
 - [QRGEN](https://nobodymichael.github.io/qrgen/) — kody i Print Studio.
@@ -20,6 +19,6 @@ Stare adresy tools/qr.html, tools/exif.html i tools/pulse.html nadal przekierowu
 
 Kod HTML/CSS/JS bez frameworka. Zasoby lokalne oraz licencje w assets/ i licenses/. PULSE pobiera publiczne dane rynkowe; operacje na zdjęciach i kodach odbywają się lokalnie. Dane użytkownika nie są zmieniane przez porządkowanie repozytorium.
 
-DESIGN_SYSTEM.md pozostaje zapisem dotychczasowych decyzji; nie traktować wszystkich historycznych wariantów jako jednoczesnych wymagań. Przed usuwaniem zasobów sprawdzać odwołania w HTML, JS, CSS, manifestach i osobnym repozytorium LEBERCUT. Aktualne motywy CLASSIC i LIQUID pozostają bez zmian.
+DESIGN_SYSTEM.md pozostaje zapisem dotychczasowych decyzji; nie traktować wszystkich historycznych wariantów jako jednoczesnych wymagań. Przed usuwaniem zasobów sprawdzać odwołania w HTML, JS, CSS, manifestach i osobnym repozytorium LEBERCUT. Jedynym aktywnym interfejsem jest CLASSIC. Eksperymentalne warianty usunięto z main; ich kod pozostaje w historii Git.
 
 Kopia stanu przed sprzątaniem: branch backup/pre-cleanup-2026-12-03. Historyczne prototypy i nieużywane generacje zasobów są dostępne w historii Git.
