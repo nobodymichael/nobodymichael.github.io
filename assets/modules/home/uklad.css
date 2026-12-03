@@ -34,20 +34,6 @@ button { cursor: pointer; }
 #donate-open:hover { background: #2b141b; }
 #main { display: grid; gap: var(--gap); }
 
-/* Dwa najważniejsze wskaźniki pozostają nad narzędziami. */
-.nb-market-mini { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--gap); }
-.nb-mm-part { display: block; min-width: 0; padding: 14px 16px; border-radius: var(--radius); background: var(--panel); }
-.nb-mm-content { display: grid; gap: 5px; min-width: 0; }
-.nb-mm-heading { color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .045em; text-transform: uppercase; }
-.nb-mm-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
-.nb-mm-line strong { font-size: clamp(28px,6.8vw,42px); font-weight: 550; letter-spacing: -.065em; line-height: 1; font-variant-numeric: tabular-nums; }
-.nb-mm-detail, .nb-mm-state { color: var(--muted); font-size: 10px; }
-.nb-mm-state:empty { display: none; }
-.nb-mm-gold strong { color: var(--ink); }
-.nb-mm-track { position: relative; display: block; height: 6px; border-radius: 10px; margin: 6px 3px 1px; background: linear-gradient(90deg,#ff405b,#ffc247,#21e6a2); }
-.nb-mm-gold .nb-mm-track { background: linear-gradient(90deg,#c9cdd5,#d7a93e); }
-.nb-mm-track i { position: absolute; width: 4px; height: 12px; top: -3px; background: #fff; border-radius: 2px; box-shadow: 0 0 0 1px #0005; transform: translateX(-50%); }
-
 /* Siatka: PULSE jako wyróżniona przestrzeń, cztery narzędzia i kalkulatory. */
 .mono-apps, .mono-grid { display: grid; gap: var(--gap); }
 .mono-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -115,11 +101,9 @@ dialog input { width: 100%; padding: 12px; border: 1px solid var(--line); backgr
   .mono-pulse-body svg { width: 42%; }
   .mono-calc { grid-column: 1/-1; }
   .mono-grid .core-tool { min-height: 136px; }
-  .nb-mm-part { padding: 16px 21px; }
 }
 @media (max-width: 380px) {
   :root { --gap: 8px; --radius: 18px; }
-  .nb-mm-part { padding: 11px 12px; }
   .core-tool { padding: 12px; min-height: 109px; gap: 10px; }
   .core-tool-icon { width: 36px; height: 36px; }
   .mono-pulse { min-height: 112px; }

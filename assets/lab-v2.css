@@ -52,7 +52,6 @@ body[data-lab="2"][data-app=pulse] #pulse-dashboard{gap:12px!important}
 body[data-lab="2"][data-app=pulse] #pulse-dashboard #group-indicators{order:-3!important}
 body[data-lab="2"][data-app=pulse] #pulse-dashboard .pd-filter{order:-2!important}
 body[data-lab="2"][data-app=pulse] #pulse-dashboard .market-grid>.panel:not([hidden]){background:#141414!important;background-image:none!important;border:0!important;border-radius:20px!important;padding:12px!important;gap:5px!important}
-body[data-lab="2"][data-app=pulse] #pulse-dashboard .market-grid .pd-gauge{max-width:132px}
 body[data-lab="2"][data-app=pulse] #pulse-dashboard .market-grid .ratio-number{font-size:clamp(25px,7vw,43px)!important;color:#ffc400}
 body[data-lab="2"][data-app=pulse] #pulse-dashboard .cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
 body[data-lab="2"][data-app=pulse] #pulse-dashboard .cards .asset:not([hidden]):not(.pulse-tvc-asset){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:'name name' 'price price' 'spark spark' 'change change' 'meta meta'!important;gap:4px!important;min-width:0;min-height:0;padding:12px!important;border-radius:18px!important;background:#141414!important;box-shadow:none!important}

@@ -55,3 +55,6 @@ CLASSIC jest jedynym interfejsem. Nie przywracać alternatywnych launcherów ani
 
 ## MONO — strona główna
 `index.html` i `assets/modules/home/uklad.css` to jedyne źródła układu strony głównej. Usunięto dawne lokalne arkusze oraz odwołania do wspólnych warstw stylistycznych tylko na stronie głównej. Wskaźniki i Donate zachowują osobne moduły JS. Logo oraz favicon pochodzą z `assets/brand/`. Wspólne style innych aplikacji pozostają bez zmian.
+
+## Wspólne karty rynku
+`assets/shared/market-indicators.css` odpowiada za wygląd dwóch wskaźników w obu widokach. HTML i identyfikatory danych pozostają osobne, bez zmiany mechanizmów pobierania danych.

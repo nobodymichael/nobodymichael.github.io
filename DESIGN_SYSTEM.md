@@ -70,3 +70,6 @@ Jedynym aktywnym wyglądem pozostaje dotychczasowy CLASSIC. LIQUID i STUDIO usun
 
 ## MONO — zatwierdzony następca CLASSIC (03.12.2026)
 Jedyny aktywny kierunek, bez nowych adresów i przełączników. Strona główna: czarne tło #000, grafitowe panele #191919, nowy wektor NØBODY, jasna karta PULSE, kompaktowe wskaźniki u góry, cztery narzędzia w siatce i kalkulatory w dolnym wierszu. Świece w karcie PULSE to ornament, nie dane. Jeden arkusz `assets/modules/home/uklad.css`. Oryginalne funkcje, Donate, ukryty terminal i ikony narzędzi pozostają. Pozostałe aplikacje będą projektowane indywidualnie; na tym etapie bez zmian.
+
+## MONO — wspólne wskaźniki (03.12.2026)
+Karty Fear & Greed i Gold/Silver mają ten sam kompaktowy układ na stronie głównej i w PULSE, ze wspólnym arkuszem `assets/shared/market-indicators.css`. Bez obrotomierza i ilustracji sztabek. PULSE zachowuje źródło, datę odczytu, zapisane dane, skalę F&G 0–100 i ratio 0–120+ oraz konfigurację widoczności. Pozostały interfejs PULSE bez zmian.
