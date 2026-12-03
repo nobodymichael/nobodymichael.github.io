@@ -22,3 +22,6 @@ Kod HTML/CSS/JS bez frameworka. Zasoby lokalne oraz licencje w assets/ i license
 DESIGN_SYSTEM.md pozostaje zapisem dotychczasowych decyzji; nie traktować wszystkich historycznych wariantów jako jednoczesnych wymagań. Przed usuwaniem zasobów sprawdzać odwołania w HTML, JS, CSS, manifestach i osobnym repozytorium LEBERCUT. Jedynym aktywnym interfejsem jest CLASSIC. Eksperymentalne warianty usunięto z main; ich kod pozostaje w historii Git.
 
 Kopia stanu przed sprzątaniem: branch backup/pre-cleanup-2026-12-03. Historyczne prototypy i nieużywane generacje zasobów są dostępne w historii Git.
+
+## Laboratorium
+[PAPER, TRAIL, VERIFY, PIXEL, MATCH, CIPHER, ALLOY](https://nobodymichael.github.io/tools/lab/) — lokalne narzędzia w stylu MONO. CIPHER jest eksperymentalny. ALLOY porównuje oferty na podstawie cen ręcznych lub odczytu Gold API w USD.

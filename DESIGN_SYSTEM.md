@@ -73,3 +73,6 @@ Jedyny aktywny kierunek, bez nowych adresów i przełączników. Strona główna
 
 ## MONO — wspólne wskaźniki (03.12.2026)
 Karty Fear & Greed i Gold/Silver mają ten sam kompaktowy układ na stronie głównej i w PULSE, ze wspólnym arkuszem `assets/shared/market-indicators.css`. Bez obrotomierza i ilustracji sztabek. PULSE zachowuje źródło, datę odczytu, zapisane dane, skalę F&G 0–100 i ratio 0–120+ oraz konfigurację widoczności. Pozostały interfejs PULSE bez zmian.
+
+## Laboratorium MONO (03.12.2026)
+Siedem narzędzi w zwartym katalogu pod `/tools/lab/`; ALLOY także w PULSE. Każde ma osobny znak i akcent, wspólny `assets/lab/base.css`, bez frameworka i alternatywnych motywów. Przetwarzanie lokalne; tylko ALLOY na żądanie pobiera spot. CIPHER eksperymentalny, bez niezależnego audytu. Nie zmieniać funkcji istniejących aplikacji.

@@ -58,3 +58,6 @@ CLASSIC jest jedynym interfejsem. Nie przywracać alternatywnych launcherów ani
 
 ## Wspólne karty rynku
 `assets/shared/market-indicators.css` odpowiada za wygląd dwóch wskaźników w obu widokach. HTML i identyfikatory danych pozostają osobne, bez zmiany mechanizmów pobierania danych.
+
+## Laboratorium
+Katalog `tools/lab/index.html`. Narzędzia `tools/{paper,trail,verify,pixel,match,cipher}/index.html` i `pulse/alloy/index.html`. Każde ma osobny skrypt `assets/lab/<nazwa>.js` oraz SVG; wspólne funkcje w core.js i wygląd w base.css. PAPER ma niezależne reguły druku w paper.css. Testy: `node --test scripts/lab.test.mjs`. MATCH obsługuje UTF-8, nie PDF/DOCX. CIPHER ma własny wersjonowany format NBY1, nie jest audytowany; nie zmieniać formatu bez kompatybilnego dekodera.
