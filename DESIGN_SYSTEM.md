@@ -76,3 +76,7 @@ Karty Fear & Greed i Gold/Silver mają ten sam kompaktowy układ na stronie gł�
 
 ## Laboratorium MONO (03.12.2026)
 Siedem narzędzi w zwartym katalogu pod `/tools/lab/`; ALLOY także w PULSE. Każde ma osobny znak i akcent, wspólny `assets/lab/base.css`, bez frameworka i alternatywnych motywów. Przetwarzanie lokalne; tylko ALLOY na żądanie pobiera spot. CIPHER eksperymentalny, bez niezależnego audytu. Nie zmieniać funkcji istniejących aplikacji.
+
+
+## Laboratorium MONO — rozszerzenie (04.12.2026)
+BUILD (pomarańcz), SHIFT (turkus) i LINK (fiolet) — trzy lokalne narzędzia, wspólny base.css, osobne symbole. Katalog zawiera dziesięć pozycji. Bez zmiany układu głównej, PULSE i istniejących aplikacji. Bez usług zewnętrznych. BUILD to szacunek materiału, SHIFT kalkulator czasu, LINK usuwa tylko wybrane parametry śledzące.
