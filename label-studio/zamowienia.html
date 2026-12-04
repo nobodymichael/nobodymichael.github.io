@@ -18,6 +18,10 @@ body[data-app=label-studio]{background:#08080a;color:#f5f5f5;margin:0;font:16px 
 .order-card label{display:grid;gap:6px;color:#ddd;font-size:13px}
 .order-card input,.order-card select{box-sizing:border-box;width:100%;min-height:48px;border:1px solid #444;border-radius:12px;background:#101010;color:#fff;padding:10px 12px;font:16px system-ui;color-scheme:dark}
 .order-card input:focus,.order-card select:focus{outline:2px solid #ffe02e;outline-offset:2px}
+.order-number{display:flex;align-items:center;gap:10px;background:#101010;border:1px solid #444;border-radius:12px;padding:0 12px;min-width:0;color:#ffe02e;font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}
+.order-card .order-number input{border:0;background:transparent;padding:10px 0;min-width:0;flex:1;font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}
+.order-number:focus-within{outline:2px solid #ffe02e;outline-offset:2px}
+.order-card .order-number input:focus{outline:none}
 .order-card .order-check{display:flex;align-items:center;gap:8px}
 .order-check input{width:20px;min-height:20px;accent-color:#ffe02e}
 .order-card button{min-height:48px;border:0;border-radius:12px;font:700 16px system-ui;background:#ffe02e;color:#111;cursor:pointer}
@@ -40,16 +44,16 @@ body[data-app=label-studio]{background:#08080a;color:#f5f5f5;margin:0;font:16px 
 <div class="order-grid">
 <section class="order-card"><h2>Nowa etykieta</h2>
 <form id="order-form" autocomplete="off">
-<label>Numer zamówienia<input id="order-no" inputmode="numeric" pattern="[0-9]{1,16}" maxlength="16" required placeholder="180…" autocomplete="off"></label>
+<label>Numer zamówienia<span class="order-number"><span aria-hidden="true">180</span><input id="order-no" aria-label="Ostatnie siedem cyfr numeru zamówienia po prefiksie 180" inputmode="numeric" pattern="[0-9]{7}" maxlength="10" required placeholder="0000000" autocomplete="off" title="Wpisz siedem cyfr po 180 lub wklej pełny numer"></span></label>
 <label>Data (opcjonalna)<input id="order-date" type="date"></label>
 <label>Liczba paczek (opcjonalna)<input id="order-qty" type="number" min="1" max="500" step="1" placeholder="Bez numeracji"></label>
-<details id="second-order"><summary style="cursor:pointer;padding:12px 0;font-weight:700">+ Drugie zamówienie (opcjonalnie)</summary><div style="display:grid;gap:14px;padding-top:8px"><label>Numer drugiego zamówienia<input id="order-no-2" inputmode="numeric" pattern="[0-9]{1,16}" maxlength="16" placeholder="180…" autocomplete="off"></label><label>Data drugiego zamówienia (opcjonalna)<input id="order-date-2" type="date"></label><label>Liczba paczek drugiego zamówienia (opcjonalna)<input id="order-qty-2" type="number" min="1" max="500" step="1" placeholder="Bez numeracji"></label></div></details><p class="order-muted" style="margin:0">A4 pionowo · maks. 2 etykiety na arkuszu · u góry każdej 35 mm wolnego miejsca na naklejkę.</p>
+<details id="second-order"><summary style="cursor:pointer;padding:12px 0;font-weight:700">+ Drugie zamówienie (opcjonalnie)</summary><div style="display:grid;gap:14px;padding-top:8px"><label>Numer drugiego zamówienia<span class="order-number"><span aria-hidden="true">180</span><input id="order-no-2" aria-label="Ostatnie siedem cyfr drugiego zamówienia po prefiksie 180" inputmode="numeric" pattern="[0-9]{7}" maxlength="10" placeholder="0000000" autocomplete="off" title="Wpisz siedem cyfr po 180 lub wklej pełny numer"></span></label><label>Data drugiego zamówienia (opcjonalna)<input id="order-date-2" type="date"></label><label>Liczba paczek drugiego zamówienia (opcjonalna)<input id="order-qty-2" type="number" min="1" max="500" step="1" placeholder="Bez numeracji"></label></div></details><p class="order-muted" style="margin:0">A4 pionowo · maks. 2 etykiety na arkuszu · u góry każdej 35 mm wolnego miejsca na naklejkę.</p>
 <label class="order-check"><input id="order-cut" type="checkbox" checked> Linie cięcia</label>
 <button id="order-print" type="submit" disabled>Drukuj A4</button>
 <p id="order-status" role="status" class="order-muted">Wpisz numer zamówienia.</p>
 </form>
 </section>
-<section class="order-card"><h2>Podgląd wydruku</h2><div id="order-preview"><span style="color:#333">Wpisz numer zamówienia</span></div><p id="order-count" class="order-muted"></p><p class="order-muted">Wydruk czarno-biały, dwa poziome pola na A4. Skala 100%, bez nagłówków i stopek. Kod 128 zawiera dokładnie wpisany numer. Sprawdź pierwszy wydruk skanerem.</p></section>
+<section class="order-card"><h2>Podgląd wydruku</h2><div id="order-preview"><span style="color:#333">Wpisz numer zamówienia</span></div><p id="order-count" class="order-muted"></p><p class="order-muted">Wydruk czarno-biały, dwa poziome pola na A4. Skala 100%, bez nagłówków i stopek. Kod 128 zawiera pełny dziesięciocyfrowy numer z prefiksem 180. Sprawdź pierwszy wydruk skanerem.</p></section>
 </div><p class="order-muted">Numery zamówień są przetwarzane wyłącznie lokalnie i nie są zapisywane.</p>
 </main>
 <script>
@@ -71,8 +75,8 @@ function encode(value){
   return [...values,checksum,106];
 }
 function readOrder(nField,dField,qField){
-  const n=nField.value.trim(),d=dField.value,q=qField.value===''?null:Number(qField.value);
-  return {n,d,q,valid:/^[0-9]{1,16}$/.test(n)&&dField.validity.valid&&qField.validity.valid&&(q===null||Number.isInteger(q)&&q>=1&&q<=500)};
+  const suffix=nField.value.trim(),n=suffix?'180'+suffix:'',d=dField.value,q=qField.value===''?null:Number(qField.value);
+  return {n,d,q,valid:/^180[0-9]{7}$/.test(n)&&dField.validity.valid&&qField.validity.valid&&(q===null||Number.isInteger(q)&&q>=1&&q<=500)};
 }
 const secondNumber=$('order-no-2'),secondDate=$('order-date-2'),secondQty=$('order-qty-2');
 function state(){
@@ -107,9 +111,27 @@ function render(){
   const all=s.valid?items(s):[];
   preview.innerHTML=s.valid?page(all.slice(0,2),cut.checked):'<span style="color:#333">Wpisz poprawny numer zamówienia</span>';
   $('order-count').textContent=s.valid?all.length+' etykiet · '+Math.ceil(all.length/2)+' ark. A4':'';
-  status.textContent=s.valid?'Gotowe do wydruku.':number.value?'Sprawdź numer, datę i liczbę paczek.':'Wpisz numer zamówienia.';
+  status.textContent=s.valid?'Gotowe do wydruku.':number.value?'Numer musi zawierać 180 i siedem cyfr. Sprawdź również opcjonalne pola.':'Wpisz siedem cyfr po prefiksie 180.';
 }
-for(const field of [number,secondNumber])field.addEventListener('input',()=>{field.value=field.value.replace(/[^0-9]/g,'').slice(0,16)});
+// Wpisujemy siedem cyfr; pełny numer z poprawnym prefiksem można też wkleić lub zeskanować.
+function suffixOf(value){
+  const v=value.trim();
+  return /^180[0-9]{7}$/.test(v)?v.slice(3):v;
+}
+for(const field of [number,secondNumber]){
+  field.addEventListener('input',()=>{field.value=suffixOf(field.value)});
+  field.addEventListener('paste',event=>{
+    const value=event.clipboardData?.getData('text');
+    if(value===undefined||value===null)return;
+    const trimmed=value.trim();
+    if(/^[0-9]{7}$/.test(trimmed)||/^180[0-9]{7}$/.test(trimmed)){
+      event.preventDefault();field.value=suffixOf(trimmed);render();
+    }else if(trimmed.length>=10){
+      // Nie pozwalamy obciąć błędnego pełnego numeru do siedmiu cyfr.
+      event.preventDefault();field.value='';render();status.textContent='Wklej poprawny numer: 180 i siedem cyfr.';
+    }
+  });
+}
 form.addEventListener('input',render);form.addEventListener('change',render);
 second.addEventListener('toggle',()=>{if(second.open)secondNumber.focus();});
 form.addEventListener('submit',e=>{
