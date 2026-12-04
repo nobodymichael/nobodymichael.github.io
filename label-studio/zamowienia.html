@@ -24,7 +24,10 @@ body[data-app=label-studio]{background:#08080a;color:#f5f5f5;margin:0;font:16px 
 .order-card button:disabled{opacity:.45;cursor:default}
 .order-muted{font-size:13px;color:#a3a3a3;line-height:1.5}
 #order-preview{background:#eee;border-radius:12px;padding:12px;display:grid;place-items:center;min-height:150px}
-#order-preview svg{display:block;width:100%;max-width:440px;height:auto;background:white}
+#order-preview .order-sheet{width:100%;max-width:440px;aspect-ratio:190/277;background:#fff;position:relative;display:grid;grid-template-rows:1fr 1fr}
+#order-preview .order-half{overflow:hidden;min-height:0}
+#order-preview .order-half>svg{display:block;width:100%;height:100%;background:white}
+#order-preview .order-cutline{position:absolute;top:50%;left:0;right:0;border-top:1px dashed #555}
 #order-count{margin-top:12px}
 @media(max-width:720px){.order-grid{grid-template-columns:1fr}.order-card{padding:16px}}
 </style>
@@ -40,20 +43,20 @@ body[data-app=label-studio]{background:#08080a;color:#f5f5f5;margin:0;font:16px 
 <label>Numer zamówienia<input id="order-no" inputmode="numeric" pattern="[0-9]{1,16}" maxlength="16" required placeholder="180…" autocomplete="off"></label>
 <label>Data (opcjonalna)<input id="order-date" type="date"></label>
 <label>Liczba paczek (opcjonalna)<input id="order-qty" type="number" min="1" max="500" step="1" placeholder="Bez numeracji"></label>
-<label>Format etykiety<select id="order-size"><option value="90,55">90 × 55 mm</option><option value="70,45">70 × 45 mm</option><option value="100,60">100 × 60 mm</option><option value="120,70">120 × 70 mm</option></select></label>
+<details id="second-order"><summary style="cursor:pointer;padding:12px 0;font-weight:700">+ Drugie zamówienie (opcjonalnie)</summary><div style="display:grid;gap:14px;padding-top:8px"><label>Numer drugiego zamówienia<input id="order-no-2" inputmode="numeric" pattern="[0-9]{1,16}" maxlength="16" placeholder="180…" autocomplete="off"></label><label>Data drugiego zamówienia (opcjonalna)<input id="order-date-2" type="date"></label><label>Liczba paczek drugiego zamówienia (opcjonalna)<input id="order-qty-2" type="number" min="1" max="500" step="1" placeholder="Bez numeracji"></label></div></details><p class="order-muted" style="margin:0">A4 pionowo · maks. 2 etykiety na arkuszu · u góry każdej 35 mm wolnego miejsca na naklejkę.</p>
 <label class="order-check"><input id="order-cut" type="checkbox" checked> Linie cięcia</label>
 <button id="order-print" type="submit" disabled>Drukuj A4</button>
 <p id="order-status" role="status" class="order-muted">Wpisz numer zamówienia.</p>
 </form>
 </section>
-<section class="order-card"><h2>Podgląd wydruku</h2><div id="order-preview"><span style="color:#333">Wpisz numer zamówienia</span></div><p id="order-count" class="order-muted"></p><p class="order-muted">Wydruk czarno-biały. Skala 100%, bez nagłówków i stopek. Kod 128 zawiera dokładnie wpisany numer. Sprawdź pierwszy wydruk skanerem.</p></section>
+<section class="order-card"><h2>Podgląd wydruku</h2><div id="order-preview"><span style="color:#333">Wpisz numer zamówienia</span></div><p id="order-count" class="order-muted"></p><p class="order-muted">Wydruk czarno-biały, dwa poziome pola na A4. Skala 100%, bez nagłówków i stopek. Kod 128 zawiera dokładnie wpisany numer. Sprawdź pierwszy wydruk skanerem.</p></section>
 </div><p class="order-muted">Numery zamówień są przetwarzane wyłącznie lokalnie i nie są zapisywane.</p>
 </main>
 <script>
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const form=$('order-form'),number=$('order-no'),date=$('order-date'),qty=$('order-qty'),size=$('order-size'),cut=$('order-cut'),preview=$('order-preview'),print=$('order-print'),status=$('order-status');
+const form=$('order-form'),number=$('order-no'),date=$('order-date'),qty=$('order-qty'),second=$('second-order'),cut=$('order-cut'),preview=$('order-preview'),print=$('order-print'),status=$('order-status');
 // Standardowe szerokości symboli Code 128 (naprzemiennie kreska i odstęp).
 const patterns='212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
 function encode(value){
@@ -67,39 +70,54 @@ function encode(value){
   const checksum=values.reduce((sum,v,i)=>sum+v*(i||1),0)%103;
   return [...values,checksum,106];
 }
+function readOrder(nField,dField,qField){
+  const n=nField.value.trim(),d=dField.value,q=qField.value===''?null:Number(qField.value);
+  return {n,d,q,valid:/^[0-9]{1,16}$/.test(n)&&dField.validity.valid&&qField.validity.valid&&(q===null||Number.isInteger(q)&&q>=1&&q<=500)};
+}
+const secondNumber=$('order-no-2'),secondDate=$('order-date-2'),secondQty=$('order-qty-2');
 function state(){
-  const n=number.value.trim(),d=date.value,q=qty.value===''?null:Number(qty.value),[w,h]=size.value.split(',').map(Number);
-  return {n,d,q,w,h,valid:/^[0-9]{1,16}$/.test(n)&&date.validity.valid&&qty.validity.valid&&(q===null||Number.isInteger(q)&&q>=1&&q<=500)};
+  const first=readOrder(number,date,qty);
+  const other=readOrder(secondNumber,secondDate,secondQty);
+  const hasSecond=Boolean(other.n||other.d||other.q!==null||secondQty.validity.badInput||secondDate.validity.badInput);
+  const orders=hasSecond?[first,other]:[first];
+  return {orders,valid:orders.every(o=>o.valid)};
+}
+function items(s){
+  // Jeżeli są dwa różne zamówienia, pierwsza para mieści oba na jednym arkuszu.
+  const result=[],max=Math.max(...s.orders.map(o=>o.q??1));
+  for(let i=1;i<=max;i++)for(const order of s.orders)if(i<=(order.q??1))result.push({order,i});
+  return result;
 }
 function label(s,i){
   const values=encode(s.n);
   let x=10,bars='';
   for(const v of values){[...patterns[v]].forEach((width,j)=>{if(j%2===0)bars+='<rect x="'+x+'" y="0" width="'+width+'" height="32"/>';x+=Number(width);});}
-  const barcodeWidth=x+10,extra=s.d||s.q!==null,ratio=s.w/s.h;
-  const H=300/ratio,top=H*.07,numY=H*.35,barY=H*.43,barHeight=H*(extra?.38:.47);
-  const numberSize=Math.min(36,270/(s.n.length*.65));
+  // Pole wydruku 190 × 138,5 mm. Pierwsze 35 mm bez jakiegokolwiek nadruku.
+  const barcodeWidth=x+10,H=138.5,W=190;
+  const numberSize=Math.min(25,172/(s.n.length*.62));
   const readableDate=s.d?s.d.split('-').reverse().join('.'):'';
   const meta=[s.d?'DATA: '+readableDate:'',s.q!==null?'ILOŚĆ: '+i+' z '+s.q:''].filter(Boolean).join('     ·     ');
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 '+H+'" role="img" aria-label="Zamówienie '+s.n+'" style="background:white"><rect width="300" height="'+H+'" fill="white"/><g fill="black" font-family="Arial,sans-serif" text-anchor="middle"><text x="150" y="'+(top+13)+'" font-size="12" font-weight="700" letter-spacing="2">ZAMÓWIENIE</text><text x="150" y="'+numY+'" font-size="'+numberSize+'" font-weight="700">'+s.n+'</text><svg x="8" y="'+barY+'" width="284" height="'+barHeight+'" viewBox="0 0 '+barcodeWidth+' 32" preserveAspectRatio="none">'+bars+'</svg>'+(meta?'<text x="150" y="'+(H*.94)+'" font-size="12" font-weight="700" xml:space="preserve">'+meta+'</text>':'')+'</g></svg>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 138.5" role="img" aria-label="Zamówienie '+s.n+'" style="background:white"><rect width="190" height="138.5" fill="white"/><g fill="black" font-family="Arial,sans-serif" text-anchor="middle"><text x="95" y="46" font-size="5" font-weight="700" letter-spacing="1.5">ZAMÓWIENIE</text><text x="95" y="73" font-size="'+numberSize+'" font-weight="700">'+s.n+'</text><svg x="20" y="82" width="150" height="30" viewBox="0 0 '+barcodeWidth+' 32" preserveAspectRatio="none">'+bars+'</svg>'+(meta?'<text x="95" y="127" font-size="6" font-weight="700" xml:space="preserve">'+meta+'</text>':'')+'</g></svg>';
+}
+function page(items,lines){
+  return '<div class="order-sheet">'+items.map(({order,i})=>'<div class="order-half">'+label(order,i)+'</div>').join('')+(items.length===1?'<div class="order-half"></div>':'')+(lines?'<div class="order-cutline" aria-hidden="true"></div>':'')+'</div>';
 }
 function render(){
   const s=state();print.disabled=!s.valid;
-  preview.innerHTML=s.valid?label(s,1):'<span style="color:#333">Wpisz poprawny numer zamówienia</span>';
-  const total=s.q??1,cap=Math.floor(190/s.w)*Math.floor(277/s.h);
-  $('order-count').textContent=s.valid?total+' etykiet · '+Math.ceil(total/cap)+' ark. A4':'';
+  const all=s.valid?items(s):[];
+  preview.innerHTML=s.valid?page(all.slice(0,2),cut.checked):'<span style="color:#333">Wpisz poprawny numer zamówienia</span>';
+  $('order-count').textContent=s.valid?all.length+' etykiet · '+Math.ceil(all.length/2)+' ark. A4':'';
   status.textContent=s.valid?'Gotowe do wydruku.':number.value?'Sprawdź numer, datę i liczbę paczek.':'Wpisz numer zamówienia.';
 }
-number.addEventListener('input',()=>{number.value=number.value.replace(/[^0-9]/g,'').slice(0,16)});
+for(const field of [number,secondNumber])field.addEventListener('input',()=>{field.value=field.value.replace(/[^0-9]/g,'').slice(0,16)});
 form.addEventListener('input',render);form.addEventListener('change',render);
+second.addEventListener('toggle',()=>{if(second.open)secondNumber.focus();});
 form.addEventListener('submit',e=>{
   e.preventDefault();const s=state();if(!s.valid)return;
-  const cols=Math.floor(190/s.w),rows=Math.floor(277/s.h),cap=cols*rows,total=s.q??1,pages=[];
-  for(let offset=0;offset<total;offset+=cap){
-    const items=Array.from({length:Math.min(cap,total-offset)},(_,j)=>'<div class="label">'+label(s,offset+j+1)+'</div>').join('');
-    pages.push('<section class="page">'+items+'</section>');
-  }
+  const all=items(s),pages=[];
+  for(let offset=0;offset<all.length;offset+=2)pages.push(page(all.slice(offset,offset+2),cut.checked));
   const win=window.open('','_blank');if(!win){status.textContent='Zezwól na wyskakujące okna, aby wydrukować.';return;}
-  win.document.write('<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Etykiety zamówienia</title><style>@page{size:A4;margin:10mm}*{box-sizing:border-box}body{margin:0;color:black;background:white}.page{display:grid;grid-template-columns:repeat('+cols+','+s.w+'mm);grid-auto-rows:'+s.h+'mm;break-after:page}.page:last-child{break-after:auto}.label{border:'+(cut.checked?'0.2mm solid black':'0.2mm solid transparent')+';overflow:hidden;padding:0.5mm}.label svg{width:100%;height:100%;display:block}</style></head><body>'+pages.join('')+'</body></html>');
+  win.document.write('<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Etykiety zamówienia</title><style>@page{size:A4 portrait;margin:10mm}*{box-sizing:border-box}body{margin:0;color:black;background:white}.order-sheet{width:190mm;height:277mm;position:relative;display:grid;grid-template-rows:138.5mm 138.5mm;break-after:page;break-inside:avoid}.order-sheet:last-child{break-after:auto}.order-half{min-height:0;overflow:hidden}.order-half>svg{width:100%;height:100%;display:block}.order-cutline{position:absolute;top:50%;left:0;right:0;border-top:.2mm dashed black}</style></head><body>'+pages.join('')+'</body></html>');
   win.document.close();win.focus();win.print();
 });
 render();
