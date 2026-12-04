@@ -1,0 +1,3 @@
+# 7z-wasm 1.2.0
+
+Unmodified upstream WebAssembly binary and UMD loader from https://github.com/use-strict/7z-wasm/tree/521d2cf93f5964f4e77b01049e19f1b29305c454 (7-Zip 24.09). Corresponding source, patches and build instructions are available at that revision. See License.txt, unRarLicense.txt and the GNU LGPL 2.1 text: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html. The unRAR code must not be used to develop a RAR-compatible archiver. The binary and loader are separate replaceable files. No changes were made to them.
