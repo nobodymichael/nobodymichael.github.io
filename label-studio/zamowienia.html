@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pl" class="tool-view">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101010"><title>Zamówienia — LABEL STUDIO</title>
+<link rel="icon" href="/assets/ios-label-studio.svg">
+<link rel="stylesheet" href="/assets/tools.css?v=clean1">
+<link rel="stylesheet" href="/assets/nobody-system.css?v=matte4">
+<style>
+body[data-app=label-studio]{background:#08080a;color:#f5f5f5;margin:0;font:16px system-ui,sans-serif}
+.order-shell{max-width:1050px;margin:auto;padding:20px 16px 40px}
+.order-modes{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.order-modes a{padding:10px 16px;border:1px solid #303033;border-radius:12px;color:#ddd;text-decoration:none}
+.order-modes [aria-current=page]{color:#111;background:#ffe02e;border-color:#ffe02e;font-weight:700}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.order-card{padding:20px;background:#19191c;border:1px solid #303033;border-radius:18px;min-width:0}
+.order-card h2{margin:0 0 16px;font-size:18px}.order-card form{display:grid;gap:14px}
+.order-card label{display:grid;gap:6px;color:#ddd;font-size:13px}
+.order-card input,.order-card select{box-sizing:border-box;width:100%;min-height:48px;border:1px solid #444;border-radius:12px;background:#101010;color:#fff;padding:10px 12px;font:16px system-ui;color-scheme:dark}
+.order-card input:focus,.order-card select:focus{outline:2px solid #ffe02e;outline-offset:2px}
+.order-card .order-check{display:flex;align-items:center;gap:8px}
+.order-check input{width:20px;min-height:20px;accent-color:#ffe02e}
+.order-card button{min-height:48px;border:0;border-radius:12px;font:700 16px system-ui;background:#ffe02e;color:#111;cursor:pointer}
+.order-card button:disabled{opacity:.45;cursor:default}
+.order-muted{font-size:13px;color:#a3a3a3;line-height:1.5}
+#order-preview{background:#eee;border-radius:12px;padding:12px;display:grid;place-items:center;min-height:150px}
+#order-preview svg{display:block;width:100%;max-width:440px;height:auto;background:white}
+#order-count{margin-top:12px}
+@media(max-width:720px){.order-grid{grid-template-columns:1fr}.order-card{padding:16px}}
+</style>
+</head>
+<body data-app="label-studio" class="tool-page">
+<header class="paper-header nobody-header"><div class="nh-left"><a class="paper-wordmark" href="/" aria-label="NOBODY — strona główna">N.</a><span class="nh-name">LABEL STUDIO</span></div><div class="nh-right"><a href="/">Narzędzia ↗</a></div></header>
+<main class="order-shell">
+<h1>LABEL STUDIO</h1><p class="order-muted">Etykiety gotowych zamówień</p>
+<nav class="order-modes" aria-label="Tryb generatora"><a href="/label-studio/">Produkty / EAN</a><a href="/label-studio/zamowienia.html" aria-current="page">Zamówienia</a></nav>
+<div class="order-grid">
+<section class="order-card"><h2>Nowa etykieta</h2>
+<form id="order-form" autocomplete="off">
+<label>Numer zamówienia<input id="order-no" inputmode="numeric" pattern="[0-9]{1,16}" maxlength="16" required placeholder="180…" autocomplete="off"></label>
+<label>Data (opcjonalna)<input id="order-date" type="date"></label>
+<label>Liczba paczek (opcjonalna)<input id="order-qty" type="number" min="1" max="500" step="1" placeholder="Bez numeracji"></label>
+<label>Format etykiety<select id="order-size"><option value="90,55">90 × 55 mm</option><option value="70,45">70 × 45 mm</option><option value="100,60">100 × 60 mm</option><option value="120,70">120 × 70 mm</option></select></label>
+<label class="order-check"><input id="order-cut" type="checkbox" checked> Linie cięcia</label>
+<button id="order-print" type="submit" disabled>Drukuj A4</button>
+<p id="order-status" role="status" class="order-muted">Wpisz numer zamówienia.</p>
+</form>
+</section>
+<section class="order-card"><h2>Podgląd wydruku</h2><div id="order-preview"><span style="color:#333">Wpisz numer zamówienia</span></div><p id="order-count" class="order-muted"></p><p class="order-muted">Wydruk czarno-biały. Skala 100%, bez nagłówków i stopek. Kod 128 zawiera dokładnie wpisany numer. Sprawdź pierwszy wydruk skanerem.</p></section>
+</div><p class="order-muted">Numery zamówień są przetwarzane wyłącznie lokalnie i nie są zapisywane.</p>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const form=$('order-form'),number=$('order-no'),date=$('order-date'),qty=$('order-qty'),size=$('order-size'),cut=$('order-cut'),preview=$('order-preview'),print=$('order-print'),status=$('order-status');
+// Standardowe szerokości symboli Code 128 (naprzemiennie kreska i odstęp).
+const patterns='212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+function encode(value){
+  // Parzyste numery: zestaw C (pary cyfr). Nieparzyste: C + przełączenie do B na ostatnią cyfrę.
+  const values=value.length===1?[104,Number(value)+16]:[105];
+  if(value.length>1){
+    const paired=value.length-value.length%2;
+    for(let i=0;i<paired;i+=2) values.push(Number(value.slice(i,i+2)));
+    if(paired!==value.length) values.push(100,Number(value.slice(-1))+16);
+  }
+  const checksum=values.reduce((sum,v,i)=>sum+v*(i||1),0)%103;
+  return [...values,checksum,106];
+}
+function state(){
+  const n=number.value.trim(),d=date.value,q=qty.value===''?null:Number(qty.value),[w,h]=size.value.split(',').map(Number);
+  return {n,d,q,w,h,valid:/^[0-9]{1,16}$/.test(n)&&date.validity.valid&&qty.validity.valid&&(q===null||Number.isInteger(q)&&q>=1&&q<=500)};
+}
+function label(s,i){
+  const values=encode(s.n);
+  let x=10,bars='';
+  for(const v of values){[...patterns[v]].forEach((width,j)=>{if(j%2===0)bars+='<rect x="'+x+'" y="0" width="'+width+'" height="32"/>';x+=Number(width);});}
+  const barcodeWidth=x+10,extra=s.d||s.q!==null,ratio=s.w/s.h;
+  const H=300/ratio,top=H*.07,numY=H*.35,barY=H*.43,barHeight=H*(extra?.38:.47);
+  const numberSize=Math.min(36,270/(s.n.length*.65));
+  const readableDate=s.d?s.d.split('-').reverse().join('.'):'';
+  const meta=[s.d?'DATA: '+readableDate:'',s.q!==null?'ILOŚĆ: '+i+' z '+s.q:''].filter(Boolean).join('     ·     ');
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 '+H+'" role="img" aria-label="Zamówienie '+s.n+'" style="background:white"><rect width="300" height="'+H+'" fill="white"/><g fill="black" font-family="Arial,sans-serif" text-anchor="middle"><text x="150" y="'+(top+13)+'" font-size="12" font-weight="700" letter-spacing="2">ZAMÓWIENIE</text><text x="150" y="'+numY+'" font-size="'+numberSize+'" font-weight="700">'+s.n+'</text><svg x="8" y="'+barY+'" width="284" height="'+barHeight+'" viewBox="0 0 '+barcodeWidth+' 32" preserveAspectRatio="none">'+bars+'</svg>'+(meta?'<text x="150" y="'+(H*.94)+'" font-size="12" font-weight="700" xml:space="preserve">'+meta+'</text>':'')+'</g></svg>';
+}
+function render(){
+  const s=state();print.disabled=!s.valid;
+  preview.innerHTML=s.valid?label(s,1):'<span style="color:#333">Wpisz poprawny numer zamówienia</span>';
+  const total=s.q??1,cap=Math.floor(190/s.w)*Math.floor(277/s.h);
+  $('order-count').textContent=s.valid?total+' etykiet · '+Math.ceil(total/cap)+' ark. A4':'';
+  status.textContent=s.valid?'Gotowe do wydruku.':number.value?'Sprawdź numer, datę i liczbę paczek.':'Wpisz numer zamówienia.';
+}
+number.addEventListener('input',()=>{number.value=number.value.replace(/[^0-9]/g,'').slice(0,16)});
+form.addEventListener('input',render);form.addEventListener('change',render);
+form.addEventListener('submit',e=>{
+  e.preventDefault();const s=state();if(!s.valid)return;
+  const cols=Math.floor(190/s.w),rows=Math.floor(277/s.h),cap=cols*rows,total=s.q??1,pages=[];
+  for(let offset=0;offset<total;offset+=cap){
+    const items=Array.from({length:Math.min(cap,total-offset)},(_,j)=>'<div class="label">'+label(s,offset+j+1)+'</div>').join('');
+    pages.push('<section class="page">'+items+'</section>');
+  }
+  const win=window.open('','_blank');if(!win){status.textContent='Zezwól na wyskakujące okna, aby wydrukować.';return;}
+  win.document.write('<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Etykiety zamówienia</title><style>@page{size:A4;margin:10mm}*{box-sizing:border-box}body{margin:0;color:black;background:white}.page{display:grid;grid-template-columns:repeat('+cols+','+s.w+'mm);grid-auto-rows:'+s.h+'mm;break-after:page}.page:last-child{break-after:auto}.label{border:'+(cut.checked?'0.2mm solid black':'0.2mm solid transparent')+';overflow:hidden;padding:0.5mm}.label svg{width:100%;height:100%;display:block}</style></head><body>'+pages.join('')+'</body></html>');
+  win.document.close();win.focus();win.print();
+});
+render();
+})();
+</script>
+</body></html>
