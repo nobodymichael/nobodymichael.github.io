@@ -87,7 +87,7 @@ body[data-app=pulse] #pulse-dashboard .cards .asset .spark{display:none!importan
 body[data-app=pulse] #pulse-dashboard .cards .asset .meta{font-size:10px;text-align:right;color:#888}
 body[data-app=pulse] #pulse-dashboard .nb-pulse-extra .panel,body[data-app=pulse] #pulse-dashboard .pulse-lunar-tile{background:#101010;border:0;border-radius:20px}
 body[data-app=pulse] #pulse-portfolio :is(.pp-summary,.pp-list){background:#080808;border:0;border-bottom:1px solid #252525;border-radius:0;padding-inline:0}
-body[data-app=pulse] .pulse-native-nav{position:fixed;z-index:20;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 32px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;background:#171717;border:1px solid #ffffff0f;border-radius:999px;padding:6px 9px;box-shadow:0 12px 32px #000b}
+body[data-app=pulse] .pulse-native-nav{position:fixed;z-index:20;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(320px,calc(100% - 32px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;background:#171717;border:1px solid #ffffff0f;border-radius:999px;padding:6px 9px;box-shadow:0 12px 32px #000b}
 body[data-app=pulse] .pulse-native-nav button{display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:47px;width:100%;min-width:0;background:none!important;border:0;box-shadow:none;border-radius:999px;padding:4px;color:#aaa}
 body[data-app=pulse] .pulse-native-nav button span{display:block!important;font-size:10px;line-height:1.2;font-weight:500}
 body[data-app=pulse] .pulse-native-nav button svg{width:21px;height:21px}
