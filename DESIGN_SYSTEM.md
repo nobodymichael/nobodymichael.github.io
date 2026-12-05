@@ -1,3 +1,34 @@
+# NØBODY DESIGN SYSTEM — obowiązujący standard (05.12.2026)
+
+**Źródło prawdy dla nowych podstron.** Przeczytaj tę sekcję przed zmianą wyglądu. Poniższe historyczne zapisy mają znaczenie wyłącznie wtedy, gdy nie są sprzeczne z tym standardem.
+
+## Pasek górny — jeden dla wszystkich
+- Jeden element `body > header.nb-unified-header`. Po lewej pełny oryginalny NØBODY z `assets/brand/wordmark-no-r-white.svg` (link do strony głównej), po prawej `nav.nb-unified-actions`. Przycisk powrotu do / lub /#lab, dodatkowe działania aplikacji po prawej. Na stronie głównej serce Donate. Nie twórz drugiego nagłówka, monogramu N., wyśrodkowanej nazwy ani innej kolejności.
+- Wspólny arkusz `assets/shared/unified-header.css` (LEBERCUT korzysta z dokładnie tego samego pliku przez pełny URL). Szerokość maks. 1440 px, margines 24 px na PC i 16 px na mobile, wysokość min. 64/60 px, znak 116–160 px, przyciski 44×44 px z ikonami 22 px, odstęp 8 px. Uwzględnij safe area. Nagłówek nie jest drukowany.
+- Nazwa narzędzia w treści: ikona po lewej (48/40 px), nazwa i opis po prawej, wspólne `nb-unified-title`. Nie animuj tytułów po wejściu. LEBERCUT ma własny znak w pasku narzędzi, bez wymuszania nowego logotypu.
+
+## Kolory, typografia i układ
+- MONO: tło #000, panele #191919, tekst #f5f5f5, pomocniczy #a3a3a3, granice #303030. Systemowy font bezszeryfowy; czytelne cyfry tabularne, duże ceny, żadnego rozmywania tekstu. Akcenty jaskrawe, oszczędne: PULSE #ffbf00, QRGEN #ff3048, EXIF #00db91, LABEL STUDIO #ffda00, LEBERCUT #168aff, LAB #a2ff00, Donate #e51b32.
+- LEBERCUT jest JEDYNYM jasnym narzędziem (`data-nb-theme="light"`): tło #f4f6f8, panele #fff, tekst #172331, pomocniczy #586579, linie #d8dfe7, akcje niebieskie #2768c7. Ta sama geometria nagłówka, bez przełącznika motywu. Ergonomia techniczna, kompaktowe formularze, dwukolumnowy desktop, LITE na telefonie. Nie zmieniaj silnika, rzazu, zasad rozkroju ani wydruków przy pracy nad UI.
+- Panele miękko zaokrąglone (typowo 16–22 px), nie stosuj nadmiaru ramek i dekoracji. Przyciski dotykowe 44 px (kompaktowe kontrolki tabel desktop są wyjątkiem). Zachowaj indywidualne układy robocze, zero zbędnego scrollowania na PC; mobile naturalne przewijanie, bez wymuszonej szerokości.
+- Zachowaj istniejące wektorowe ikony i logotypy. Pełne znaki MOTION 3 mają białą typografię o dwóch grubościach i kolorowe symbole; LEBERCUT zachowuje własny znak. Ikony PWA: czarny squircle, oryginalna geometria kolorowego symbolu, bez napisu. LAB ma wspólny znak z zieloną kolbą.
+- Interfejs po polsku, nazwy własne i symbole techniczne bez tłumaczenia. Okna: PC X/tło/Escape; mobile gest w dół od początku treści. Nie przejmuj gestów aktywnych formularzy ani wykresów.
+
+## MOTION — zatwierdzony styl
+- Jedno intro danej rodziny co 5 minut od rozpoczęcia, zapisywane lokalnie; w cooldownie brak animacji, nie skrócone intro. Powrót do /#lab i back/forward bez powtórki. Kliknięcie/dotknięcie lub Escape pomija intro. Reduced motion pomija intro. Żadnej dodatkowej pełnoekranowej animacji przejścia.
+- Jedyny silnik główny: `assets/cinema-intro.js` + `assets/cinema-intro.css`. NØBODY 4,5 s geometria, PULSE 5,5 s dekoracyjne świece, QRGEN 4,5 s moduły, EXIF 4,5 s skan, LABEL STUDIO 4,5 s kreski. Czarny ekran, pełnoekranowa geometryczna struktura ustępuje logotypowi. Bez gradientowych plam, migotania, fikcyjnych danych i sztucznych pasków ładowania.
+- LAB REACTOR 3.0 4,5 s: zielone sześciokąty, ruchomy monochromatyczny grid, zatwierdzony logotyp NØBODY LAB o równej wysokości liter i buzująca kolba. Wszystkie narzędzia LAB mają `data-nb-intro="lab"` i wspólny cooldown; nie tworzyć osobnych intro. LEBERCUT 5,5 s oryginalny techniczny rozrys z własnym cooldownem wspólnym dla PRO/LITE.
+- Mikrointerakcje: 120 ms naciśnięcie, 200 ms widok, 280 ms okno. Zwykła nawigacja bez dekoracyjnej nakładki. Tło strony głównej pozostaje do osobnego zatwierdzenia; nie wdrażaj kolejnego motywu samodzielnie.
+
+## Nowe narzędzie LAB — wymagania
+- Użyj `assets/lab/base.css`, `assets/shared/design-system.css`, kanonicznego nagłówka, wspólnych plików MOTION i `data-nb-intro="lab"`. Użyj ikony SVG, dodaj kafelek do sekcji LAB i aktualizuj licznik. Bez osobnego motywu, zewnętrznych usług, śledzenia lub dodatkowych animacji.
+- DICE, SATS, FEE: obliczenia lokalne, bez zapisu sekretów, wysyłania transakcji, sprawdzania sald lub generowania fraz odzyskiwania. DICE podaje wyłącznie teoretyczną entropię rzutów; nie obiecuje bezpieczeństwa portfela.
+- Nie modyfikuj zaakceptowanych funkcji podczas poprawek wizualnych. Nie usuwaj styli i skryptów bez sprawdzenia zależności. Sprawdź desktop 1366×768 i 1920×1080, mobile 390×844, Safari/Chrome, focus, reduced motion, linki, formularze i wydruk. Testuj logikę i ujawniaj rzeczy, których nie zweryfikowano.
+
+---
+
+# Archiwum decyzji (kontekst historyczny)
+
 # NØBODY — wspólny nagłówek (05.12.2026)
 - Wszystkie aktywne ciemne narzędzia (PULSE, QRGEN, EXIF, LABEL STUDIO i sześć narzędzi LAB): jeden układ nagłówka, pełny oryginalny znak NØBODY po lewej, nawigacja i działania po prawej. Tytuł aplikacji: ikona po lewej, nazwa i opis po prawej, wspólne rozmiary i odstępy. Bez niezależnych animacji tytułów; intro tylko przez wspólny silnik MOTION. Plik: assets/shared/unified-header.css. Strona główna zachowuje większy znak marki; LEBERCUT zachowuje własną identyfikację i ergonomię jasnego warsztatu. Nie przywracamy starych wariantów nagłówków.
 - Utrzymać dotychczasowe funkcje, formularze, widoki i wydruki. Nagłówki drukowane pozostają ukryte.

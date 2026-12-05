@@ -1,2 +1,2 @@
-# NOBODY repository instructions
-Read [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) before changes. Workspace / Layered Glow is the approved baseline; change it only on explicit owner request. Preserve existing functionality, data, print layouts, desktop/mobile-specific workflows and original icons. Disclose untested changes.
+# Instrukcje NØBODY
+Przed KAŻDĄ zmianą przeczytaj [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), przede wszystkim aktualną sekcję na początku. To obowiązujący standard nagłówka, motywów, logotypów, animacji i nowych stron. Nie twórz alternatywnego systemu bez polecenia właściciela. Zachowuj funkcjonalność, dane, wydruki i oryginalne ikony. Sprawdzaj zależności, testuj i jasno opisuj niezweryfikowane elementy. LEBERCUT stosuje ten sam pasek, lecz pozostaje jasnym warsztatem.

@@ -17,12 +17,13 @@
   <script defer src="/assets/qr-engine.js"></script>
   <script defer src="/assets/cinema-intro.js?v=reactor4"></script>
 <link rel="stylesheet" href="/assets/shared/motion.css?v=2"><script defer src="/assets/shared/motion.js?v=3"></script>
+<link rel="stylesheet" href="/assets/shared/unified-header.css?v=2">
 </head>
 <body class="nb-home">
   <!-- Jedyna strona główna. Logo z katalogu brand; bez duplikacji geometrii. -->
-  <header class="mono-header">
-    <a class="mono-brand" href="/" aria-label="NØBODY — strona główna"><img src="/assets/brand/wordmark-no-r-white.svg" alt="NØBODY"></a>
-    <button id="donate-open" type="button" aria-label="Wesprzyj NØBODY"><svg width="23" height="23" viewBox="0 0 24 24" fill="#e51b32" aria-hidden="true"><path d="M12 5 8 1.8 2 5.2 1 11 12 22 23 11 22 5.2 16 1.8Z"/></svg></button>
+  <header class="mono-header nb-unified-header">
+    <a class="mono-brand nb-unified-brand" href="/" aria-label="NØBODY — strona główna"><img src="/assets/brand/wordmark-no-r-white.svg" alt="NØBODY"></a>
+    <nav class="nb-unified-actions" aria-label="Działania"><button class="nb-unified-action" id="donate-open" type="button" aria-label="Wesprzyj NØBODY"><svg width="23" height="23" viewBox="0 0 24 24" fill="#e51b32" aria-hidden="true"><path d="M12 5 8 1.8 2 5.2 1 11 12 22 23 11 22 5.2 16 1.8Z"/></svg></button></nav>
   </header>
   <main id="main">
     <!-- Wskaźniki: nie zmieniać identyfikatorów używanych przez wskazniki.js. -->
@@ -49,7 +50,7 @@
       </section>
     <!-- Laboratorium: narzędzia dostępne bezpośrednio, bez dodatkowego menu. -->
     <section class="mono-lab" id="lab" aria-labelledby="lab-heading">
-      <div class="mono-lab-heading"><h2 id="lab-heading">NØBODY <span>LAB</span></h2><small>6 narzędzi · 1 zapowiedź</small></div>
+      <div class="mono-lab-heading"><h2 id="lab-heading">NØBODY <span>LAB</span></h2><small>9 narzędzi · 1 zapowiedź</small></div>
       <div class="mono-lab-grid">
         <a href="/film/" class="core-tool lab-tool"><span class="core-tool-top"><svg viewBox="0 0 64 64" class="core-tool-icon" aria-hidden="true" fill="none" stroke="#FFA524" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="27"/><path d="M22 7 42 23 55 18M59 34 35 44 31 59M10 49 14 25 4 21M42 8 45 34 57 42M22 56 34 31 18 13M7 39 32 40 48 53"/></svg><span aria-hidden="true">↗</span></span><span class="core-tool-text"><strong>FILM</strong><small>Symulacje filmowe i LUT-y</small></span></a>
         <a href="/tools/dither/" class="core-tool lab-tool"><span class="core-tool-top"><img src="/assets/lab/dither.svg" class="core-tool-icon" alt=""><span aria-hidden="true">↗</span></span><span class="core-tool-text"><strong>DITHER</strong><small>Bitmapa · halftone · retro</small></span></a>
@@ -57,6 +58,9 @@
         <a href="/tools/unzip/" class="core-tool lab-tool"><span class="core-tool-top"><img src="/assets/lab/unzip.svg" class="core-tool-icon" alt=""><span aria-hidden="true">↗</span></span><span class="core-tool-text"><strong>ZIP / UNZIP</strong><small>Archiwa i hasła</small></span></a>
         <a href="/tools/cipher/" class="core-tool lab-tool"><span class="core-tool-top"><img src="/assets/lab/cipher.svg" class="core-tool-icon" alt=""><span aria-hidden="true">↗</span></span><span class="core-tool-text"><strong>VAULT</strong><small>Szyfrowanie plików</small></span></a>
         <a href="/tools/link/" class="core-tool lab-tool"><span class="core-tool-top"><img src="/assets/lab/link.svg" class="core-tool-icon" alt=""><span aria-hidden="true">↗</span></span><span class="core-tool-text"><strong>LINK</strong><small>Czyszczenie adresów URL</small></span></a>
+        <a href="/tools/dice/" class="core-tool lab-tool"><span class="core-tool-top"><img src="/assets/lab/dice.svg" class="core-tool-icon" alt=""><span aria-hidden="true">↗</span></span><span class="core-tool-text"><strong>DICE</strong><small>Rzuty kostką i entropia</small></span></a>
+        <a href="/tools/sats/" class="core-tool lab-tool"><span class="core-tool-top"><img src="/assets/lab/sats.svg" class="core-tool-icon" alt=""><span aria-hidden="true">↗</span></span><span class="core-tool-text"><strong>SATS</strong><small>Bitcoin ↔ satoshi</small></span></a>
+        <a href="/tools/fee/" class="core-tool lab-tool"><span class="core-tool-top"><img src="/assets/lab/fee.svg" class="core-tool-icon" alt=""><span aria-hidden="true">↗</span></span><span class="core-tool-text"><strong>FEE</strong><small>Szacunek opłat Bitcoin</small></span></a>
         <button type="button" class="core-tool lab-tool lab-soon" disabled><span class="core-tool-top"><img src="/assets/lab/trail.svg" class="core-tool-icon" alt=""><span class="lab-soon-label">Coming soon</span></span><span class="core-tool-text"><strong>TRAIL</strong><small>Analiza tras GPX</small></span></button>
       </div>
     </section>
