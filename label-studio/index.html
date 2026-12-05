@@ -25,17 +25,18 @@
 <script defer src="/assets/nobody-light.js?v=clean1"></script>
 <link rel="stylesheet" href="/assets/nobody-workspace.css?v=black2">
 <link rel="stylesheet" href="/assets/cinema-intro.css?v=reactor2">
-<script defer src="/assets/cinema-intro.js?v=reactor2"></script>
+<script defer src="/assets/cinema-intro.js?v=reactor3"></script>
 <link id="label-lookup-style" rel="stylesheet" href="/assets/modules/label-studio/wyszukiwanie.css?v=1">
 <link rel="stylesheet" href="/assets/lab-v2.css?v=1">
 <link rel="stylesheet" href="/assets/shared/design-system.css?v=2">
 <link rel="stylesheet" href="/assets/shared/mono-tools.css?v=1">
 <script defer src="/assets/shared/dialogs.js?v=2"></script>
-<link rel="stylesheet" href="/assets/shared/motion.css?v=1"><script defer src="/assets/shared/motion.js?v=2"></script>
+<link rel="stylesheet" href="/assets/shared/motion.css?v=2"><script defer src="/assets/shared/motion.js?v=3"></script>
+<link rel="stylesheet" href="/assets/shared/unified-header.css?v=1">
 </head>
 <body data-lab="2" data-app="label-studio" class="tool-page qr-page" data-nb-design="mono">
-<header class="paper-header nobody-header"><div class="nh-left"><a class="paper-wordmark" href="https://nobodymichael.github.io/" aria-label="NOBODY — strona główna">N.</a><span class="nh-name">LABEL STUDIO</span></div><div class="nh-right"><a href="https://nobodymichael.github.io/">Narzędzia ↗</a></div></header>
-<main class="shell tool-shell"><div class="paper-title"><div><h1>LABEL STUDIO</h1><p>Etykiety produktowe i zamówienia</p></div><img src="../assets/ios-label-studio.svg" alt=""></div>
+<header class="paper-header nobody-header nb-unified-header"><a class="nb-unified-brand" href="/" aria-label="NØBODY — strona główna"><img src="/assets/brand/wordmark-no-r-white.svg" alt="NØBODY"></a><nav class="nb-unified-actions" aria-label="Nawigacja narzędzia"><a class="nb-unified-action" href="/" aria-label="Wróć do narzędzi" title="Wróć do narzędzi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></a></nav></header>
+<main class="shell tool-shell"><div class="paper-title nb-unified-title"><div><h1>LABEL STUDIO</h1><p>Etykiety produktowe i zamówienia</p></div><img src="../assets/ios-label-studio.svg" alt=""></div>
 <nav aria-label="Tryb generatora" style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0"><a aria-current="page" href="/label-studio/" style="padding:10px 16px;border-radius:12px;background:#ffe02e;color:#111;font-weight:700;text-decoration:none">Produkty / EAN</a><a href="/label-studio/zamowienia.html" style="padding:10px 16px;border:1px solid #444;border-radius:12px;color:inherit;text-decoration:none">Zamówienia</a></nav>
 <section class="panel" id="label-module" style="margin:16px 0"><div id="label-body"><div class="ls-workspace">
 <section class="ls-card"><h3>Nowa etykieta</h3><form id="label-form" class="stack"><div class="formgrid"><label><span class="field">EAN-8 / EAN-13</span><input id="label-ean" inputmode="numeric" maxlength="13" required autocomplete="off"></label><label><span class="field">Ilość etykiet</span><input id="label-qty" type="number" min="1" max="500" value="1" required></label><div class="span2 ls-lookup"><label class="ls-lookup-toggle"><input type="checkbox" id="ls-auto-lookup" checked> Automatycznie szukaj w Castoramie</label><div class="ls-lookup-line"><p id="ls-lookup-status" role="status" aria-live="polite">Wpisz poprawny EAN, aby wyszukać nazwę.</p><a id="ls-lookup-link" href="https://www.castorama.pl/" target="_blank" rel="noopener noreferrer" hidden>Szukaj ↗</a></div></div><label class="span2"><span class="field">Nazwa (opcjonalnie)</span><input id="label-name" maxlength="100" autocomplete="off"></label></div><button class="button" type="submit">Dodaj do kolejki</button></form><p id="label-status" role="status" class="status"></p></section>

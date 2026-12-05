@@ -29,7 +29,7 @@
 <script defer src="trading.js?v=readable1"></script>
 
 <link rel="stylesheet" href="/assets/cinema-intro.css?v=reactor2">
-<script defer src="/assets/cinema-intro.js?v=reactor2"></script>
+<script defer src="/assets/cinema-intro.js?v=reactor3"></script>
 
 
 <link rel="stylesheet" href="/assets/shared/market-indicators.css?v=1">
@@ -38,13 +38,14 @@
 <script defer src="/assets/shared/dialogs.js?v=2"></script>
 <link rel="stylesheet" href="/assets/modules/pulse/pulse-v2.css?v=readable1">
 <script defer src="/assets/modules/pulse/kalkulatory-v2.js?v=1"></script>
-<link rel="stylesheet" href="/assets/shared/motion.css?v=1"><script defer src="/assets/shared/motion.js?v=2"></script>
+<link rel="stylesheet" href="/assets/shared/motion.css?v=2"><script defer src="/assets/shared/motion.js?v=3"></script>
+<link rel="stylesheet" href="/assets/shared/unified-header.css?v=1">
 </head>
 <body data-lab="2" data-app="pulse" data-nb-design="mono" class="pulse"><noscript>
 <link rel="stylesheet" href="/assets/modules/pulse/start.css?v=1">
 <p>Włącz JavaScript, aby PULSE mógł pobierać notowania.</p></noscript>
-<header class="paper-header nobody-header pulse-native-header"><a class="pulse-round" href="/" aria-label="Wróć do NOBODY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></a><span class="pulse-native-name">PULSE</span><button id="refresh" type="button" class="paper-action pulse-round" aria-label="Odśwież notowania"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 13-2l2 3M4 15l2 3a8 8 0 0 0 13-2"/></svg></button></header>
-<main class="shell"><div class="paper-title"><div><h1>PULSE</h1><p>Kryptowaluty, metale i analiza rynku</p></div><img src="../assets/ios-pulse.svg" alt=""></div>
+<header class="paper-header nobody-header pulse-native-header nb-unified-header"><a class="nb-unified-brand" href="/" aria-label="NØBODY — strona główna"><img src="/assets/brand/wordmark-no-r-white.svg" alt="NØBODY"></a><nav class="nb-unified-actions" aria-label="Nawigacja narzędzia"><a class="nb-unified-action" href="/" aria-label="Wróć do narzędzi" title="Wróć do narzędzi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></a><button id="refresh" type="button" class="paper-action pulse-round nb-unified-action" aria-label="Odśwież notowania"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 13-2l2 3M4 15l2 3a8 8 0 0 0 13-2"/></svg></button></nav></header>
+<main class="shell"><div class="paper-title nb-unified-title"><div><h1>PULSE</h1><p>Kryptowaluty, metale i analiza rynku</p></div><img src="../assets/ios-pulse.svg" alt=""></div>
 <section id="pulse-trading" aria-label="Wykres rynkowy"></section><div id="pulse-dashboard" data-filter="all"><div class="pd-filter" role="group" aria-label="Rodzaj aktywów"><button type="button" data-pd-filter="all" aria-pressed="true">Przegląd</button><button type="button" data-pd-filter="crypto" aria-pressed="false">Krypto</button><button type="button" data-pd-filter="metals" aria-pressed="false">Metale</button></div>
 <section class="pulse-group" id="group-quotes"><div class="quote-grid">
 <section class="assets" id="quotes"><div class="section-title"><h2>Obserwowane</h2><div class="pd-quote-actions"><button type="button" id="pd-manage" aria-label="Dostosuj obserwowane aktywa" title="Dostosuj obserwowane aktywa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="2" fill="#171717"/><circle cx="15" cy="12" r="2" fill="#171717"/><circle cx="10" cy="17" r="2" fill="#171717"/></svg></button><label class="quote-unit">Waluta <select id="quote-unit"><option value="USD">USD</option><option value="PLN">PLN</option></select></label></div></div><div id="assets" class="cards"></div></section></div></section>

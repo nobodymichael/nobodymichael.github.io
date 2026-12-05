@@ -1,3 +1,7 @@
+# NØBODY — wspólny nagłówek (05.12.2026)
+- Wszystkie aktywne ciemne narzędzia (PULSE, QRGEN, EXIF, LABEL STUDIO i sześć narzędzi LAB): jeden układ nagłówka, pełny oryginalny znak NØBODY po lewej, nawigacja i działania po prawej. Tytuł aplikacji: ikona po lewej, nazwa i opis po prawej, wspólne rozmiary i odstępy. Bez niezależnych animacji tytułów; intro tylko przez wspólny silnik MOTION. Plik: assets/shared/unified-header.css. Strona główna zachowuje większy znak marki; LEBERCUT zachowuje własną identyfikację i ergonomię jasnego warsztatu. Nie przywracamy starych wariantów nagłówków.
+- Utrzymać dotychczasowe funkcje, formularze, widoki i wydruki. Nagłówki drukowane pozostają ukryte.
+
 # NØBODY MOTION — zatwierdzona aktualizacja
 
 - Nawigacja między aplikacjami jest natywna: bez pełnoekranowej nakładki przejścia i bez drugiego intro. Powrót do `/#lab` pomija intro strony głównej.
