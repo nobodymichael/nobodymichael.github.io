@@ -1,6 +1,0 @@
-/* SHA-256 przez Web Crypto. */
-(() => {'use strict';const {$,file,hex,run,status}=Lab;let hash='';
-async function digest(f){return hex(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()));}
-run($('go'),async()=>{hash='';$('copy').disabled=true;$('hash-a').textContent=$('hash-b').textContent='—';const a=file('a',100*1024*1024);const b=$('b').files.length?file('b',100*1024*1024):null;const expected=$('expected').value.trim().toLowerCase();if(expected&&!/^[a-f0-9]{64}$/.test(expected))throw Error('Wzorzec musi mieć 64 znaki hex.');hash=await digest(a);$('hash-a').textContent=hash;$('copy').disabled=false;const messages=[];if(b){const other=await digest(b);$('hash-b').textContent=other;messages.push(hash===other?'Pliki są identyczne (SHA-256).':'Pliki różnią się.');}if(expected)messages.push(hash===expected?'Skrót A zgodny ze wzorcem.':'Skrót A niezgodny ze wzorcem.');status(messages.join('\n')||'Obliczono SHA-256.');});
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(hash);status('Skopiowano skrót.');}catch{status('Skopiuj skrót ręcznie.',true);}};
-})();
