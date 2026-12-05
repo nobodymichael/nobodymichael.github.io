@@ -23,3 +23,21 @@ dialog{background:#191919;color:#f5f5f5;border:1px solid #333;border-radius:24px
 @media(min-width:760px){#pulse-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:20px}#group-indicators{grid-column:1/-1}#group-quotes{grid-column:1}#group-tools{grid-column:2}#pulse-tools{gap:12px}body[data-app=pulse] .pulse-native-header,body[data-app=pulse] .shell{width:min(1240px,calc(100% - 56px))}body[data-app=pulse] #pulse-dashboard .cards .asset{grid-template-columns:minmax(0,1fr) 85px minmax(0,auto);grid-template-areas:'name spark price' 'name spark change' 'meta meta meta';padding:14px 18px}.asset .spark.ready{grid-area:spark;display:block;width:85px;height:28px}#pl-root .pl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px),(pointer:coarse){#pt-sheet[open]{inset:auto 0 0;margin:0;width:100%;height:calc(100dvh - max(10px,env(safe-area-inset-top)));border-radius:24px 24px 0 0}#pt-sheet #pulse-trading{padding:10px 16px max(16px,env(safe-area-inset-bottom))}#pt-sheet #pulse-trading #pt-close{position:static;align-self:center;order:-1;background:transparent;width:84px;height:34px;min-height:34px}#pt-close:after{content:none}#pt-close span{display:block;width:40px;height:5px;background:#888;border-radius:10px}#pt-sheet .pt-top{padding-right:0}#pt-sheet .pt-summary{flex-direction:column}#pt-sheet #pulse-trading canvas{min-height:200px}#pl-root #pl-entry-panel[open]{width:100%;max-height:92dvh;margin:auto auto 0;border-radius:24px 24px 0 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Wykresy metali: TradingView, bez jednoczesnego pokazywania pustego canvas. */
+body[data-app=pulse] #pulse-trading.pt-tvc-mode :is(#pt-mode,#pt-ranges,#pt-metal-feed,.pt-summary,.pt-readout,canvas,.pt-note){display:none!important}
+#pt-sheet #pulse-trading.pt-tvc-mode .pt-tvc-chart{display:flex;flex-direction:column;flex:1;min-height:280px;height:auto;order:3}
+#pt-sheet .pt-tvc-chart .tradingview-widget-container{display:flex;flex-direction:column;flex:1;min-height:0;height:100%}
+#pt-sheet .pt-tvc-chart .tradingview-widget-container__widget{flex:1;min-height:0}
+#pt-sheet .pt-tvc-chart iframe{width:100%!important}
+#pt-sheet .tradingview-widget-copyright{font-size:11px;color:#aaa}
+#pt-close:after{content:none}
+@media(pointer:fine){#pt-sheet[open]{width:min(1320px,calc(100% - 48px));height:min(820px,90dvh)}#pt-sheet #pulse-trading #pt-close{position:absolute;top:15px;right:15px}#pt-sheet #pt-close::before{content:'×';font-size:25px}#pt-sheet #pt-close span{display:none}}
+@media(pointer:coarse){#pt-sheet[open]{inset:auto 0 0;margin:0;width:100%;height:calc(100dvh - max(10px,env(safe-area-inset-top)));border-radius:24px 24px 0 0}}
+@media(min-width:760px){#pulse-dashboard{grid-template-columns:1fr}#group-indicators,#group-quotes,#group-tools{grid-column:1}#pulse-tools{grid-template-columns:repeat(3,minmax(0,1fr))}#pulse-tools #tile-lunar{grid-column:auto}#pl-root .pl-tile{min-width:0}}
+#pl-root .pl-entry-actions{margin-top:10px}#pl-root .pl-entry-actions button{min-width:66px}
+#pl-root .pl-view-tabs button{font-size:clamp(10px,2.7vw,12px)}
+#pl-root #pl-entry-panel:not([open]){display:none}
+#pl-root .nb-modal-dismiss{background:#272727;color:#f5f5f5}
+#pl-root .pl-head{margin:0}
+#pulse-layout .pulse-grip{display:none}
