@@ -8,7 +8,8 @@
 <meta name="description" content="NOBODY PULSE — ceny kryptowalut, metali i sentyment rynku.">
 <title>PULSE — NOBODY</title>
 <link rel="icon" type="image/svg+xml" href="../assets/ios-pulse.svg">
-<script defer src="../assets/pulse.js?v=workspace3"></script>
+<script defer src="../assets/shared/market-data.js?v=cmc1"></script>
+<script defer src="../assets/pulse.js?v=cmc1"></script>
 <link rel="manifest" href="manifest.webmanifest?v=03">
 <link rel="apple-touch-icon" href="../assets/pulse-app-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -66,7 +67,7 @@
       <div class="nb-mm-line"><strong id="fear-value">—</strong><span class="nb-mm-detail" id="fear-label">/ 100</span></div>
       <div class="nb-mm-track" aria-hidden="true"><i id="fear-marker" hidden></i></div>
     </div>
-    <div class="nb-mm-source"><span id="fear-meta">Indeks aktualizowany codziennie</span><br><a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">Alternative.me ↗</a></div>
+    <div class="nb-mm-source"><span id="fear-meta">Indeks aktualizowany co 15 min</span><br><a href="https://coinmarketcap.com/charts/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">CoinMarketCap ↗</a></div>
   </article>
   <article class="nb-mm-part nb-mm-gold" id="gold-silver" title="Uncji srebra za jedną uncję złota">
     <div class="nb-mm-content">
@@ -105,7 +106,7 @@
 <p id="list-note" hidden></p><small id="status" role="status">Pobieranie danych…</small>
 <dialog class="panel lunar-panel pulse-sheet" id="lunar" aria-labelledby="lunar-heading"><div class="pulse-dialog-heading"><h2 id="lunar-heading">LUNAR <small>Chiński zodiak · Perth Mint</small></h2><button class="pulse-close-sheet" type="button" data-close="lunar" aria-label="Zamknij LUNAR">×</button></div><div class="lunar-body"><label for="lunar-birth">Data urodzenia</label><input id="lunar-birth" type="date" min="1900-01-01"><div id="lunar-person" aria-live="polite"></div><h3>Cykl Lunar III</h3><div id="lunar-cycle"></div><div class="lunar-selection" id="lunar-selection" aria-live="polite"></div><div class="lunar-metal" aria-label="Kruszec"><button type="button" data-metal="gold" aria-pressed="false">Złoto</button><button type="button" data-metal="silver" aria-pressed="true">Srebro</button></div><div id="lunar-coins"></div><div class="lunar-calendar" id="lunar-calendar"></div><a href="https://www.perthmint.com/bullion/" target="_blank" rel="noopener noreferrer">Oficjalne informacje Perth Mint ↗</a><small>Roczniki nie są datami premier. Linki wyszukują monety u dealerów; dostępność i ceny nie są sprawdzane.</small></div></dialog>
 <dialog id="pulse-layout" class="pulse-sheet" aria-labelledby="pulse-layout-title"><div class="pulse-dialog-heading"><h2 id="pulse-layout-title">Twój PULSE<small>Ustaw kolejność i widoczność kafelków.</small></h2><button type="button" class="pulse-close-sheet" data-close="pulse-layout" aria-label="Zamknij ustawienia">×</button></div><p class="pulse-setting-hint">Przesuwaj strzałkami lub przeciągaj. Zmiany zapisują się automatycznie na tym urządzeniu.</p><div id="pulse-layout-list"></div><div class="pulse-layout-actions"><button type="button" id="pulse-layout-reset">Przywróć domyślne</button><button type="button" data-close="pulse-layout">Gotowe</button></div></dialog>
-<footer><span>Dane informacyjne</span><details><summary>Źródła i aktualność danych</summary><p>CoinGecko / Coinbase: kryptowaluty i zmiana 24h. Gold API: ceny spot metali w notowaniach, wskaźnikach i wycenie kruszcu. TradingView: osobne wykresy TVC:GOLD i TVC:SILVER w USD; kurs może różnić się od Gold API. Alternative.me: dzienny indeks nastrojów. NBP: ostatni opublikowany kurs średni USD służy wyłącznie do przeliczania notowań na PLN. Dane zapisane lokalnie są oznaczone; brakujące dane nie są szacowane. Odświeżanie co 5 minut w widocznym oknie.</p></details></footer></main>
+<footer><span>Dane informacyjne</span><details><summary>Źródła i aktualność danych</summary><p>CoinGecko / Coinbase: kryptowaluty i zmiana 24h. Gold API: ceny spot metali w notowaniach, wskaźnikach i wycenie kruszcu. TradingView: osobne wykresy TVC:GOLD i TVC:SILVER w USD; kurs może różnić się od Gold API. CoinMarketCap: indeks strachu i chciwości, aktualizowany co 15 minut; w razie blokady połączenia odczyt z pamięci GitHub. NBP: ostatni opublikowany kurs średni USD służy wyłącznie do przeliczania notowań na PLN. Dane zapisane lokalnie są oznaczone; brakujące dane nie są szacowane. Odświeżanie co 5 minut w widocznym oknie.</p></details></footer></main>
 <nav class="pulse-native-nav" aria-label="Nawigacja PULSE"><button id="pn-market" type="button" aria-label="Rynek" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 5v10m-2-7h4v4H6zm9-5v14m-2-11h4v7h-4z"/></svg><span>Rynek</span></button><button id="pp-toggle" class="paper-action" type="button" aria-label="Otwórz portfel" aria-pressed="false" title="Portfel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M21 10h-6a2 2 0 0 0 0 4h6"/></svg><span>Portfel</span></button></nav><button id="pulse-settings" type="button" hidden aria-hidden="true" tabindex="-1">Dostosuj panel</button>
 <script src="/assets/modules/pulse/lunar.js?v=1"></script>
 

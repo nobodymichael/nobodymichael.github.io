@@ -1,0 +1,56 @@
+name: CoinMarketCap Fear & Greed
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cmc-fear.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cmc-fear-cache
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pobierz i sprawdź indeks CMC
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime, pathlib
+          url = 'https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/latest'
+          with urllib.request.urlopen(url, timeout=15) as response:
+              payload = json.load(response)
+          if str(payload.get('status', {}).get('error_code', 0)) != '0':
+              raise ValueError('CMC API error')
+          data = payload['data']
+          value = data['value']
+          if isinstance(value, bool) or not str(value).strip() or not 0 <= float(value) <= 100 or not float(value).is_integer():
+              raise ValueError('Invalid value')
+          label = data['value_classification']
+          if label.strip().lower() not in ('extreme fear', 'fear', 'neutral', 'greed', 'extreme greed'):
+              raise ValueError('Invalid classification')
+          time = datetime.datetime.fromisoformat(data['update_time'].replace('Z', '+00:00'))
+          if time.tzinfo is None or time > datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=5):
+              raise ValueError('Invalid timestamp')
+          output = {'data': {'value': int(float(value)), 'value_classification': label, 'update_time': data['update_time']}}
+          pathlib.Path('/tmp/cmc-fear.json').write_text(json.dumps(output, separators=(',', ':')) + '\n')
+          PY
+      - name: Zapisz tylko zweryfikowane dane na osobnej gałęzi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin cmc-fear-cache >/dev/null; then
+            git fetch --depth=1 origin cmc-fear-cache
+            git switch -C cmc-fear-cache FETCH_HEAD
+          else
+            git switch --orphan cmc-fear-cache
+          fi
+          cp /tmp/cmc-fear.json fear.json
+          git add fear.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update CMC Fear & Greed snapshot"
+          git push origin HEAD:cmc-fear-cache

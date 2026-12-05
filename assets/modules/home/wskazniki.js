@@ -24,17 +24,19 @@
     if (market.validFear(f)) {
       const n = f.value;
       const element = $('nb-mm-fear');
-      const accent = n < 25 ? '#ff3658' : n < 45 ? '#ff8b38' :
-        n <= 55 ? '#ffd43b' : n < 75 ? '#a1f84b' : '#20e39a';
+      const accent = market.color(f.label);
       element.textContent = n;
       element.style.color = accent;
       element.closest('.nb-mm-part').style.setProperty('--pill-accent', accent);
       $('nb-mm-fear-label').textContent = market.label(f.label) || '/ 100';
       $('nb-mm-fear-marker').hidden = false;
       $('nb-mm-fear-marker').style.left = n + '%';
-      $('nb-mm-fear-state').textContent = f.stale || now - f.time > DAY * 2 ? 'Zapisane' : '';
-      $('nb-mm-fear-state').title = 'Alternative.me · ' + new Date(f.time).toLocaleString('pl-PL');
+      $('nb-mm-fear-state').textContent = f.stale || now - f.time > market.FEAR_TTL * 2 ? 'Zapisane' : '';
+      $('nb-mm-fear-state').title = 'CoinMarketCap · ' + new Date(f.time).toLocaleString('pl-PL');
     } else {
+      $('nb-mm-fear').textContent = '—';
+      $('nb-mm-fear-label').textContent = '/ 100';
+      $('nb-mm-fear-marker').hidden = true;
       $('nb-mm-fear-state').textContent = busy ? 'Ładowanie' : 'Brak danych';
     }
     if (market.validRatio(r)) {
