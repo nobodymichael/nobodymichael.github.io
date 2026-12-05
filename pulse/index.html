@@ -27,7 +27,7 @@
 <script defer src="/assets/nobody-light.js?v=clean1"></script>
 <link rel="stylesheet" href="/assets/nobody-workspace.css?v=black2">
 <link rel="stylesheet" href="trading.css?v=swipe2">
-<script defer src="trading.js?v=tvc1"></script>
+<script defer src="trading.js?v=mono1"></script>
 <link rel="stylesheet" href="/assets/modules/pulse/widok-mobilny.css?v=1">
 <link rel="stylesheet" href="/assets/cinema-intro.css?v=3">
 <script defer src="/assets/cinema-intro.js?v=classic1"></script>
@@ -50,11 +50,14 @@
 #pulse-feed-note{font:12px/1.45 system-ui;color:#aaa;margin:0;padding:10px 16px;flex:none;border-top:1px solid #303033}
 @media(max-width:700px){#pulse-feed-dialog{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:100%;height:94dvh;max-height:94dvh;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
 </style>
-<link rel="stylesheet" href="/assets/modules/pulse/plan-zintegrowany.css?v=1"></head>
-<body data-lab="2" data-app="pulse" class="pulse"><noscript>
+<link rel="stylesheet" href="/assets/modules/pulse/plan-zintegrowany.css?v=1"><link rel="stylesheet" href="/assets/shared/design-system.css?v=1">
+<link rel="stylesheet" href="/assets/modules/pulse/mono.css?v=1">
+<script defer src="/assets/shared/dialogs.js?v=1"></script>
+</head>
+<body data-lab="2" data-app="pulse" data-nb-design="mono" class="pulse"><noscript>
 <link rel="stylesheet" href="/assets/modules/pulse/start.css?v=1">
 <p>Włącz JavaScript, aby PULSE mógł pobierać notowania.</p></noscript>
-<header class="paper-header nobody-header pulse-native-header"><a class="pulse-round" href="/" aria-label="Wróć do NOBODY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></a><span class="pulse-native-name">PULSE</span><button id="refresh" type="button" class="paper-action pulse-round" aria-label="Odśwież notowania"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 13-2l2 3M4 15l2 3a8 8 0 0 0 13-2"/></svg></button></header>
+<header class="paper-header nobody-header pulse-native-header"><a class="pulse-round" href="/" aria-label="Wróć do NOBODY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></a><span class="pulse-native-name"><small>01 / NØBODY</small>PULSE.</span><button id="refresh" type="button" class="paper-action pulse-round" aria-label="Odśwież notowania"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 13-2l2 3M4 15l2 3a8 8 0 0 0 13-2"/></svg></button></header>
 <main class="shell"><div class="paper-title"><div><h1>PULSE</h1><p>Kryptowaluty, metale i analiza rynku</p></div><img src="../assets/ios-pulse.svg" alt=""></div>
 <section id="pulse-trading" aria-label="Wykres rynkowy"></section><div id="pulse-dashboard" data-filter="all"><div class="pd-filter" role="group" aria-label="Rodzaj aktywów"><button type="button" data-pd-filter="all" aria-pressed="true">Przegląd</button><button type="button" data-pd-filter="crypto" aria-pressed="false">Krypto</button><button type="button" data-pd-filter="metals" aria-pressed="false">Metale</button></div>
 <section class="pulse-group" id="group-quotes"><div class="quote-grid">
