@@ -2,7 +2,7 @@
 
 - Główne aplikacje: indywidualne intro z zachowaniem logo i charakteru narzędzia. LEBERCUT ma własne intro w osobnym repozytorium.
 - LAB: wszystkie narzędzia używają **jednego intro NØBODY LAB** (`data-nb-intro="lab"`). Nowe narzędzia LAB otrzymują je automatycznie po dodaniu tego atrybutu i wspólnych plików. Własną animację tworzymy dopiero po decyzji właściciela o awansie do głównych aplikacji.
-- Pierwsze intro danej rodziny w sesji: 2,6 s; ponowne wejście: 0,65 s. Można je pominąć dotknięciem lub Escape. Bez rozmywania tekstu i cen, bez migotania, z poszanowaniem reduced motion. Wspólne pliki: `assets/shared/motion.css`, `assets/shared/motion.js`, `assets/cinema-intro.css`, `assets/cinema-intro.js`.
+- Cooldown 5 minut od rozpoczęcia intro danej rodziny (localStorage, awaryjnie sessionStorage); w tym czasie całkowicie pomijamy intro. LAB REACTOR 2.0: 2,8 s, jaskrawozielona kolba #A2FF00 z bąbelkami wewnątrz i na zewnątrz, biały NØBODY LAB o równej wysokości liter, ruchoma monochromatyczna siatka, bez pasków ładowania. Pozostałe intra zachowują 2,6 s do indywidualnej akceptacji nowych projektów. Można je pominąć dotknięciem lub Escape. Bez rozmywania tekstu i cen, bez migotania, z poszanowaniem reduced motion. Wspólne pliki: `assets/shared/motion.css`, `assets/shared/motion.js`, `assets/cinema-intro.css`, `assets/cinema-intro.js`.
 - Mikrointerakcje: 120 ms naciśnięcie, 200 ms widok, 280 ms otwieranie okna; zachować istniejące gesty zamykania, funkcje i wydruki. Gradient PULSE porusza się powoli, wskaźniki animują tylko marker i delikatne podświetlenie, nigdy fikcyjne liczby.
 
 # Aktualizacja: MONO (05.12.2026)
