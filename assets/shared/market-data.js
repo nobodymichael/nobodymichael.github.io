@@ -63,16 +63,22 @@
     } catch {}
     if (saved && !saved.stale && Date.now() - saved.fetched < FEAR_TTL &&
         Date.now() - saved.time <= FEAR_TTL * 2) return saved;
-    let error;
-    for (const url of [FEAR_URL, FEAR_SNAPSHOT]) {
+    let error, best = saved;
+    for (const url of [FEAR_SNAPSHOT, FEAR_URL]) {
       try {
         const item = parseFear(await json(url));
-        if (saved && saved.time > item.time) continue;
-        try { localStorage.setItem(FEAR_KEY, JSON.stringify(item)); } catch {}
-        return item;
+        if (!best || item.time >= best.time) best = item;
+        if (!item.stale && best === item) {
+          try { localStorage.setItem(FEAR_KEY, JSON.stringify(item)); } catch {}
+          return item;
+        }
       } catch (e) { error = e; }
     }
-    if (saved) return { ...saved, stale: true };
+    if (best) {
+      const item = { ...best, stale: true };
+      try { localStorage.setItem(FEAR_KEY, JSON.stringify(item)); } catch {}
+      return item;
+    }
     throw error || Error('Indeks niedostępny');
   }
   function fear() {
