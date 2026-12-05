@@ -46,14 +46,33 @@ button { cursor: pointer; }
 .core-tool-text { display: grid; gap: 2px; min-width: 0; }
 .core-tool-text strong { font-size: clamp(13px,3.8vw,18px); font-weight: 650; letter-spacing: -.035em; }
 .core-tool-text small { font-size: 11px; color: var(--muted); }
-.mono-pulse { background: var(--paper); color: var(--paper-ink); min-height: 122px; padding: 17px 19px; gap: 16px; }
-.mono-pulse:hover { background: #eef0e9; }
+/* PULSE — światło jak w animacji startowej NØBODY, bez zmiany układu kafelka. */
+.mono-pulse {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: #12090a; color: #fff7f2;
+  min-height: 122px; padding: 17px 19px; gap: 16px;
+  transition: background .16s, transform .16s;
+}
+.mono-pulse::before {
+  content: ""; position: absolute; z-index: -1; inset: -15%;
+  background: radial-gradient(ellipse at 82% 86%, #f45118 0%, #c92b13 28%, #79180e 51%, #290e0d 72%, #10090a 95%);
+  transition: transform .6s cubic-bezier(.2,.7,.25,1), opacity .4s ease;
+}
+.mono-pulse:hover { background: #12090a; }
+.mono-pulse:hover::before { transform: scale(1.09) translate(-2%, -2%); }
+.mono-pulse > span { position: relative; }
+.mono-pulse-body strong { text-shadow: 0 2px 18px #3a0b0780; }
+.mono-pulse-body svg { color: #fff5ec; filter: drop-shadow(0 2px 9px #56170c66); }
+@media (prefers-reduced-motion: reduce) {
+  .mono-pulse::before { transition: none; }
+  .mono-pulse:hover::before { transform: none; }
+}
 .mono-pulse-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 650; letter-spacing: .06em; }
 .mono-pulse-top > span:last-child { font-size: 20px; line-height: 1; }
 .mono-pulse-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .mono-pulse-body > span { min-width: 0; display: grid; gap: 4px; }
 .mono-pulse-body strong { font-size: clamp(34px,9vw,54px); font-weight: 400; letter-spacing: -.075em; line-height: .96; }
-.mono-pulse-body small { font-size: 12px; color: #565e56; }
+.mono-pulse-body small { font-size: 12px; color: #fff2eb; text-shadow: 0 1px 5px #280c09; }
 .mono-pulse-body svg { width: 37%; max-width: 175px; flex: none; }
 .mono-calc { min-height: 60px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; padding: 13px 15px; }
 .mono-calc .core-tool-top { display: contents; }
