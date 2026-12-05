@@ -2,7 +2,14 @@
 
 Pierwsza wersja: import pojedynczego filmu YouTube (tylko materiały, do których masz prawo), automatyczne tagi i okładka 1:1, edycja pojedynczego własnego MP3. Nie jest pełnym zamiennikiem Mp3tag. Brak kolejek, logowania, obchodzenia zabezpieczeń i hostingu publicznego.
 
-## Windows
+## Najprostsza instalacja na Windows
+1. Pobierz [AUDIO-TAG.cmd](AUDIO-TAG.cmd) i uruchom dwuklikiem.
+2. Potwierdź instalację brakujących zależności (T + Enter). WinGet może poprosić o dodatkową zgodę.
+3. Instalator przygotuje prywatne środowisko w `%LOCALAPPDATA%\NOBODY\AudioTag`, pobierze silnik z ustalonej wersji repozytorium i utworzy skrót na pulpicie.
+4. Kolejne uruchomienia: skrót AUDIO TAG. Jeśli składników nie wykryto zaraz po instalacji, uruchom instalator ponownie.
+5. Jeśli pojawi się komunikat błędu, skopiuj go. Nie wyłączaj zabezpieczeń Windows.
+
+## Windows — instalacja ręczna
 1. Zainstaluj Python 3.11 lub nowszy, FFmpeg (z ffprobe) i Deno. Upewnij się, że działają w terminalu.
 2. `py -m pip install -U "yt-dlp[default]" pillow mutagen`
 3. Pobierz `audio-tag.py` do folderu lokalnego.
