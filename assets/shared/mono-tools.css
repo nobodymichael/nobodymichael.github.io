@@ -1,0 +1,42 @@
+/* MONO / TOOLS — wspólny wygląd, bez zmian geometrii i wydruków. */
+@media screen {
+  body[data-nb-design=mono]:not([data-app=pulse]):not([data-app=lebercut]) {
+    --nb-bg:#000; --nb-panel:#191919; --nb-ink:#f5f5f5; --nb-muted:#a3a3a3;
+    --nb-line:#333; --bg:#000; --panel:#191919; --ink:#f5f5f5; --muted:#a3a3a3;
+    background:#000!important;color:#f5f5f5;
+  }
+  body[data-nb-design=mono][data-app=qrgen] {--nb-qrgen:#ff364b;--accent:#ff364b;--lab-accent:#ff364b}
+  body[data-nb-design=mono][data-app=exif] {--nb-exif:#60e6a3;--accent:#60e6a3;--lab-accent:#60e6a3}
+  body[data-nb-design=mono][data-app=label-studio] {--nb-label:#ffea39;--accent:#ffea39;--lab-accent:#ffea39}
+  body[data-nb-design=mono][data-app=calculators],body[data-nb-design=mono][data-app=cfd] {--accent:#ffcc38;--lab-accent:#ffcc38}
+  body[data-nb-design=mono]:is([data-app=qrgen],[data-app=exif]) .workspace .panel,
+  body[data-nb-design=mono][data-app=label-studio] #label-module .ls-card,
+  body[data-nb-design=mono][data-app=label-studio] .order-card,
+  body[data-nb-design=mono][data-app=calculators] #panel,
+  body[data-nb-design=mono][data-app=cfd] .panel {
+    background-color:#191919!important;background-image:none!important;
+    border-color:transparent!important;border-radius:22px!important;box-shadow:none!important;
+  }
+  body[data-nb-design=mono]:is([data-app=qrgen],[data-app=exif],[data-app=label-studio]) .paper-header.nobody-header {
+    background:transparent!important;border:0!important;
+  }
+  body[data-nb-design=mono] .nobody-header .paper-wordmark {letter-spacing:-.08em}
+  body[data-nb-design=mono] .nobody-header .nh-right a {background:#191919!important;border-radius:999px!important;color:#f5f5f5!important}
+  body[data-nb-design=mono] .paper-title h1,
+  body[data-nb-design=mono]:is([data-app=cfd],[data-app=calculators]) main>h1 {letter-spacing:-.055em;font-weight:650}
+  body[data-nb-design=mono]:is([data-app=qrgen],[data-app=exif],[data-app=label-studio],[data-app=calculators],[data-app=cfd]) :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),textarea,select) {
+    background-color:#252525;border-color:#393939;color:#f5f5f5;
+  }
+  body[data-nb-design=mono][data-app=qrgen] .format-tiles .format-tile[aria-pressed=true] {background:#ff364b!important;color:#fff!important}
+  body[data-nb-design=mono][data-app=exif] .nb-flow .drop {background:#191919!important;background-image:none!important;border:1px dashed #416653!important}
+  body[data-nb-design=mono][data-app=grafik] {--control:#252525}
+  body[data-nb-design=mono][data-app=grafik] main>section:not(#viewbar) {background-color:#191919;border-radius:22px}
+  /* LAB: jego obecna siatka i akcenty już są MONO. */
+  body[data-nb-design=mono]:is([data-tool],[data-app=lab]) :is(.panel,.catalog a) {background-color:#191919;border-radius:22px;box-shadow:none}
+  body[data-nb-design=mono]:is([data-tool],[data-app=lab]) :is(.back,.brand) {text-decoration:none}
+  body[data-nb-design=mono]:is([data-tool],[data-app=lab]) .intro h1 {letter-spacing:-.07em;font-weight:650}
+  body[data-nb-design=mono]:is([data-tool],[data-app=lab]) button.primary {border-radius:14px}
+  @media(hover:hover) and (pointer:fine) {
+    body[data-nb-design=mono]:is([data-tool],[data-app=lab]) .catalog a:hover {background:#232323}
+  }
+}

@@ -1,3 +1,7 @@
+# Aktualizacja: MONO (05.12.2026)
+
+Właściciel zatwierdził wygląd aktualnej strony głównej jako wzorzec dla narzędzi. Wspólne powierzchnie #191919, tło #000, tekst #f5f5f5, szary #a3a3a3, indywidualne akcenty. Zachowujemy istniejące siatki, ergonomię, funkcje i wydruki. PULSE: dotychczasowe dwie kolumny notowań i miniwykresy na telefonie. Wspólne okna: gest pionowy w dół od początku przewijanej treści na dotyku, X/tło/Escape na PC; nie przejmujemy aktywnych pól formularzy. LEBERCUT pozostaje jasnym warsztatem technicznym. Zasady poniżej są historycznym kontekstem; w razie sprzeczności obowiązuje ta aktualizacja.
+
 # NOBODY — WORKSPACE / LAYERED GLOW
 Status: nowy zatwierdzony kierunek 29.11.2026. Poprzedni MATTE / CORE pozostaje punktem awaryjnym, nie obowiązkowym identycznym układem aplikacji.
 
