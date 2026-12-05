@@ -1,92 +1,31 @@
-/* Product wordmarks: flat vector geometry, cinematic light only on the launch layer. */
+/* NØBODY MOTION 3 — geometryczne intro bez gradientów i sztucznego ładowania. */
 @media screen{
-.nb-cinema{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:#060608;color:#f8f2ed;cursor:pointer;animation:nb-cinema-exit 1.5s linear both}
-.nb-cinema .nb-cinema-light{position:absolute;inset:-28%;z-index:-1;background:radial-gradient(ellipse 66% 40% at 45% 77%,var(--cin-hot) 0%,var(--cin-mid) 34%,transparent 77%);filter:blur(28px);animation:nb-cinema-light 1.5s cubic-bezier(.2,.7,.25,1) both}
-.nb-cinema .nb-cinema-inner{width:min(92vw,940px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);text-align:center}
-.nb-cinema .nb-product-mark{width:100%;height:auto;max-height:24vh;display:block;overflow:visible}
-.nb-cinema .nb-mark-word{animation:nb-mark-word .5s .24s cubic-bezier(.22,.7,.25,1) both;transform-box:fill-box;transform-origin:center}
-.nb-cinema .nb-mark-part{animation:nb-mark-part .32s calc(.08s + var(--i)*.055s) ease both;transform-box:fill-box;transform-origin:center}
-.nb-cinema[data-kind=pulse] .nb-mark-part{transform-origin:50% 100%;animation-name:nb-candle-rise;animation-duration:.42s}
-.nb-cinema[data-kind=qrgen] .nb-mark-part,.nb-cinema[data-kind=grafik] .nb-mark-part{animation-name:nb-module-in;animation-duration:.22s}
-.nb-cinema[data-kind=exif] .nb-mark-part{animation-name:nb-scan-focus}
-.nb-cinema[data-kind=exif] .nb-scan{animation:nb-scan-sweep .65s .08s ease both}
-.nb-cinema[data-kind="label-studio"] .nb-tag-trace{stroke-dasharray:1;stroke-dashoffset:1;animation:nb-tag-draw .55s ease both}
-.nb-cinema[data-kind="label-studio"] .nb-mark-part:first-child{animation-delay:.28s}
-.nb-cinema .nb-cinema-caption{font:600 clamp(9px,1.3vw,12px)/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#f8f2ed;animation:nb-mark-part .35s .4s ease both}
-@keyframes nb-mark-word{from{opacity:0;transform:translateY(7px) scale(.98);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
-@keyframes nb-mark-part{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@keyframes nb-candle-rise{from{opacity:0;transform:scaleY(.08)}to{opacity:1;transform:scaleY(1)}}
-@keyframes nb-module-in{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
-@keyframes nb-scan-focus{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
-@keyframes nb-scan-sweep{0%{opacity:0;transform:translateY(0)}18%{opacity:1}85%{opacity:.8}100%{opacity:0;transform:translateY(65px)}}
-@keyframes nb-tag-draw{0%{stroke-dashoffset:1;opacity:1}75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes nb-cinema-light{0%{opacity:0;transform:translate(-12%,30%) rotate(-12deg)}28%,72%{opacity:1}100%{opacity:.15;transform:translate(12%,-10%) rotate(9deg)}}
-@keyframes nb-cinema-exit{0%,80%{opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.nb-cinema{display:none!important}}
+.nb-cinema{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:#050505;color:#f5f5f5;cursor:pointer;animation:nb-cinema-exit var(--cin-duration) linear both}
+.nb-cinema-inner{width:min(88vw,900px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4vh,24px);text-align:center;min-width:0}
+.nb-product-mark{width:100%;height:auto;max-height:24vh;display:block;overflow:visible}
+.nb-cinema-caption{font:400 clamp(9px,1.3vw,12px)/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#b8b8b8}
+.nb-cinema:not([data-kind=lab]) .nb-cinema-inner{animation:nb-logo-assemble var(--cin-duration) cubic-bezier(.2,.7,.25,1) both}
+.nb-cinema[data-kind=nobody] .nb-product-mark{width:min(100%,570px)}
+.nb-cinema-field,.nb-cinema-light{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.nb-cinema-field{color:var(--cin-hot);animation:nb-field-phase var(--cin-duration) ease both}
+.nb-scene{width:100%;height:100%;display:block}
+.nb-scene-piece{opacity:0;transform-box:fill-box;transform-origin:center;animation:nb-geometry .95s var(--delay,0s) ease both}
+.nb-cinema[data-kind=pulse] .nb-scene-piece{transform-origin:center bottom;animation-name:nb-candle-rise}
+.nb-cinema[data-kind=label-studio] .nb-scene-piece{transform-origin:center top;animation-name:nb-bar-rise}
+.nb-cinema[data-kind=exif] .nb-scene-piece{animation-name:nb-outline}
+.nb-scene-scan{animation:nb-full-scan 2.4s .2s ease both}
+@keyframes nb-geometry{from{opacity:0;transform:scale(.22)}to{opacity:.55;transform:none}}
+@keyframes nb-candle-rise{from{opacity:0;transform:scaleY(.04)}to{opacity:.65;transform:none}}
+@keyframes nb-bar-rise{from{opacity:0;transform:scaleY(0)}to{opacity:.5;transform:none}}
+@keyframes nb-outline{from{opacity:0;transform:scale(1.12)}to{opacity:.6;transform:none}}
+@keyframes nb-full-scan{0%{opacity:0;transform:translateY(0)}12%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(600px)}}
+@keyframes nb-field-phase{0%{opacity:0;transform:scale(1.035)}16%,34%{opacity:1}57%{opacity:.18;transform:none}72%,100%{opacity:.035}}
+@keyframes nb-logo-assemble{0%,32%{opacity:0;clip-path:inset(0 100% 0 0);transform:scale(.98)}65%,100%{opacity:1;clip-path:inset(0);transform:none}}
+@keyframes nb-cinema-exit{0%,90%{opacity:1}100%{opacity:0}}
+@keyframes nb-approved-fade{from{opacity:0}to{opacity:1}}
 }
 @media print{.nb-cinema{display:none!important}}
-
-/* Approved vector artwork; distinct motion for each tool. GRAFIK remains unchanged. */
-@media screen{
-.nb-cinema:not([data-kind=grafik]){animation-duration:2.6s}
-.nb-cinema:not([data-kind=grafik]) .nb-cinema-light{animation-duration:2.6s}
-.nb-cinema:not([data-kind=grafik]) .nb-cinema-inner{width:min(90vw,1000px);gap:clamp(12px,2.4vh,24px)}
-.nb-cinema:not([data-kind=grafik]) .nb-product-mark{max-height:24vh;overflow:visible}
-.nb-cinema:not([data-kind=grafik]) .nb-cinema-caption{animation:nb-approved-fade .32s 1.15s ease both}
-.nb-cinema .nb-approved-word{animation:nb-approved-reveal .55s .85s cubic-bezier(.2,.7,.25,1) both}
-.nb-cinema[data-kind=nobody] .nb-approved-word{animation:none}
-.nb-cinema[data-kind=nobody] .nb-letter{animation:nb-brand-letter .4s calc(.18s + var(--i)*.085s) cubic-bezier(.2,.7,.25,1) both;transform-box:fill-box;transform-origin:center}
-.nb-cinema[data-kind=nobody] .nb-brand-dot{animation:nb-dot-set .34s .92s cubic-bezier(.2,.7,.25,1) both}
-.nb-cinema[data-kind=pulse] .nb-candle{animation:nb-candle-grow .56s calc(.17s + var(--i)*.20s) cubic-bezier(.2,.7,.25,1) both;transform-box:fill-box;transform-origin:center bottom}
-.nb-cinema[data-kind=qrgen] .nb-qr-frame{animation:nb-approved-fade .25s .12s both}
-.nb-cinema[data-kind=qrgen] .nb-qr-modules{animation:nb-qr-read .90s .25s linear both}
-.nb-cinema[data-kind=qrgen] .nb-qr-beam{animation:nb-qr-sweep .90s .25s linear both}
-.nb-cinema[data-kind=qrgen] .nb-approved-word{animation-delay:1.04s}
-.nb-cinema[data-kind=exif] .nb-exif-frame{animation:nb-approved-fade .30s .12s both}
-.nb-cinema[data-kind=exif] .nb-exif-image{animation:nb-image-analyze 1.2s .18s ease both}
-.nb-cinema[data-kind=exif] .nb-exif-analysis{animation:nb-analysis-clear 1.45s .14s linear both}
-.nb-cinema[data-kind=exif] .nb-exif-check{animation:nb-approved-fade .22s calc(.24s + var(--i)*.23s) both}
-.nb-cinema[data-kind=exif] .nb-approved-word{animation-delay:1.05s}
-.nb-cinema[data-kind="label-studio"] .nb-print-outline{stroke-dasharray:1;stroke-dashoffset:1;animation:nb-print-outline .55s .12s ease forwards}
-.nb-cinema[data-kind="label-studio"] .nb-print-hole{animation:nb-approved-fade .25s .55s both}
-.nb-cinema[data-kind="label-studio"] .nb-print-bars{animation:nb-barcode-print .65s .55s linear both}
-.nb-cinema[data-kind="label-studio"] .nb-print-head{animation:nb-print-travel .65s .55s linear both}
-.nb-cinema[data-kind="label-studio"] .nb-approved-word{animation-delay:.98s}
-@keyframes nb-approved-fade{from{opacity:0}to{opacity:1}}
-@keyframes nb-approved-reveal{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
-@keyframes nb-brand-letter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes nb-dot-set{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
-@keyframes nb-candle-grow{from{opacity:0;transform:scaleY(.08)}to{opacity:1;transform:scaleY(1)}}
-@keyframes nb-qr-read{from{clip-path:inset(0 0 100% 0);opacity:.2}to{clip-path:inset(0);opacity:1}}
-@keyframes nb-qr-sweep{0%{opacity:0;transform:translateY(0)}8%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(112px)}}
-@keyframes nb-image-analyze{0%{opacity:0;filter:blur(4px)}25%,60%{opacity:.35;filter:blur(1.5px)}100%{opacity:1;filter:none}}
-@keyframes nb-analysis-clear{0%{opacity:1}73%{opacity:1}100%{opacity:0}}
-@keyframes nb-print-outline{to{stroke-dashoffset:0}}
-@keyframes nb-barcode-print{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes nb-print-travel{0%{opacity:0;transform:translateX(0)}10%,85%{opacity:1}100%{opacity:0;transform:translateX(53px)}}
-}
-
-/* Nowy znak marki: wektor z jednego źródła, bez powielania ścieżek. */
-@media screen{.nb-cinema[data-kind=nobody] img.nb-product-mark{width:min(70vw,570px);animation:nb-approved-reveal .6s .15s ease both}}
-
-/* NØBODY MOTION — filmowe intro, krótsze po pierwszym wejściu w danej sesji. */
-@media screen {
- .nb-cinema[data-kind=lab] .nb-cinema-inner{width:min(86vw,670px)}
- .nb-lab-mark{width:min(76vw,480px);display:grid;justify-items:center;gap:12px}
- .nb-cinema[data-kind=lab] .nb-lab-mark .nb-product-mark{width:100%;max-height:18vh;animation:nb-approved-reveal .6s .18s ease both}
- .nb-lab-word{font:500 clamp(22px,6vw,50px)/1 system-ui;letter-spacing:.42em;padding-left:.42em;color:#e5ddff;animation:nb-approved-fade .45s .7s ease both}
- .nb-lab-rail{display:flex;gap:7px;margin-top:8px}
- .nb-lab-rail i{width:25px;height:4px;border-radius:4px;background:#d2c2ff;animation:nb-lab-segment .35s ease both}
- .nb-lab-rail i:nth-child(1){animation-delay:.45s}.nb-lab-rail i:nth-child(2){animation-delay:.6s}.nb-lab-rail i:nth-child(3){animation-delay:.75s}.nb-lab-rail i:nth-child(4){animation-delay:.9s}
- .nb-cinema .nb-mark-word{filter:none;animation-name:nb-approved-fade}
- .nb-cinema[data-pace=short]{animation-duration:.65s!important}
- .nb-cinema[data-pace=short] .nb-cinema-light{animation-duration:.65s!important}
- .nb-cinema[data-pace=short] .nb-cinema-inner *{animation:none!important;opacity:1;clip-path:none;filter:none}
- .nb-cinema[data-pace=short] .nb-cinema-inner .nb-qr-beam,.nb-cinema[data-pace=short] .nb-cinema-inner .nb-exif-analysis,.nb-cinema[data-pace=short] .nb-cinema-inner .nb-print-head{display:none}
- .nb-cinema[data-pace=short] .nb-print-outline{stroke-dashoffset:0}
- @keyframes nb-lab-segment{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
-}
-
+@media(prefers-reduced-motion:reduce){.nb-cinema{display:none!important}}
 /* REACTOR 2.0 — tylko LAB. Wektorowa kolba i logotyp, żadnego sztucznego ładowania. */
 @media screen{
 .nb-cinema[data-kind=lab]{background:#050505;animation-duration:var(--cin-duration,2800ms)}
