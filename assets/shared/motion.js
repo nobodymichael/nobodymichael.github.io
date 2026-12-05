@@ -2,9 +2,11 @@
 (()=>{'use strict';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');if(reduce.matches)return;
 const body=document.body;
-function markButtons(root){root.querySelectorAll('button:not(:disabled):not(.nb-modal-dismiss):not(#pt-close):not([type=submit]),a.core-tool').forEach(e=>{e.dataset.nbPressable=''})}
+// Inicjalizacja raz; potem tylko nowe poddrzewa, bez ponownego skanowania dokumentu.
+const selector='button:not(:disabled):not(.nb-modal-dismiss):not(#pt-close):not([type=submit]),a.core-tool';
+function markButtons(root){if(root.matches?.(selector))root.dataset.nbPressable='';root.querySelectorAll(selector).forEach(e=>{e.dataset.nbPressable=''})}
 markButtons(document);
-let frame=0;new MutationObserver(records=>{if(!records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches('button,a.core-tool')||n.querySelector('button,a.core-tool')))))return;if(frame)return;frame=requestAnimationFrame(()=>{frame=0;markButtons(document)})}).observe(body,{childList:true,subtree:true});
+new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes){if(n.nodeType===1)markButtons(n)}}).observe(body,{childList:true,subtree:true});
 if(body.classList.contains('nb-home')){
  const arrive=()=>{body.classList.remove('nb-motion-arrive');requestAnimationFrame(()=>body.classList.add('nb-motion-arrive'))};if(document.querySelector('.nb-cinema'))document.addEventListener('nb:intro-done',arrive,{once:true});else arrive();
  // Nawigacja natywna: tylko docelowa aplikacja może pokazać intro.

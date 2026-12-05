@@ -26,10 +26,7 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid #e1e2db; outline-offset: 3px; }
-.mono-header, #main, .mono-footer { width: min(1050px, calc(100% - 2 * clamp(16px,4vw,36px))); margin-inline: auto; }
-.mono-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: max(22px,env(safe-area-inset-top)) 16px; }
-.mono-brand { display: block; width: clamp(165px,60%,310px); }
-.mono-brand img { display: block; width: 100%; height: auto; }
+#main, .mono-footer { width: min(1050px, calc(100% - 2 * clamp(16px,4vw,36px))); margin-inline: auto; }
 #donate-open { display: grid; place-items: center; width: 45px; height: 45px; padding: 0; border-radius: 50%; border: 1px solid #332126; background: #171012; flex: none; }
 #donate-open:hover { background: #2b141b; }
 #main { display: grid; gap: var(--gap); }
@@ -46,7 +43,7 @@ button { cursor: pointer; }
 .core-tool-text { display: grid; gap: 2px; min-width: 0; }
 .core-tool-text strong { font-size: clamp(13px,3.8vw,18px); font-weight: 650; letter-spacing: -.035em; }
 .core-tool-text small { font-size: 11px; color: var(--muted); }
-/* PULSE — światło jak w animacji startowej NØBODY, bez zmiany układu kafelka. */
+/* PULSE — zachowany pomarańczowy akcent kafelka, niezależny od intro. */
 .mono-pulse {
   position: relative; isolation: isolate; overflow: hidden;
   background: #12090a; color: #fff7f2;
@@ -113,7 +110,6 @@ dialog input { width: 100%; padding: 12px; border: 1px solid var(--line); backgr
 
 @media (min-width: 760px) {
   :root { --gap: 13px; --radius: 24px; }
-  .mono-header { padding-block: 28px 20px; }
   .mono-apps { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .mono-pulse { min-height: 288px; padding: 24px; }
   .mono-pulse-body { align-items: center; }
@@ -147,3 +143,22 @@ dialog input { width: 100%; padding: 12px; border: 1px solid var(--line); backgr
 .lab-soon .core-tool-top .lab-soon-label{font-size:9px;white-space:nowrap;letter-spacing:.01em}
 @media(min-width:760px){.mono-lab-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.lab-tool{min-height:110px;padding:14px 15px}.mono-lab{margin-top:16px}}
 @media(max-width:380px){.lab-tool{padding:10px;min-height:90px}.lab-tool .core-tool-icon{width:26px;height:26px}.lab-soon .core-tool-top .lab-soon-label{font-size:8px}}
+
+/* AMBIENT — czarna, powolna siatka wyłącznie na stronie głównej.
+ * Jedna warstwa, animacja transformacji, bez pętli JS i bez blokowania kliknięć. */
+@media screen {
+  body.nb-home { isolation: isolate; }
+  body.nb-home::before {
+    content: ""; position: fixed; inset: -56px; z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(90deg, #ffffff08 1px, transparent 1px),
+      linear-gradient(0deg, #ffffff08 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, #000 0%, #000b 65%, transparent 100%);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  body.nb-home::before { animation: nb-ambient-grid 28s linear infinite; }
+  @keyframes nb-ambient-grid { to { transform: translate(56px, 56px); } }
+}
