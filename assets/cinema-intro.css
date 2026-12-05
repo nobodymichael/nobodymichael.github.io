@@ -68,3 +68,21 @@
 
 /* Nowy znak marki: wektor z jednego źródła, bez powielania ścieżek. */
 @media screen{.nb-cinema[data-kind=nobody] img.nb-product-mark{width:min(70vw,570px);animation:nb-approved-reveal .6s .15s ease both}}
+
+/* NØBODY MOTION — filmowe intro, krótsze po pierwszym wejściu w danej sesji. */
+@media screen {
+ .nb-cinema[data-kind=lab] .nb-cinema-inner{width:min(86vw,670px)}
+ .nb-lab-mark{width:min(76vw,480px);display:grid;justify-items:center;gap:12px}
+ .nb-cinema[data-kind=lab] .nb-lab-mark .nb-product-mark{width:100%;max-height:18vh;animation:nb-approved-reveal .6s .18s ease both}
+ .nb-lab-word{font:500 clamp(22px,6vw,50px)/1 system-ui;letter-spacing:.42em;padding-left:.42em;color:#e5ddff;animation:nb-approved-fade .45s .7s ease both}
+ .nb-lab-rail{display:flex;gap:7px;margin-top:8px}
+ .nb-lab-rail i{width:25px;height:4px;border-radius:4px;background:#d2c2ff;animation:nb-lab-segment .35s ease both}
+ .nb-lab-rail i:nth-child(1){animation-delay:.45s}.nb-lab-rail i:nth-child(2){animation-delay:.6s}.nb-lab-rail i:nth-child(3){animation-delay:.75s}.nb-lab-rail i:nth-child(4){animation-delay:.9s}
+ .nb-cinema .nb-mark-word{filter:none;animation-name:nb-approved-fade}
+ .nb-cinema[data-pace=short]{animation-duration:.65s!important}
+ .nb-cinema[data-pace=short] .nb-cinema-light{animation-duration:.65s!important}
+ .nb-cinema[data-pace=short] .nb-cinema-inner *{animation:none!important;opacity:1;clip-path:none;filter:none}
+ .nb-cinema[data-pace=short] .nb-cinema-inner .nb-qr-beam,.nb-cinema[data-pace=short] .nb-cinema-inner .nb-exif-analysis,.nb-cinema[data-pace=short] .nb-cinema-inner .nb-print-head{display:none}
+ .nb-cinema[data-pace=short] .nb-print-outline{stroke-dashoffset:0}
+ @keyframes nb-lab-segment{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+}

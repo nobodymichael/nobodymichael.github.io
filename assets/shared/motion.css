@@ -1,0 +1,29 @@
+/* NØBODY MOTION — wspólna warstwa ruchu, bez zmiany logiki narzędzi i wydruków. */
+:root{--nb-press:120ms;--nb-view:200ms;--nb-dialog:280ms;--nb-ease:cubic-bezier(.2,.8,.2,1)}
+@media screen and (prefers-reduced-motion:no-preference){
+ .nb-home .mono-pulse::before{animation:nb-pulse-ambient 12s ease-in-out infinite alternate}
+ @keyframes nb-pulse-ambient{from{transform:translate(-3%,1%) scale(1.02)}to{transform:translate(3%,-3%) scale(1.13)}}
+ @media(hover:hover) and (pointer:fine){
+  .nb-home .core-tool :is(.core-tool-icon,.mono-pulse-body svg){transition:transform 240ms var(--nb-ease)}
+  .nb-home .core-tool:hover :is(.core-tool-icon,.mono-pulse-body svg){transform:translateY(-3px) scale(1.045)}
+ }
+ .nb-home .core-tool,.nb-home .nb-mm-part{transition:background .16s,transform var(--nb-press) var(--nb-ease)}
+ :is(button:not(:disabled),a.core-tool)[data-nb-pressable]:active{scale:.98}
+ [data-nb-pressable]{transition-property:scale;transition-duration:var(--nb-press);transition-timing-function:var(--nb-ease)}
+ .nb-home.nb-motion-arrive #main>.nb-market-mini{animation:nb-enter .28s var(--nb-ease) both}
+ .nb-home.nb-motion-arrive #main>.mono-apps{animation:nb-enter .28s .045s var(--nb-ease) both}
+ .nb-home.nb-motion-arrive #main>.mono-lab{animation:nb-enter .28s .09s var(--nb-ease) both}
+ .nb-mm-track i{transition:left .4s var(--nb-ease)}
+ .nb-value-change{animation:nb-value-highlight .4s ease-out}
+ @keyframes nb-value-highlight{from{background-color:#ffffff18}to{background-color:transparent}}
+ @keyframes nb-enter{from{translate:0 6px;opacity:.92}to{translate:0 0;opacity:1}}
+ body[data-app=pulse].nb-motion-view[data-pulse-view=market] #pulse-dashboard,body[data-app=pulse].nb-motion-view[data-pulse-view=portfolio] #pulse-portfolio{animation:nb-enter var(--nb-view) var(--nb-ease) both}
+ dialog[data-nb-modal][open]:not([data-nb-dragging]),.nb-home dialog[open]{animation:nb-dialog-in var(--nb-dialog) var(--nb-ease) both}
+ dialog[data-nb-modal][open]::backdrop,.nb-home dialog[open]::backdrop{animation:nb-backdrop-in var(--nb-dialog) ease-out both}
+ @keyframes nb-dialog-in{from{translate:0 12px;opacity:.94}to{translate:0 0;opacity:1}}
+ @keyframes nb-backdrop-in{from{opacity:0}to{opacity:1}}
+ @media(pointer:coarse){dialog[data-nb-modal][open]:not([data-nb-dragging]){animation-name:nb-sheet-in}@keyframes nb-sheet-in{from{translate:0 100%}to{translate:0 0}}}
+ .nb-page-transition{position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:radial-gradient(ellipse at var(--nb-origin-x,50%) var(--nb-origin-y,50%),var(--nb-nav-hot,#f45118),var(--nb-nav-mid,#a12b17) 48%,#10090a 95%);clip-path:circle(0% at var(--nb-origin-x,50%) var(--nb-origin-y,50%));animation:nb-nav-cover .19s var(--nb-ease) forwards}
+ @keyframes nb-nav-cover{to{clip-path:circle(150% at var(--nb-origin-x,50%) var(--nb-origin-y,50%))}}
+}
+@media print{.nb-page-transition{display:none!important}}

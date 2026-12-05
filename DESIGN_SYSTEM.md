@@ -1,3 +1,10 @@
+# NØBODY MOTION — zatwierdzona aktualizacja
+
+- Główne aplikacje: indywidualne intro z zachowaniem logo i charakteru narzędzia. LEBERCUT ma własne intro w osobnym repozytorium.
+- LAB: wszystkie narzędzia używają **jednego intro NØBODY LAB** (`data-nb-intro="lab"`). Nowe narzędzia LAB otrzymują je automatycznie po dodaniu tego atrybutu i wspólnych plików. Własną animację tworzymy dopiero po decyzji właściciela o awansie do głównych aplikacji.
+- Pierwsze intro danej rodziny w sesji: 2,6 s; ponowne wejście: 0,65 s. Można je pominąć dotknięciem lub Escape. Bez rozmywania tekstu i cen, bez migotania, z poszanowaniem reduced motion. Wspólne pliki: `assets/shared/motion.css`, `assets/shared/motion.js`, `assets/cinema-intro.css`, `assets/cinema-intro.js`.
+- Mikrointerakcje: 120 ms naciśnięcie, 200 ms widok, 280 ms otwieranie okna; zachować istniejące gesty zamykania, funkcje i wydruki. Gradient PULSE porusza się powoli, wskaźniki animują tylko marker i delikatne podświetlenie, nigdy fikcyjne liczby.
+
 # Aktualizacja: MONO (05.12.2026)
 
 Właściciel zatwierdził wygląd aktualnej strony głównej jako wzorzec dla narzędzi. Wspólne powierzchnie #191919, tło #000, tekst #f5f5f5, szary #a3a3a3, indywidualne akcenty. Zachowujemy istniejące siatki, ergonomię, funkcje i wydruki. PULSE: dotychczasowe dwie kolumny notowań i miniwykresy na telefonie. Wspólne okna: gest pionowy w dół od początku przewijanej treści na dotyku, X/tło/Escape na PC; nie przejmujemy aktywnych pól formularzy. LEBERCUT pozostaje jasnym warsztatem technicznym. Zasady poniżej są historycznym kontekstem; w razie sprzeczności obowiązuje ta aktualizacja.
