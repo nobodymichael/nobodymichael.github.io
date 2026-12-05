@@ -30,14 +30,10 @@ function syncLayout(){if(desktop.matches){if(sheet.open)sheet.close();home.inser
 document.addEventListener('pulse-select-asset',e=>{if(!names[e.detail])return;e.preventDefault();expanded=true;root.hidden=false;if(!desktop.matches){opener=document.getElementById('asset-'+e.detail);if(!sheet.open){range='30D';mode='line';sheet.showModal();root.querySelector('#pt-close').focus({preventScroll:true})}}select(e.detail);if(!desktop.matches)requestAnimationFrame(draw)});
 
 const handle=root.querySelector('#pt-close'),identity=root.querySelector('.pt-identity'),reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let sheetDrag=null,closeTimer=0,skipHandleClick=false;
-function resetSheetGesture(){clearTimeout(closeTimer);closeTimer=0;sheetDrag=null;skipHandleClick=false;sheet.classList.remove('pt-dragging','pt-interacted','pt-settling');sheet.style.removeProperty('transform')}
-function dismissSheet(){if(!sheet.open||closeTimer)return;sheetDrag=null;sheet.classList.remove('pt-dragging');sheet.classList.add('pt-interacted','pt-settling');sheet.style.transform='translateY(105%)';if(reduceMotion.matches){sheet.close();return}closeTimer=setTimeout(()=>{if(sheet.open)sheet.close()},230)}
-function beginSheetDrag(e){if(desktop.matches||e.pointerType!=='touch'||!sheet.open||closeTimer||!e.isPrimary||e.button!==0)return;skipHandleClick=false;sheetDrag={id:e.pointerId,x:e.clientX,y:e.clientY,dy:0,t:performance.now(),active:false};e.currentTarget.setPointerCapture(e.pointerId)}
-function moveSheetDrag(e){const g=sheetDrag;if(!g||g.id!==e.pointerId)return;const dy=e.clientY-g.y,dx=e.clientX-g.x;if(!g.active){if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)){sheetDrag=null;return}if(dy<7)return;g.active=true;skipHandleClick=true;sheet.classList.remove('pt-settling');sheet.classList.add('pt-interacted','pt-dragging')}g.dy=Math.max(0,dy);sheet.style.transform='translateY('+g.dy+'px)';if(e.cancelable)e.preventDefault()}
-function finishSheetDrag(e,cancel=false){const g=sheetDrag;if(!g||g.id!==e.pointerId)return;sheetDrag=null;if(!g.active)return;sheet.classList.remove('pt-dragging');const velocity=g.dy/Math.max(1,performance.now()-g.t);if(!cancel&&(g.dy>=Math.min(140,sheet.clientHeight*.2)||(g.dy>=50&&velocity>.55))){dismissSheet();return}sheet.classList.add('pt-settling');sheet.style.transform='translateY(0px)'}
-for(const target of [handle,identity]){target.addEventListener('pointerdown',beginSheetDrag);target.addEventListener('pointermove',moveSheetDrag);target.addEventListener('pointerup',e=>finishSheetDrag(e));target.addEventListener('pointercancel',e=>finishSheetDrag(e,true));target.addEventListener('lostpointercapture',e=>finishSheetDrag(e,true))}
-handle.addEventListener('click',e=>{if(skipHandleClick&&e.detail!==0){skipHandleClick=false;return}dismissSheet()});
+let closeTimer=0;
+function resetSheetGesture(){clearTimeout(closeTimer);closeTimer=0;sheet.classList.remove('pt-dragging','pt-interacted','pt-settling');sheet.style.removeProperty('transform')}
+function dismissSheet(){if(!sheet.open||closeTimer)return;sheet.classList.remove('pt-dragging');sheet.classList.add('pt-interacted','pt-settling');sheet.style.transform='translateY(105%)';if(reduceMotion.matches){sheet.close();return}closeTimer=setTimeout(()=>{if(sheet.open)sheet.close()},230)}
+handle.addEventListener('click',()=>dismissSheet());
 sheet.addEventListener('close',resetSheetGesture);
 sheet.addEventListener('click',e=>{if(e.target!==sheet||!matchMedia('(pointer:fine)').matches)return;const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismissSheet()});
 

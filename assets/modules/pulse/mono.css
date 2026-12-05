@@ -1,42 +1,8 @@
-/* PULSE / MONO — pierwszy moduł wspólnego systemu NØBODY. */
+/* PULSE / MONO — tylko kolor i powierzchnia; zachowana sprawdzona siatka. */
 @media screen {
- body[data-app=pulse][data-nb-design=mono] {--pd-card:#191919;--pd-radius:22px;--pd-accent:#ffcc38;--accent:#ffcc38}
- body[data-app=pulse][data-nb-design=mono] .pulse-native-header {
-   width:calc(100% - 2 * clamp(16px,4vw,36px));padding:16px 0 12px;
-   grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;
- }
- body[data-app=pulse][data-nb-design=mono] .pulse-native-name {display:flex;flex-direction:column;align-items:flex-start;text-align:left;font-size:clamp(24px,6vw,34px);line-height:1;letter-spacing:-.06em;font-weight:650}
- .pulse-native-name small {font-size:10px;font-weight:550;letter-spacing:.08em;color:#a3a3a3;margin-bottom:5px}
- body[data-app=pulse][data-nb-design=mono] .pulse-round {background:#191919;box-shadow:none}
- body[data-app=pulse][data-nb-design=mono] #pulse-dashboard {gap:18px!important}
- body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .pd-filter {background:transparent;border-radius:0;padding:0 0 6px;border-bottom:1px solid #292929;gap:8px}
- body[data-app=pulse][data-nb-design=mono] .pd-filter button {background:transparent!important;color:#a3a3a3;font-size:14px;min-height:40px;border-radius:14px}
- body[data-app=pulse][data-nb-design=mono] .pd-filter button[aria-pressed=true] {background:#191919!important;color:#ffcc38;font-weight:650}
- body[data-app=pulse][data-nb-design=mono] #pulse-dashboard :is(.nb-pulse-extra .panel,.pulse-lunar-tile) {background:#191919!important;border-radius:22px!important;box-shadow:none}
- body[data-app=pulse][data-nb-design=mono] .pulse-native-nav {background:#191919!important;box-shadow:none}
- body[data-app=pulse][data-nb-design=mono] .pulse-native-nav button[aria-pressed=true] {background:#302817!important;color:#ffcc38}
- body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards .asset:not([hidden]):not(.pulse-tvc-asset) {background:#191919!important;background-image:none!important;border-radius:22px!important}
- body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards .asset .asset-name {color:#f5f5f5;font-weight:650}
- body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards .asset .ticker {color:#a3a3a3}
- body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .assets .section-title h2,
- body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .pulse-section-label {font-size:21px;font-weight:650;letter-spacing:-.04em}
- body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .nb-mm-part {background:#191919;border-radius:22px}
- @media(max-width:700px) {
-   body[data-app=pulse][data-nb-design=mono] .shell {width:calc(100% - 32px)}
-   body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards {grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
-   body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards .asset:not([hidden]):not(.pulse-tvc-asset) {
-     grid-template-columns:minmax(0,1fr) auto!important;
-     grid-template-areas:'name price' 'name change' 'meta meta'!important;
-     grid-template-rows:auto auto auto;gap:3px 10px!important;
-     min-height:0;padding:13px 15px!important;align-content:center;
-   }
-   body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards .asset .asset-top {display:flex;align-items:center;gap:10px}
-   body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards .asset .asset-top .coin {width:36px;height:36px}
-   body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards .asset .asset-name {font-size:15px!important}
-   body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards .asset .price {font-size:clamp(16px,4.6vw,21px)!important;text-align:right!important;margin:0}
-   body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards .asset .change {text-align:right!important}
-   body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards .asset .spark.ready {display:none!important}
-   body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards .asset .meta {font-size:10px;margin:2px 0 0;padding:0;text-align:left!important}
-   body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards .asset.pulse-tvc-asset {grid-column:1/-1}
- }
+ body[data-app=pulse][data-nb-design=mono] {--pd-card:#191919;--pd-accent:#ffcc38}
+ body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .cards .asset:not([hidden]):not(.pulse-tvc-asset) {background:#191919!important;background-image:none!important}
+ body[data-app=pulse][data-nb-design=mono] #pulse-dashboard .nb-pulse-extra .panel,
+ body[data-app=pulse][data-nb-design=mono] #pulse-dashboard #pulse-tools .pulse-lunar-tile {background:#191919!important}
+ body[data-app=pulse][data-nb-design=mono] .pulse-native-nav {background:#191919!important}
 }
