@@ -23,7 +23,4 @@
  @keyframes nb-dialog-in{from{translate:0 12px;opacity:.94}to{translate:0 0;opacity:1}}
  @keyframes nb-backdrop-in{from{opacity:0}to{opacity:1}}
  @media(pointer:coarse){dialog[data-nb-modal][open]:not([data-nb-dragging]){animation-name:nb-sheet-in}@keyframes nb-sheet-in{from{translate:0 100%}to{translate:0 0}}}
- .nb-page-transition{position:fixed;inset:0;z-index:2147483646;pointer-events:none;background:radial-gradient(ellipse at var(--nb-origin-x,50%) var(--nb-origin-y,50%),var(--nb-nav-hot,#f45118),var(--nb-nav-mid,#a12b17) 48%,#10090a 95%);clip-path:circle(0% at var(--nb-origin-x,50%) var(--nb-origin-y,50%));animation:nb-nav-cover .19s var(--nb-ease) forwards}
- @keyframes nb-nav-cover{to{clip-path:circle(150% at var(--nb-origin-x,50%) var(--nb-origin-y,50%))}}
 }
-@media print{.nb-page-transition{display:none!important}}
